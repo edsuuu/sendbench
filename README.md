@@ -82,6 +82,11 @@ SENDBENCH_VAR_token="$TOKEN_DO_CI" sendbench run minha-colecao --env producao --
 
 No Linux e no Windows os atalhos usam Ctrl. O menu ao lado de **Enviar** copia a request como cURL. O tema (escuro, claro ou do sistema) fica em **Ajustes**, no rodapé.
 
+- Digite `{{` em qualquer campo ou no editor para escolher uma variável ou função. `Ctrl Espaço` também abre a lista.
+- Embaixo da resposta em JSON fica o filtro. Escreva um JSONPath, como `$.itens[*].cliente.nome`, e aperte Enter.
+- O horário no canto da resposta abre as últimas 20 daquela request. Elas ficam só na memória e somem ao fechar a coleção.
+- **Linha do tempo** mostra o que foi enviado, o que voltou e o que o script escreveu no `console`.
+
 ## Limites conhecidos
 
 - O aplicativo não é assinado nem notarizado, e não há instalador publicado.

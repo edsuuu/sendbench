@@ -27,7 +27,7 @@ target/debug/sendbench mock examples/demo          # in one terminal
 target/debug/sendbench run examples/demo --env local
 ```
 
-In the app (`target/debug/sendbench-app`), open the `examples/demo` folder, pick **Listar usuários** and press **Enviar**.
+In the app (`target/debug/sendbench-app`), open the `examples/demo` folder, pick **Listar usuários** and press **Enviar**. Type `{{` in any field to pick a variable, filter a JSON response with JSONPath in the bar below it, and click the time in the response header to go back to an earlier response (kept in memory only).
 
 Secrets come from `*.local.yaml` files or, in CI, from `SENDBENCH_VAR_<name>` environment variables. A `*.local.yaml` line in the collection's `.gitignore` keeps those files out of Git. The program adds it when you create or import a collection and, if a local file already exists, when you open, send, run or start the mock. If you build the folder by hand, add the line before your first `git add`.
 

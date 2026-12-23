@@ -58,7 +58,7 @@ Dependências fora da lista da stack: `indexmap`, `base64`, `serde`, `serde_json
 | Decisão | Opções | Escolha e motivo |
 |---|---|---|
 | Fonte da interface | Instrument Sans embutida, como no plano; fonte do sistema | **Fonte do sistema.** O dono pediu que o cliente pareça app nativo. O `festa` já usa a Instrument Sans |
-| Fonte de código e de título | JetBrains Mono mais uma fonte de título; Recursive para os dois | **Recursive.** Uma família só, com o eixo que vai de proporcional a mono. No app entra a versão mono (37 KB); na página, a variável (79 KB) |
+| Fonte de código e de título (o código mudou depois; ver "Tela igual à do Insomnia") | JetBrains Mono mais uma fonte de título; Recursive para os dois | **Recursive.** Uma família só, com o eixo que vai de proporcional a mono. No app entra a versão mono (37 KB); na página, a variável (79 KB) |
 | Lugar da URL | Dentro da coluna da request; sobre request e resposta | **Sobre as duas.** Com a janela em 1280 px a coluna tem cerca de 500 px, e uma URL com query não cabe. As três colunas continuam |
 | Onde fica o CSS dos componentes | Em cada `.svelte`; em `base.css`, com classe global | **`base.css`.** App, design system e página usam o mesmo arquivo, então o que se aprova no design system é o que aparece |
 | Estilo na página | Apontar para `app/`; copiar | **Copiar com `scripts/estilos.mjs`.** O GitHub Pages publica só `site/`. Um teste falha se a cópia ficar velha |
@@ -332,10 +332,32 @@ O dono pediu outro nome no produto, no design e no repositório. O nome vai semp
 | Coleção criada com o nome antigo | Ler os dois nomes de arquivo; só o novo | **Só o novo, `sendbench.yaml`.** Nunca houve pacote para baixar. Quem compilou antes renomeia o arquivo da raiz, as variáveis para `SENDBENCH_VAR_*` e o cabeçalho para `X-Sendbench-Example` |
 | Preferências e recentes do app | Migrar; começar de novo | **Começar de novo.** O identificador mudou para `io.github.edsuuu.sendbench`, então tema, larguras e lista de recentes voltam ao padrão. As coleções não são afetadas |
 | Objeto `rq` dos scripts | Trocar; manter | **Manter.** É abreviação de "request", não do nome do produto. Trocar quebraria os scripts já escritos |
-| Símbolo | Letra; bloco de folhas | **Bloco de folhas.** O canto da folha de cima se solta e vira a seta de enviar. Nas cores do tema: `#1D1838`, `#695EB8` e `#A896FF` |
+| Símbolo | Letra; seta sobre a bancada | **Seta sobre a bancada.** São as duas metades do nome, *send* e *bench*. Nas cores do tema: `#1D1838`, `#695EB8` e `#A896FF` |
 | Assinatura | Fonte do sistema; Recursive Mono | **Recursive Mono 700**, que já vai no app e na página |
-| Primeira dobra | Papel solto com o diff; bloco | **Bloco.** Cada arquivo é uma folha presa na faixa de cima. Enviar solta uma folha até a resposta; trocar de request vira a folha. Com `prefers-reduced-motion` nada se move |
+| Primeira dobra | Papel solto com o diff; bancada | **Bancada.** A janela fica apoiada no tampo, que tem uma régua em milissegundos. Ao enviar, uma marca corre até o tempo da resposta. O arquivo fica na gaveta, com a linha que mudou; trocar de request abre outra gaveta. Com `prefers-reduced-motion` nada se move |
 
-- **Título da página em 84 px, não em 112 px.** A frase nova tem uma palavra a mais. Assim ela fica em duas linhas e o bloco aparece inteiro em 1440 x 900.
+- **Título da página em 84 px, não em 112 px.** Assim ele fica em duas linhas, e a janela e a régua aparecem inteiras em 1440 x 900.
 - **As capturas das tarefas antigas saíram de `docs/evidencias/design/`.** Mostravam a marca anterior. As de agora têm o mesmo papel e nomes `pagina-*`, `dobra-*`, `design-system-*` e `app-*`.
 - **O módulo que grava a mídia continua fora do repositório.** Ele lê comandos e fotografa o conteúdo da janela com `WKWebView.takeSnapshot`. O passo a passo está em `docs/validacao.md`.
+
+## Tela igual à do Insomnia
+
+O dono pediu a tela igual à do Insomnia e o que faltava nela. A referência é o código da versão 13.5.0; o print do repositório dele é antigo e serviu só para a composição. A comparação está em `docs/evidencias/design/medidas.md`.
+
+| Decisão | Opções | Escolha e motivo |
+|---|---|---|
+| Histórico de respostas | Gravar em disco, como no Insomnia; só memória | **Só memória**, 20 por request e 40 milhões de caracteres no total. Resposta pode ter token, e a pasta da coleção vai para o Git. Fechar o app apaga |
+| Abrir resposta antiga | Restaurar também a request, como no Insomnia; só mostrar | **Só mostrar.** Restaurar reescreveria o arquivo da request, que está no Git |
+| Salvar resposta antiga | Guardar todos os corpos em disco; só a última | **Só a última.** O corpo inteiro fica no Rust e é trocado a cada envio. Nas antigas, **Copiar resposta** continua |
+| Console | Aba própria; dentro da linha do tempo | **Linha do tempo**, como no Insomnia: o que saiu, o que voltou e os `console.log`, na ordem |
+| Filtro da resposta | A cada tecla; ao apertar Enter | **Enter**, como no Insomnia. Caminho pela metade dá erro o tempo todo. Fica guardado por request, com os cinco últimos |
+| JSONPath | Pacote `jsonpath-plus`; classe própria | **Classe própria**, `JsonPath.ts`. O pacote avalia as expressões do filtro como código; aqui só há comparação, `&&`, `\|\|` e `!` |
+| Seletor de visualização | Botões; menu | **Menu** com Formatado e Texto original, mais Copiar e Salvar, como no Insomnia. A visualização de página HTML não entrou: rodaria conteúdo de fora dentro do app |
+| Autocompletar | Lista própria também no editor; `@codemirror/autocomplete` | **`@codemirror/autocomplete`**, que já vinha junto com os outros pacotes do editor. Nos campos de uma linha a lista é própria, com o mesmo desenho |
+| Valor secreto na lista | Mostrar; esconder | **Esconder.** Aparece `••••••` |
+| Fonte do código no app | Recursive Mono; Menlo | **Menlo**, a do Insomnia. A Recursive fica na assinatura e nos títulos da página |
+| Cor das etiquetas de método | `color-mix`, como no Insomnia; valor pronto | **Valor pronto** em `tokens.css`. O macOS 13 pode ter Safari sem `color-mix`. Os tons do PATCH e do tema claro escureceram até a letra branca chegar a 4,5:1 |
+| Foco | Contorno cinza de 1 px; roxo de 2 px | **Roxo de 2 px.** O do Insomnia não chega a 3:1 |
+
+- **Coleção de exemplo maior.** Entraram as pastas `produtos` e `pedidos`, com resposta de tamanho real. Filtro, dobra e histórico não dizem nada em cima de dois itens.
+- **Só entra controle que funciona.** Conta, organização, nuvem e Git ficaram fora, e com eles os botões deles.

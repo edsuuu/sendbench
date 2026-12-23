@@ -8,7 +8,7 @@ O sendbench é Apache-2.0. As licenças abaixo são dos respectivos autores.
 
 | O que | Versão | Licença | Onde |
 |---|---|---|---|
-| [Insomnia](https://github.com/Kong/insomnia), Copyright Kong Inc. | código de referência | Apache-2.0 | cores, medidas, desenho dos componentes e abreviação dos métodos, portados para `app/src/styles` e `app/src/lib/MethodName.ts`; ver `NOTICE` |
+| [Insomnia](https://github.com/Kong/insomnia), Copyright Kong Inc. | código de referência | Apache-2.0 | cores, medidas, desenho dos componentes, comportamento da tela e abreviação dos métodos, portados para `app/src/styles`, `app/src/components` e `app/src/lib`; ver `NOTICE` |
 | [chai](https://github.com/chaijs/chai) | 6.3 | MIT | `crates/core/vendor/chai.js`, licença em `crates/core/vendor/chai.LICENSE` |
 | [Recursive](https://github.com/arrowtype/recursive), The Recursive Project Authors | reduzida | SIL OFL 1.1 | `app/src/fonts` e `site/fonts`, licença em `OFL.txt` |
 

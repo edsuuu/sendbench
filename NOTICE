@@ -16,7 +16,11 @@ Foram trazidos e alterados:
   etiquetas de variável, estado da resposta e rodapé (packages/insomnia/src/ui e
   src/ui/css), reescritos em CSS e Svelte em app/src/styles/base.css,
   app/src/App.svelte e app/src/components;
-- a abreviação dos métodos HTTP (method-tag.tsx), em app/src/lib/MethodName.ts.
+- a abreviação dos métodos HTTP (method-tag.tsx), em app/src/lib/MethodName.ts;
+- o desenho e o comportamento de tela do filtro da resposta, da dobra de blocos, do
+  menu de histórico, do seletor de visualização, da linha do tempo e da lista de
+  variáveis (packages/insomnia/src/ui/components), reescritos em Svelte e TypeScript
+  em app/src/components e app/src/lib. O leitor de JSONPath é próprio.
 
 site/styles é cópia de app/src/styles. O nome, o logotipo e as marcas do Insomnia
 não são usados. O sendbench não tem ligação com a Kong.

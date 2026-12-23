@@ -313,7 +313,7 @@ Design do Insomnia, pedido do dono (`docs/objetivo.md`), com as cores dos temas 
 - **Barra superior.** Ícone próprio, coleção (menu com abrir, criar, importar e recentes), caminho da request, seletor de modo (Requisições, Testes, Mock) e busca.
 - **Barra lateral.** Ambiente, filtro, ordenar e criar; árvore com o método colorido e abreviado (`DEL`, `OPT`, `PTCH`). Largura 280 px (200 a 480).
 - **Request.** Barra de URL encostada nas bordas, Enviar na altura toda e menu ao lado; variável vira etiqueta. Abas com borda e contador: Parâmetros, Corpo, Auth, Headers, Scripts, Exemplos.
-- **Resposta.** Estado, tempo e tamanho em blocos cheios; abas Corpo, Headers, Testes, Console.
+- **Resposta.** Estado, tempo e tamanho em blocos cheios; abas Corpo, Headers, Cookies, Testes, Linha do tempo. Embaixo do JSON, filtro por JSONPath. As 20 últimas respostas de cada request ficam na memória, com o horário.
 - **Rodapé.** Mostrar ou esconder a lateral, Ajustes (tema) e o estado do mock.
 - **Atalhos.** `Cmd/Ctrl+Enter` envia, `+N` nova request, `+K` busca e comandos, `+E` ambientes, `+\` esconde a barra lateral.
 - **Método** sempre escrito, com a cor; a cor nunca é o único sinal.
