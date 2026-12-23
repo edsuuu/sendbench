@@ -1,23 +1,40 @@
+const DOT = 'dot';
+const RULER_MS = 20;
+const SENDING_MS = 700;
+
 class RequestDemo {
   #known = ['base', 'id'];
   #requests = [
     {
-      path: 'usuarios/listar.yaml', name: 'Listar usuários', seq: 1, method: 'GET', url: '{{base}}/usuarios',
-      headers: [{ name: 'Accept', value: 'application/json' }], body: '',
-      status: '200 OK', time: '9 ms', answer: [{ id: 1, nome: 'Ana' }, { id: 2, nome: 'Davi' }], test: 'traz dois usuários',
-      after: `rq.test('traz dois usuários', () => {\n  rq.expect(rq.response.json()).to.have.length(2);\n});`,
+      path: 'pedidos/listar.yaml', name: 'Listar pedidos', seq: 1, method: 'GET', url: '{{base}}/pedidos',
+      headers: [{ name: 'Accept', value: 'application/json' }], body: '', status: 200, text: 'OK', time: 14, test: 'veio uma página de pedidos',
+      answer: {
+        itens: [
+          { id: 1042, status: 'pago', cliente: { nome: 'Ana Prado', cidade: 'Recife' }, itens: 3, total: 179.2 },
+          { id: 1041, status: 'enviado', cliente: { nome: 'Bia Moura', cidade: 'Curitiba' }, itens: 1, total: 141.9 },
+          { id: 1040, status: 'entregue', cliente: { nome: 'Caio Rocha', cidade: 'Belém' }, itens: 3, total: 191 },
+          { id: 1039, status: 'pago', cliente: { nome: 'Davi Luz', cidade: 'Santos' }, itens: 4, total: 200.4 },
+        ],
+        pagina: 1, total_de_itens: 148, proxima: '/pedidos?pagina=2',
+      },
+      after: `rq.test('veio uma página de pedidos', () => {\n  rq.expect(rq.response.json().itens).to.not.be.empty;\n});`,
     },
     {
-      path: 'usuarios/criar.yaml', name: 'Criar usuário', seq: 2, method: 'POST', url: '{{base}}/usuarios',
-      headers: [{ name: 'Content-Type', value: 'application/json' }, { name: 'X-Loja', value: 'centro' }], body: '{\n  "nome": "Ana"\n}',
-      status: '201 Created', time: '12 ms', answer: { id: 1, nome: 'Ana' }, test: 'criou',
-      after: `rq.test('criou', () => {\n  rq.expect(rq.response.status).to.equal(201);\n});`,
+      path: 'pedidos/criar.yaml', name: 'Criar pedido', seq: 2, method: 'POST', url: '{{base}}/pedidos',
+      headers: [{ name: 'Content-Type', value: 'application/json' }, { name: 'X-Loja', value: 'centro' }],
+      body: '{\n  "cliente_id": 1,\n  "itens": [\n    { "sku": "CAN-350", "quantidade": 2 },\n    { "sku": "CAD-PONT", "quantidade": 1 }\n  ]\n}',
+      status: 201, text: 'Created', time: 17, test: 'pedido criado',
+      answer: {
+        id: 1043, status: 'pago', cliente: { nome: 'Ana Prado', email: 'ana@exemplo.com' },
+        itens: [{ sku: 'CAN-350', nome: 'Caneca esmaltada', quantidade: 2 }, { sku: 'CAD-PONT', nome: 'Caderno pontilhado', quantidade: 1 }], total: 154.3,
+      },
+      after: `rq.test('pedido criado', () => {\n  rq.response.to.have.status(201);\n});`,
     },
     {
-      path: 'usuarios/ver.yaml', name: 'Ver usuário', seq: 3, method: 'GET', url: '{{base}}/usuarios/{{id}}',
-      headers: [{ name: 'Accept', value: 'application/json' }], body: '',
-      status: '200 OK', time: '7 ms', answer: { id: 1, nome: 'Ana', ativo: true }, test: 'é a Ana',
-      after: `rq.test('é a Ana', () => {\n  rq.expect(rq.response.json().nome).to.equal('Ana');\n});`,
+      path: 'pedidos/entrega.yaml', name: 'Mudar entrega', seq: 3, method: 'PATCH', url: '{{base}}/pedidos/{{id}}/entrega',
+      headers: [{ name: 'Content-Type', value: 'application/json' }], body: '{ "tipo": "expressa" }', status: 200, text: 'OK', time: 6, test: 'virou expressa',
+      answer: { tipo: 'expressa', cidade: 'Curitiba', uf: 'PR', frete: 24.9, previsao: '2026-12-24' },
+      after: `rq.test('virou expressa', () => {\n  rq.expect(rq.response.json().tipo).to.equal('expressa');\n});`,
     },
   ];
   #saved = new Map();
@@ -26,9 +43,10 @@ class RequestDemo {
   #state = 'done';
   #timer = 0;
 
-  constructor(frame, sheet) {
+  constructor(frame, sheet, ruler) {
     this.frame = frame;
     this.sheet = sheet;
+    this.mark = ruler.querySelector('.mark');
     for (const request of this.#requests) this.#saved.set(request.path, this.#lines(request));
     const created = this.#requests[1];
     this.#saved.set(created.path, this.#lines({ ...created, headers: [created.headers[0], { name: 'X-Loja', value: 'matriz' }] }));
@@ -87,10 +105,10 @@ class RequestDemo {
   #drawSheet() {
     const lines = this.#diff(this.#saved.get(this.#request.path), this.#lines(this.#request));
     const changed = lines.flatMap(([mark], index) => (mark === ' ' ? [] : [index]));
-    const shown = lines.filter((_, index) => (changed.length ? changed.some((position) => Math.abs(position - index) <= 3) : index < 8));
+    const shown = lines.filter((_, index) => (changed.length ? changed.some((position) => Math.abs(position - index) <= 3) : index < 12));
     const path = this.sheet.querySelector('[data-path]');
     const switched = path.textContent !== this.#request.path;
-    if (switched) this.#moveLeaf([{ transform: 'perspective(900px)' }, { transform: 'perspective(900px) rotateX(82deg)', opacity: 0.4 }], 260);
+    if (switched) this.#move(this.sheet, [{ transform: 'translateY(-94%)' }, { transform: 'none' }], 420, 'cubic-bezier(0.2, 0.8, 0.2, 1)');
     path.textContent = this.#request.path;
     const count = (wanted) => lines.filter(([mark]) => mark === wanted).length;
     this.sheet.querySelector('[data-summary]').textContent = changed.length ? `+${count('+')} -${count('-')}` : 'sem mudança';
@@ -105,14 +123,16 @@ class RequestDemo {
     else this.#reveal(list, [...list.querySelectorAll('[data-fresh]')].at(-1));
   }
 
-  // Uma cópia da folha se move; a de verdade continua no bloco.
-  #moveLeaf(keyframes, duration) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const leaf = this.sheet.querySelector('ol').cloneNode(true);
-    leaf.classList.add('leaf');
-    leaf.inert = true;
-    this.sheet.append(leaf);
-    leaf.animate(keyframes, { duration, easing: 'cubic-bezier(0.4, 0, 0.7, 0.4)' }).finished.finally(() => leaf.remove());
+  #move(element, keyframes, duration, easing) {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) element.animate(keyframes, { duration, easing });
+  }
+
+  #drawMark() {
+    const { method, time } = this.#request;
+    this.mark.dataset.state = this.#state;
+    this.mark.dataset.method = method;
+    this.mark.style.setProperty('--at', this.#state === 'missing' ? 0 : time / RULER_MS);
+    this.mark.textContent = this.#state === 'done' ? `${time} ms` : '';
   }
 
   // scrollIntoView rolaria a página junto.
@@ -136,7 +156,7 @@ class RequestDemo {
     const lines = text.split('\n').map((line) => `<span>${this.#escape(line)
       .replace(/^(\s*)(&quot;.*?&quot;)(: )/, '$1<i class="syn-key">$2</i>$3')
       .replace(/(: )(&quot;.*&quot;)(,?)$/, '$1<i class="syn-string">$2</i>$3')
-      .replace(/(: )(\d+|true|false|null)(,?)$/, '$1<i class="syn-value">$2</i>$3')
+      .replace(/(: )(\d[\d.]*|true|false|null)(,?)$/, '$1<i class="syn-value">$2</i>$3')
       .replace(/('[^']*')/g, '<i class="syn-string">$1</i>')}</span>`);
     return `<pre class="code" tabindex="0" aria-label="${label}">${lines.join('')}</pre>`;
   }
@@ -149,7 +169,7 @@ class RequestDemo {
   #tabList(pane, label, names) {
     const buttons = names.map(([name, count = '']) => {
       const selected = this.#tabs[pane] === name;
-      return `<button type="button" role="tab" id="${pane}-${name}" aria-controls="${pane}-panel" data-pane="${pane}" data-tab="${name}" aria-selected="${selected}" tabindex="${selected ? 0 : -1}">${name}${count ? ` <span class="count">${count}</span>` : ''}</button>`;
+      return `<button type="button" role="tab" id="${pane}-${name}" aria-controls="${pane}-panel" data-pane="${pane}" data-tab="${name}" aria-selected="${selected}" tabindex="${selected ? 0 : -1}">${name}${count === DOT ? '<span class="tab-dot"></span>' : count ? `<span class="count">${count}</span>` : ''}</button>`;
     });
     return `<div class="tabs" role="tablist" aria-label="${label}">${buttons.join('')}</div>`;
   }
@@ -167,35 +187,36 @@ class RequestDemo {
   }
 
   #responsePane() {
-    const { status, time, answer, test } = this.#request;
-    if (this.#state === 'sending') return '<div class="progress"></div><div class="pane-head"><span class="status">Enviando</span></div><div class="pane-body"><div class="empty" role="status"><h3>Esperando a resposta</h3></div></div>';
-    if (this.#state === 'missing') return `<div class="pane-head"><span class="status">Sem resposta</span></div><div class="pane-body"><div class="empty" role="alert">${this.#icon('warning')}<h3>Falta o valor de ${this.#missing.join(', ')}</h3><p>Preencha no ambiente local. Nada foi enviado.</p></div></div>`;
+    const { status, text: reason, time, answer, test } = this.#request;
+    if (this.#state === 'sending') return '<div class="progress"></div><div class="pane-head"><p class="response-summary"><span class="status">Enviando</span></p></div><div class="pane-body"><div class="empty" role="status"><h3>Esperando a resposta</h3></div></div>';
+    if (this.#state === 'missing') return `<div class="pane-head"><p class="response-summary"><span class="status">Sem resposta</span></p></div><div class="pane-body"><div class="empty" role="alert">${this.#icon('warning')}<h3>Falta o valor de ${this.#missing.join(', ')}</h3><p>Preencha no ambiente local. Nada foi enviado.</p></div></div>`;
     const text = JSON.stringify(answer, null, 2);
+    const size = new TextEncoder().encode(text).length;
     const panels = {
       Corpo: () => this.#code(text, 'Corpo da resposta'),
-      Headers: () => '<dl class="kv-read"><dt>content-type</dt><dd>application/json</dd></dl>',
+      Headers: () => `<table class="kv-read"><thead><tr><th scope="col">Nome</th><th scope="col">Valor</th></tr></thead><tbody><tr><td>Content-Type</td><td>application/json</td></tr><tr><td>Content-Length</td><td>${size}</td></tr></tbody></table>`,
       Testes: () => `<ul class="results"><li data-result="pass">${this.#icon('pass')}<span>${test}</span><span class="metric">passou</span></li></ul>`,
     };
-    return `<div class="pane-head"><p class="response-summary" role="status"><strong class="status" data-family="2">${status}</strong><span class="metric">${time}</span><span class="metric">${JSON.stringify(answer).length} B</span></p></div>
-      ${this.#tabList('response', 'Resposta', [['Corpo'], ['Headers', '1'], ['Testes', '1 de 1']])}
+    return `<div class="pane-head"><p class="response-summary" role="status"><span class="tag" data-family="2"><strong>${status}</strong> ${reason}</span><span class="tag">${time} ms</span><span class="tag">${size} B</span></p></div>
+      ${this.#tabList('response', 'Resposta', [['Corpo'], ['Headers', '2'], ['Testes', '1 de 1']])}
       <div class="pane-body" role="tabpanel" id="response-panel" aria-labelledby="response-${this.#tabs.response}">${panels[this.#tabs.response]()}</div>`;
   }
 
   #draw() {
-    const { method, url, name, headers } = this.#request;
+    const { method, url, name, headers, body } = this.#request;
     const items = this.#requests.map((request, index) => `<li><button type="button" class="tree-row" style="--depth:1" data-open="${index}"${index === this.#current ? ' aria-current="true"' : ''}><span class="method" data-method="${request.method}">${this.#short(request.method)}</span><span class="tree-name">${request.name}</span></button></li>`);
     this.frame.innerHTML = `<div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="shell">
-        <div class="topbar"><span class="brand-mark">sendbench</span><div class="topbar-center"><div class="crumbs"><strong>API da loja</strong><span aria-hidden="true">/</span><span>usuarios</span><span aria-hidden="true">/</span><span>${name}</span></div></div></div>
+        <div class="topbar"><span class="brand-mark">sendbench</span><div class="topbar-center"><div class="crumbs"><strong>API da loja</strong><span aria-hidden="true">/</span><span>Pedidos</span><span aria-hidden="true">/</span><span>${name}</span></div></div></div>
         <div class="workspace">
           <div class="sidebar" role="group" aria-label="Coleção">
             <div class="sidebar-controls"><div class="environment"><span class="select">${this.#icon('environment')}<select aria-label="Ambiente"><option>local</option><option>homologação</option></select>${this.#icon('caret-down')}</span></div></div>
-            <ul class="tree"><li><span class="tree-row" data-folder>${this.#icon('folder')}<span class="tree-name">usuarios</span></span><ul>${items.join('')}</ul></li></ul>
+            <ul class="tree"><li><span class="tree-row" data-folder>${this.#icon('folder-open')}<span class="tree-name">Pedidos</span></span><ul>${items.join('')}</ul></li></ul>
           </div>
           <div class="demo-rule"></div>
           <div class="main">
             <div class="panes">
-              <section class="pane" aria-label="Request"><form class="pane-head url-head"><div class="url-bar"><span class="select"><select class="method" data-method="${method}" aria-label="Método">${['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map((option) => `<option${option === method ? ' selected' : ''}>${option}</option>`).join('')}</select>${this.#icon('caret-down')}</span><span class="var-input"><span class="var-view" aria-hidden="true">${this.#variables(url)}</span><input data-url aria-label="URL" value="${this.#escape(url)}" placeholder="Cole uma URL" spellcheck="false" autocomplete="off"></span><button class="btn" data-kind="primary">Enviar</button></div></form>${this.#tabList('request', 'Request', [['Corpo'], ['Headers', String(headers.length)], ['Testes', '1']])}<div class="pane-body" role="tabpanel" id="request-panel" aria-labelledby="request-${this.#tabs.request}">${this.#requestPanel()}</div></section>
+              <section class="pane" aria-label="Request"><form class="pane-head url-head"><div class="url-bar"><span class="select" style="--chars:${method.length}"><select class="method" data-method="${method}" aria-label="Método">${['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map((option) => `<option${option === method ? ' selected' : ''}>${option}</option>`).join('')}</select>${this.#icon('caret-down')}</span><span class="var-input"><span class="var-view" aria-hidden="true">${this.#variables(url)}</span><input data-url aria-label="URL" value="${this.#escape(url)}" placeholder="Cole uma URL" spellcheck="false" autocomplete="off"></span><button class="btn" data-kind="primary">Enviar</button></div></form>${this.#tabList('request', 'Request', [['Corpo', body ? DOT : ''], ['Headers', String(headers.length)], ['Testes', DOT]])}<div class="pane-body" role="tabpanel" id="request-panel" aria-labelledby="request-${this.#tabs.request}">${this.#requestPanel()}</div></section>
               <div class="demo-rule"></div>
               <section class="pane" aria-label="Resposta" data-response>${this.#responsePane()}</section>
             </div>
@@ -203,10 +224,12 @@ class RequestDemo {
         </div>
       </div>`;
     this.#drawSheet();
+    this.#drawMark();
   }
 
   #drawResponse(state) {
     this.#state = state;
+    this.#drawMark();
     this.frame.querySelector('[data-response]').innerHTML = this.#responsePane();
   }
 
@@ -217,8 +240,8 @@ class RequestDemo {
       return;
     }
     this.#drawResponse('sending');
-    this.#moveLeaf([{ transform: 'none' }, { transform: 'translateY(8px) rotate(-1.5deg)', offset: 0.25 }, { transform: 'translate(24px, -190px) rotate(5deg) scale(0.75)', opacity: 1, offset: 0.8 }, { transform: 'translate(30px, -260px) rotate(7deg) scale(0.6)', opacity: 0 }], 640);
-    this.#timer = setTimeout(() => this.#drawResponse('done'), 700);
+    this.#move(this.mark, [{ left: 0 }, { left: `${(this.#request.time / RULER_MS) * 100}%` }], SENDING_MS, 'cubic-bezier(0.3, 0, 0.3, 1)');
+    this.#timer = setTimeout(() => this.#drawResponse('done'), SENDING_MS);
   }
 
   #selectTab({ pane, tab }) {
@@ -253,6 +276,8 @@ class RequestDemo {
     } else if (target.matches('select.method')) {
       this.#request.method = target.value;
       target.dataset.method = target.value;
+      target.parentElement.style.setProperty('--chars', target.value.length);
+      this.#drawMark();
       const label = this.frame.querySelector('[aria-current] .method');
       label.dataset.method = target.value;
       label.textContent = this.#short(target.value);
@@ -299,4 +324,4 @@ class RequestDemo {
   }
 }
 
-new RequestDemo(document.querySelector('#demo'), document.querySelector('#sheet'));
+new RequestDemo(document.querySelector('#demo'), document.querySelector('#sheet'), document.querySelector('#ruler'));

@@ -4,8 +4,8 @@ O dono pediu a tela com o design do Insomnia (`docs/objetivo.md`). O que veio de
 
 | Fonte | O que foi usado | O que ficou de fora |
 |---|---|---|
-| [Insomnia](https://github.com/Kong/insomnia), Apache-2.0, só leitura | Cores dos temas "default" e "studio-light", medidas (abas 37 px, cabeçalho 47 px, rodapé 30 px), composição da janela, barra de URL, etiqueta de variável, abas com contador, blocos de estado e a abreviação dos métodos. Lista no `NOTICE` | Nome, logotipo, "Made with by Kong", ícones, conta, organização, nuvem e Git |
-| [Recursive](https://www.recursive.design/), de Arrow Type (OFL) | A fonte de código, e o título da página | Os eixos casual e inclinado, cortados do arquivo |
+| [Insomnia](https://github.com/Kong/insomnia), Apache-2.0, só leitura | Cores dos temas "default" e "studio-light", medidas da versão 13.5 (lista em `docs/evidencias/design/medidas.md`), composição da janela, barra de URL, etiqueta de variável, abas com contador, blocos de estado, abreviação dos métodos, filtro da resposta, dobra, histórico, linha do tempo e lista de variáveis. Lista no `NOTICE` | Nome, logotipo, "Made with by Kong", ícones, conta, organização, nuvem e Git |
+| [Recursive](https://www.recursive.design/), de Arrow Type (OFL) | A assinatura e os títulos da página | Os eixos casual e inclinado, cortados do arquivo |
 | Apps nativos do macOS | Fonte do sistema, cursor de seta, texto da moldura não selecionável, menu de `select` do próprio sistema | Desfoque e ícones da Apple |
 | `git diff` | Linhas com `+` e `-` e três linhas de contexto, na página | |
 
@@ -13,10 +13,12 @@ Valores medidos no código do Insomnia. As cores que não chegavam a 4,5:1 foram
 
 ## Ideia visual
 
-A janela é o app e o arquivo é papel. O que a pessoa vê no app aparece na janela escura; o que fica gravado no repositório aparece em uma folha clara, sem canto arredondado. A página repete isso em cada parte.
+Uma bancada. A janela do app fica apoiada no tampo, que tem uma régua em milissegundos gravada na borda. Ao enviar, uma marca corre pela régua e para no tempo da resposta. Na gaveta fica o arquivo da request, com a linha que mudou. Trocar de request fecha uma gaveta e abre outra.
+
+O símbolo é a mesma bancada com a seta de enviar em cima. O resto da página segue a regra: o que é app aparece na janela escura, o que é arquivo aparece em folha clara.
 
 ## Próprio do projeto
 
-- Os 27 ícones de `app/src/icons/`, em grade de 16 px e traço de 1,5 px. `request` repete a seta do ícone do app.
+- Os 29 ícones de `app/src/icons/`, em grade de 16 px e traço de 1,5 px. `request` repete o símbolo do app.
 - Os ajustes de contraste das paletas.
 - A barra de espera, que anda da request para a resposta.

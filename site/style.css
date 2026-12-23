@@ -117,7 +117,7 @@ h1 span {
   background: var(--accent-hover);
 }
 
-/* Primeira dobra: a coleção é um bloco, cada arquivo é uma folha presa na faixa de cima */
+/* Primeira dobra: a janela apoiada na bancada. A régua mede a resposta e a gaveta guarda o arquivo */
 
 .hero {
   padding: 28px var(--edge) 0;
@@ -136,14 +136,12 @@ h1 span {
 }
 
 .stage {
-  --covered: 164px;
-  position: relative;
   margin-top: 32px;
-  padding-bottom: 104px;
 }
 
 .stage .window {
-  height: 500px;
+  height: 452px;
+  border-radius: 10px 10px 4px 4px;
 }
 
 .demo-rule {
@@ -174,26 +172,20 @@ h1 span {
 }
 
 .sheet {
-  color: var(--text-0);
+  border-radius: 6px;
   background: var(--bg-1);
-  /* As folhas de baixo */
-  box-shadow: 0 0 0 1px var(--bg-3), 0 5px 0 var(--bg-2), 0 5px 0 1px var(--bg-3), 0 10px 0 var(--bg-2), 0 10px 0 1px var(--bg-3), 0 28px 48px rgb(0 0 0 / 0.28);
+  box-shadow: 0 0 0 1px var(--bg-3), 0 24px 48px rgb(0 0 0 / 0.24);
+  color: var(--text-0);
 }
 
 .sheet-head {
   display: flex;
   gap: 8px;
   align-items: center;
-  padding: 9px 14px 13px;
-  /* O picote por onde a folha se solta */
-  background: radial-gradient(circle, var(--bg-1) 1.75px, transparent 2.25px) 0 100% / 10px 6px repeat-x var(--send);
-  color: var(--on-send);
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--bg-3);
+  color: var(--text-1);
   font: 600 13px / 18px var(--font-mono);
-}
-
-.sheet-head > [data-summary] {
-  margin-left: auto;
-  font-weight: 400;
 }
 
 .sheet pre,
@@ -224,50 +216,142 @@ h1 span {
   color: #14553a;
 }
 
-.stage .sheet {
-  position: absolute;
-  right: -28px;
-  bottom: 28px;
-  display: flex;
-  flex-direction: column;
-  width: min(500px, 100%);
-  height: 236px;
-  animation: out-of-the-window 700ms 200ms var(--ease) backwards;
+/* Bancada */
+
+.bench {
+  --wood: #1d1838;
+  margin: 0 calc(-1 * var(--edge));
+  color: #ffffff;
 }
 
-.stage .diff {
+.ruler {
+  padding: 0 var(--edge);
+  background: var(--send);
+  box-shadow: inset 0 10px 14px -10px rgb(0 0 0 / 0.55);
+}
+
+.ruler > div {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 58px;
+  margin-right: 34px;
+  background:
+    repeating-linear-gradient(to right, #ffffff 0 1.5px, transparent 1.5px 25%) 0 0 / calc(100% + 1.5px) 22px no-repeat,
+    repeating-linear-gradient(to right, rgb(255 255 255 / 0.75) 0 1px, transparent 1px 5%) 0 0 / calc(100% + 1px) 13px no-repeat,
+    repeating-linear-gradient(to right, rgb(255 255 255 / 0.5) 0 1px, transparent 1px 1%) 0 0 / calc(100% + 1px) 7px no-repeat;
+}
+
+.ruler span {
+  width: 0;
+  padding-top: 29px;
+  font: 600 13px / 18px var(--title);
+  font-variation-settings: 'MONO' 1;
+  white-space: nowrap;
+}
+
+.mark {
+  position: absolute;
+  top: -9px;
+  left: calc(var(--at, 0) * 100%);
+  height: 34px;
+  padding-left: 9px;
+  border-left: 3px solid #ffffff;
+  color: #ffffff;
+  font: 760 20px / 20px var(--title);
+  font-variation-settings: 'MONO' 1;
+  white-space: nowrap;
+  transition: left var(--dur-3) var(--ease);
+}
+
+.mark:not(:empty)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -9px 0 0;
+  border-radius: 0 6px 6px 0;
+  background: var(--wood);
+  content: '';
+}
+
+.mark:not(:empty) {
+  z-index: 1;
+  line-height: 34px;
+}
+
+.bench-front {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px 72px;
+  padding: 0 var(--edge) 48px;
+  background: var(--wood);
+}
+
+.bench-front > p {
+  max-width: 46ch;
+  margin: 40px 0 0;
+  color: #d9d4f5;
+}
+
+.slot {
+  height: 330px;
+  padding: 0 14px;
+  overflow: hidden;
+  border-radius: 0 0 10px 10px;
+  background: #0d0a1c;
+}
+
+.drawer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.drawer > .diff {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-}
-
-.stage .leaf {
-  position: absolute;
-  inset: 40px 0 0;
-  transform-origin: 0 0;
-  overflow: hidden;
   background: var(--bg-1);
-  box-shadow: 0 0 0 1px var(--bg-3), 0 12px 32px rgb(0 0 0 / 0.24);
-  pointer-events: none;
+  box-shadow: inset 0 18px 18px -16px rgb(0 0 0 / 0.5);
+  color: var(--text-0);
 }
 
-/* --covered é quanto o papel cobre da janela: o conteúdo rola acima dessa faixa */
-.stage [data-response] > .pane-body {
-  margin-bottom: var(--covered);
+.drawer-front {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  height: 74px;
+  margin: 0 -14px;
+  padding: 0 24px;
+  background: var(--send);
+  font: 600 14px / 20px var(--font-mono);
+}
+
+/* Etiqueta de gaveta, com o nome do arquivo */
+.plate {
+  min-width: 0;
+  padding: 7px 14px;
+  overflow: hidden;
+  border: 3px solid var(--wood);
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1d1838;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bench::after {
+  display: block;
+  height: 64px;
+  background:
+    linear-gradient(var(--wood), var(--wood)) var(--edge) 0 / 88px 100% no-repeat,
+    linear-gradient(var(--wood), var(--wood)) calc(100% - var(--edge)) 0 / 88px 100% no-repeat;
+  content: '';
 }
 
 .diff > [data-fresh] {
   animation: written 900ms var(--ease);
-}
-
-@keyframes out-of-the-window {
-  from {
-    clip-path: inset(0 100% 0 0);
-    transform: translateX(-120px);
-  }
-  to {
-    clip-path: inset(-60px);
-  }
 }
 
 @keyframes written {
@@ -275,16 +359,6 @@ h1 span {
     background: var(--accent);
     color: var(--on-accent);
   }
-}
-
-.stage > p {
-  position: absolute;
-  bottom: 18px;
-  left: 0;
-  width: min(420px, calc(100% - 540px));
-  margin: 0;
-  color: var(--text-1);
-  font-size: 15px;
 }
 
 /* App gravado de verdade */
@@ -538,22 +612,14 @@ h1 span {
   margin-right: auto;
 }
 
-/* Ao lado do texto, o título cabe em duas linhas e o bloco aparece inteiro na primeira dobra */
+/* Ao lado do texto, o título cabe em duas linhas e a bancada aparece na primeira dobra */
 @media (min-width: 1041px) {
   h1 {
-    font-size: min(84px, calc((100vw - 500px) / 10.5));
+    font-size: min(84px, calc((100vw - 500px) / 12.4));
   }
 }
 
 @media (max-width: 1380px) {
-  .stage .sheet {
-    right: 0;
-  }
-
-  .stage .pane-body {
-    margin-bottom: var(--covered);
-  }
-
   .move .window {
     margin-left: 0;
   }
@@ -612,40 +678,30 @@ h1 span {
 }
 
 @media (max-width: 860px) {
-  .stage {
-    --covered: 14px;
-    padding-bottom: 0;
-  }
-
   .stage .window {
     height: auto;
   }
 
   .stage .panes > .pane {
-    height: 218px;
+    height: 226px;
   }
 
-  .stage .sheet {
-    position: relative;
-    bottom: 0;
-    margin: calc(-1 * var(--covered)) 0 0 auto;
-    width: min(500px, calc(100% - 20px));
-    height: auto;
-    min-height: 236px;
+  .bench-front {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 32px;
   }
 
-  .stage > p {
-    position: static;
-    width: auto;
-    max-width: 52ch;
-    margin-top: 30px;
+  .bench-front > p {
+    margin-top: 28px;
   }
-}
 
-/* Painéis empilhados: só a resposta encosta no papel */
-@container (max-width: 760px) {
-  .stage .pane:not([data-response]) > .pane-body {
-    margin-bottom: 0;
+  .slot {
+    height: 300px;
+  }
+
+  .bench::after {
+    height: 40px;
+    background-size: 56px 100%;
   }
 }
 
@@ -720,8 +776,11 @@ h1 span {
     scroll-behavior: auto;
   }
 
-  .stage .sheet,
   .diff > [data-fresh] {
     animation: none;
+  }
+
+  .mark {
+    transition: none;
   }
 }

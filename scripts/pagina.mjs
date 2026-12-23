@@ -1,4 +1,4 @@
-// Edita a demonstração da página no Chrome sem janela e acusa o papel do diff por cima do conteúdo.
+// Edita a demonstração da página no Chrome sem janela e acusa o arquivo da gaveta por cima do conteúdo.
 // Uso: node scripts/pagina.mjs [pasta das capturas]. Variáveis: CHROME e PORT.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -53,7 +53,7 @@ function inspect() {
     const height = Math.min(bottom, paper.bottom) - Math.max(top, paper.top);
     if (width > 1 && height > 1 && right - left > 1 && bottom - top > 1) covered.add(name);
   };
-  for (const root of document.querySelectorAll('#demo, .stage > p')) {
+  for (const root of document.querySelectorAll('#demo, .bench-front > p')) {
     const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     while (texts.nextNode()) {
       const text = texts.currentNode;
@@ -143,7 +143,7 @@ try {
         }
         for (const [view, { covered, paper, cut, scrolls, focusable, freshHidden, fieldHidden, tabsCut, sideways }] of Object.entries(views)) {
           const problems = [
-            covered.length && `papel cobre: ${covered.join(' | ')}`,
+            covered.length && `a gaveta cobre: ${covered.join(' | ')}`,
             cut && 'diff cortado sem rolagem',
             scrolls && !focusable && 'diff rola sem foco por teclado',
             view === 'padrão' && freshHidden && 'última linha alterada fora da vista',
@@ -152,7 +152,7 @@ try {
             sideways && 'rolagem horizontal',
           ].filter(Boolean);
           failures += problems.length;
-          if (view === 'padrão' || problems.length) console.log(`${problems.length ? 'FALHOU' : 'ok'} ${width} ${request} ${level} ${view}: papel de ${paper.join(' a ')}${problems.map((problem) => `\n  ${problem}`).join('')}`);
+          if (view === 'padrão' || problems.length) console.log(`${problems.length ? 'FALHOU' : 'ok'} ${width} ${request} ${level} ${view}: gaveta de ${paper.join(' a ')}${problems.map((problem) => `\n  ${problem}`).join('')}`);
         }
       }
     }
