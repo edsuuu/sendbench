@@ -48,7 +48,7 @@
   --pill-patch: #78701c;
   --pill-delete: #994e3d;
   --pill-other: #2a748a;
-  --scrim: rgb(30 30 30 / 0.8);
+  --scrim: rgb(0 0 0 / 0.3);
   --shadow-float: 0 0 0 1px #464646, 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
@@ -91,7 +91,7 @@
   --pill-patch: #705b00;
   --pill-delete: #bd3128;
   --pill-other: #006690;
-  --scrim: rgb(230 240 250 / 0.8);
+  --scrim: rgb(0 0 0 / 0.3);
   --shadow-float: 0 0 0 1px #d9d9d9, 0 8px 24px rgb(27 29 31 / 0.14);
 }
 
@@ -135,7 +135,7 @@
     --pill-patch: #705b00;
     --pill-delete: #bd3128;
     --pill-other: #006690;
-    --scrim: rgb(230 240 250 / 0.8);
+    --scrim: rgb(0 0 0 / 0.3);
     --shadow-float: 0 0 0 1px #d9d9d9, 0 8px 24px rgb(27 29 31 / 0.14);
   }
 }

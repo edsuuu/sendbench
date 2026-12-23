@@ -27,7 +27,7 @@ O Insomnia multiplica quase tudo por 13 e chega a números quebrados. Aqui eles 
 | Seta de abrir | 9,75 | 10 | |
 | Etiqueta do método | 32,5 de largura, letra 8,45 | 33 de largura, letra 8,5 | |
 | Marca da linha escolhida | 1,6 | 2 | |
-| Linha de guia da pasta | 1, com o ponteiro na lista | 1, com o ponteiro na lista ou foco nela | Aparece também para quem usa teclado |
+| Linha de guia da pasta | 1, com o ponteiro na lista | 1, com o ponteiro na lista | |
 
 ## Request
 
@@ -64,6 +64,7 @@ O Insomnia multiplica quase tudo por 13 e chega a números quebrados. Aqui eles 
 | Respiro do diálogo | 32,5 | 32 | |
 | Título do diálogo | 19 | 19 | |
 | Botão do diálogo | 37,4, 78 de largura mínima, peso 600 | 37, 78 de largura mínima, peso 600 | |
+| Fundo atrás do diálogo | preto a 30% | preto a 30% | |
 
 ## Estados e tema claro
 
