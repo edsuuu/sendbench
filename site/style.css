@@ -579,10 +579,6 @@ h1 span {
   font-size: var(--size-3);
 }
 
-.move .window {
-  margin-left: -28px;
-}
-
 .start {
   display: flex;
   flex-wrap: wrap;
@@ -616,12 +612,6 @@ h1 span {
 @media (min-width: 1041px) {
   h1 {
     font-size: min(84px, calc((100vw - 500px) / 12.4));
-  }
-}
-
-@media (max-width: 1380px) {
-  .move .window {
-    margin-left: 0;
   }
 }
 

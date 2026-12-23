@@ -83,13 +83,15 @@
   </section>
 
   <section class="recorded" aria-label="O app em uso">
-    <video controls preload="metadata" playsinline poster="midia/tela-colecao.png" aria-label="Vídeo do app: abrir a coleção de exemplo, enviar, ver os testes, importar e ligar o mock">
+    <video controls preload="metadata" playsinline poster="midia/tela-colecao.png" aria-label="Vídeo do app: ligar o mock, enviar, filtrar a resposta, completar uma variável, ver o histórico, rodar os testes e importar">
       <source src="midia/demo.mp4" type="video/mp4" onerror="this.parentElement.remove()">
     </video>
     <div class="shots" tabindex="0" role="group" aria-label="Telas do app">
       <figure><img src="midia/tela-colecao.png" alt="Janela do sendbench com a coleção aberta" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Coleção, request e resposta lado a lado</figcaption></figure>
-      <figure><img src="midia/tela-resposta.png" alt="Resposta em JSON com status, tempo e tamanho" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Status, tempo, tamanho, headers e corpo</figcaption></figure>
-      <figure><img src="midia/tela-testes.png" alt="Lista de testes com um resultado por linha" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Um resultado por teste, com o motivo da falha</figcaption></figure>
+      <figure><img src="midia/tela-resposta.png" alt="Pedido criado, com o corpo enviado e a resposta em JSON" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Status, tempo, tamanho, headers e corpo</figcaption></figure>
+      <figure><img src="midia/tela-filtro.png" alt="Resposta filtrada por JSONPath, com dois nomes encontrados" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Filtro da resposta por JSONPath</figcaption></figure>
+      <figure><img src="midia/tela-variaveis.png" alt="Lista de variáveis e funções aberta no corpo da request" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Variáveis e funções ao digitar {{</figcaption></figure>
+      <figure><img src="midia/tela-testes.png" alt="Lista de testes com um resultado por linha" loading="lazy" onerror="this.parentElement.remove()"><figcaption>A coleção inteira rodada, com um resultado por teste</figcaption></figure>
       <figure><img src="midia/tela-importar.png" alt="Relatório de importação" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Importação com a lista do que não foi convertido</figcaption></figure>
       <figure><img src="midia/tela-mock.png" alt="Painel do mock com os acessos recebidos" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Mock ligado, com cada acesso</figcaption></figure>
     </div>

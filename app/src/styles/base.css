@@ -565,6 +565,33 @@ input[type='radio'] {
   accent-color: var(--accent);
 }
 
+/* A caixa nativa perde a cor quando a janela perde o foco */
+input[type='checkbox'] {
+  display: inline-grid;
+  place-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--bg-1);
+  appearance: none;
+}
+
+input[type='checkbox']:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+input[type='checkbox']:checked::before {
+  width: 10px;
+  height: 10px;
+  background: var(--bg-1);
+  clip-path: polygon(12% 50%, 0 62%, 38% 100%, 100% 22%, 88% 10%, 38% 74%);
+  content: '';
+}
+
+input[type='checkbox']:disabled {
+  opacity: 0.6;
+}
+
 /* Abas */
 
 .tabs-row {
@@ -1519,7 +1546,7 @@ input[type='radio'] {
 
 .response-summary > .tag:first-child {
   flex: 0 1 auto;
-  min-width: 5ch;
+  min-width: calc(4ch + 18px);
   overflow: hidden;
   text-overflow: ellipsis;
 }
