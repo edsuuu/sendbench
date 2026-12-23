@@ -358,6 +358,8 @@ O dono pediu a tela igual à do Insomnia e o que faltava nela. A referência é 
 | Fonte do código no app | Recursive Mono; Menlo | **Menlo**, a do Insomnia. A Recursive fica na assinatura e nos títulos da página |
 | Cor das etiquetas de método | `color-mix`, como no Insomnia; valor pronto | **Valor pronto** em `tokens.css`. O macOS 13 pode ter Safari sem `color-mix`. Os tons do PATCH e do tema claro escureceram até a letra branca chegar a 4,5:1 |
 | Foco | Contorno cinza de 1 px; roxo de 2 px | **Roxo de 2 px.** O do Insomnia não chega a 3:1 |
+| Abas da request em 1280 px | Só rolar com barra, como no Insomnia; apertar e dar 2% a mais de largura | **Apertar e dar 2% a mais.** Com 10 px de lado, as seis abas de **Listar pedidos** pedem 508 px e havia 465. Agora pedem 452 e há 488, com sobra para o aviso de não salvo. Em coluna menor a fila rola, com esmaecido e seta |
+| Envio recusado por variável sem valor | Esconder a resposta anterior até enviar de novo; só enquanto falta o valor | **Só enquanto falta.** Preenchida ou tirada a variável, a resposta anterior volta. O botão do histórico fica na tela com recusa ou erro |
 
 - **Coleção de exemplo maior.** Entraram as pastas `produtos` e `pedidos`, com resposta de tamanho real. Filtro, dobra e histórico não dizem nada em cima de dois itens.
 - **Só entra controle que funciona.** Conta, organização, nuvem e Git ficaram fora, e com eles os botões deles.

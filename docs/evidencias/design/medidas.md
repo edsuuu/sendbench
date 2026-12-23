@@ -37,7 +37,9 @@ O Insomnia multiplica quase tudo por 13 e chega a números quebrados. Aqui eles 
 | URL | 11, mono | 11, mono | |
 | Enviar | 15,6 de lado, encostado no alto e no pé | 16 de lado, encostado no alto e no pé | |
 | Seta do Enviar | 3,25 de lado | 22 de largura | |
-| Aba | letra 13, 9,75 de lado, vão de 6,5 | letra 13, 10 de lado, vão de 6 | |
+| Aba | letra 13, 9,75 de lado, vão de 6,5 | letra 13, 10 de lado, vão de 6; em coluna de até 560, 6 de lado e vão de 4 | Aperta para as seis abas caberem na janela de 1280 |
+| Colunas de request e resposta | 50% e 50% | 52% e 48% | Mesmo motivo. O divisor muda e fica guardado |
+| Fila de abas que não cabe | rola, com barra fina | rola, com esmaecido e seta na borda | A barra tomaria altura da aba |
 | Contador da aba | 19,5, letra 9,75, raio 6,5 | 20, letra 10, raio 4 | Raio igual ao dos outros controles |
 | Ponto verde da aba | 6,5 | 7 | |
 | Linha de parâmetro e header | 37,4 | 37 | |
