@@ -41,7 +41,7 @@ Cada item tem resposta sim ou não. A prova de cada um vai para `docs/validacao.
 
 ## O que depende de terceiros ou não dá para garantir
 
-- **Assinatura.** Sem conta Apple Developer o app sai sem assinatura e o macOS mostra aviso na primeira abertura. O README explica como abrir. Não bloqueia a v1.
+- **Assinatura.** Sem conta Apple Developer, o app sai sem assinatura e o macOS mostra aviso na primeira abertura. O README explica como abrir. Não bloqueia a v1.
 - **Windows e Linux.** O CI compila; ninguém testa a janela nessas plataformas nesta máquina. O README diz "compila, não testado".
 - **Scripts do Postman.** Só um subconjunto de `pm` funciona (lista em `docs/arquitetura.md`). `pm.sendRequest`, `require`, `pm.globals`, `pm.iterationData` e scripts assíncronos ficam de fora; o importador avisa quando encontra e o teste assíncrono falha em vez de passar.
 - **Comentários no YAML.** O app não preserva comentários nem formatação feita à mão. Ele avisa e pede confirmação antes de regravar um arquivo assim.
