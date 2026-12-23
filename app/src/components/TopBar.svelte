@@ -35,7 +35,7 @@
 </script>
 
 <header class="topbar">
-  <span class="brand-mark"><img src={logo} alt="" />Requisita</span>
+  <span class="brand-mark"><img src={logo} alt="" />sendpad</span>
   {#if collection}
     <div class="topbar-center">
       <div class="crumbs">

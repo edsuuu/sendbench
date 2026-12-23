@@ -1,5 +1,5 @@
 /* Densidade, medidas e desenho dos componentes portados do Insomnia (Apache-2.0) e
-   reescritos em CSS puro. Alterado pelo Requisita. Ver NOTICE. */
+   reescritos em CSS puro. Alterado pelo sendpad. Ver NOTICE. */
 
 *,
 *::before,
@@ -81,7 +81,8 @@ textarea {
   display: flex;
   gap: var(--space-2);
   align-items: center;
-  font-weight: 600;
+  font: 700 var(--size-4) / 1 var(--font-mono);
+  letter-spacing: -0.04em;
 }
 
 .brand-mark > img {

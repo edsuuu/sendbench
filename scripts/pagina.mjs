@@ -87,7 +87,7 @@ const server = createServer(async (request, response) => {
   const content = await readFile(file).catch(() => null);
   response.writeHead(content ? 200 : 404, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(content);
 });
-const profile = await mkdtemp(join(tmpdir(), 'requisita-pagina-'));
+const profile = await mkdtemp(join(tmpdir(), 'sendpad-pagina-'));
 let chrome;
 let failures = 0;
 try {

@@ -1,22 +1,22 @@
 //! O JSON que a tela recebe é o mesmo que os testes dela usam. Para regravar:
-//! `UPDATE_IPC_FIXTURES=1 cargo test -p requisita-app --test ipc_contract`.
+//! `UPDATE_IPC_FIXTURES=1 cargo test -p sendpad-app --test ipc_contract`.
 
 use std::path::PathBuf;
 
-use requisita_app_lib::commands::collection::OpenedCollection;
-use requisita_app_lib::commands::import::ImportPreview;
-use requisita_app_lib::commands::mock::MockHitEvent;
-use requisita_app_lib::commands::request::CurlCopy;
-use requisita_app_lib::commands::run::{RunError, RunProgress};
-use requisita_core::execute::{RunRefused, RunSummary};
-use requisita_core::import::{Report, Source, Warning};
-use requisita_core::mock::MockHit;
-use requisita_core::model::{
+use sendpad_app_lib::commands::collection::OpenedCollection;
+use sendpad_app_lib::commands::import::ImportPreview;
+use sendpad_app_lib::commands::mock::MockHitEvent;
+use sendpad_app_lib::commands::request::CurlCopy;
+use sendpad_app_lib::commands::run::{RunError, RunProgress};
+use sendpad_core::execute::{RunRefused, RunSummary};
+use sendpad_core::import::{Report, Source, Warning};
+use sendpad_core::mock::MockHit;
+use sendpad_core::model::{
     ApiKeyPlace, Auth, Body, Collection, Environment, Example, Execution, Field, Folder,
     FolderNode, HttpResponse, Manifest, Node, NodeContent, Part, Problem, Request, RequestNode,
     ResolvedRequest, Settings, TestResult, Variables,
 };
-use requisita_core::store::{Reformat, Written};
+use sendpad_core::store::{Reformat, Written};
 use serde::Serialize;
 use serde_json::{Value, json};
 

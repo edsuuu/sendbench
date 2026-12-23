@@ -2,7 +2,7 @@ use std::fs;
 use std::path::Path;
 use std::process::{Command, Output};
 
-use requisita_core::test_support::{echo_server, temp_dir};
+use sendpad_core::test_support::{echo_server, temp_dir};
 
 const DEMO_REQUEST: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -10,10 +10,10 @@ const DEMO_REQUEST: &str = concat!(
 );
 
 fn send(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_requisita"))
+    Command::new(env!("CARGO_BIN_EXE_sendpad"))
         .arg("send")
         .args(args)
-        .env_remove("REQUISITA_VAR_base")
+        .env_remove("SENDPAD_VAR_base")
         .output()
         .unwrap()
 }
@@ -44,7 +44,7 @@ fn send_reports_missing_variable_and_fails() {
 /// Coleção com uma request só, para o que o exemplo do repositório não cobre.
 fn collection_with(root: &Path, request: &str) -> String {
     fs::create_dir(root).unwrap();
-    fs::write(root.join("requisita.yaml"), "format: 1\nname: T\n").unwrap();
+    fs::write(root.join("sendpad.yaml"), "format: 1\nname: T\n").unwrap();
     let path = root.join("a.yaml");
     fs::write(&path, request).unwrap();
     path.to_str().unwrap().to_owned()

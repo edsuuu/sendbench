@@ -6,12 +6,12 @@ use std::sync::mpsc::{Receiver, channel};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use requisita_app_lib::commands::run::RUN_PROGRESS;
-use requisita_app_lib::with_commands;
-use requisita_app_lib::workspace::Workspace;
-use requisita_core::http::BODY_LIMIT;
-use requisita_core::model::Variables;
-use requisita_core::test_support::{echo_hits, echo_server, temp_dir};
+use sendpad_app_lib::commands::run::RUN_PROGRESS;
+use sendpad_app_lib::with_commands;
+use sendpad_app_lib::workspace::Workspace;
+use sendpad_core::http::BODY_LIMIT;
+use sendpad_core::model::Variables;
+use sendpad_core::test_support::{echo_hits, echo_server, temp_dir};
 use serde_json::{Value, json};
 use tauri::ipc::{CallbackFn, InvokeBody};
 use tauri::test::{INVOKE_KEY, MockRuntime, get_ipc_response, mock_builder};
@@ -50,7 +50,7 @@ impl Screen {
             window,
             progress,
         };
-        screen.write("requisita.yaml", "format: 1\nname: T\n");
+        screen.write("sendpad.yaml", "format: 1\nname: T\n");
         for (path, content) in files {
             screen.write(path, content);
         }

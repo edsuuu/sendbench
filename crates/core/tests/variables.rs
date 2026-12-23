@@ -1,5 +1,5 @@
-use requisita_core::model::{Environment, Variables};
-use requisita_core::variables::{Scope, interpolate};
+use sendpad_core::model::{Environment, Variables};
+use sendpad_core::variables::{Scope, interpolate};
 
 fn variables(pairs: &[(&str, &str)]) -> Variables {
     let pairs = pairs.iter();

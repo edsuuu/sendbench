@@ -6,7 +6,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::model::{Environment, Variables};
 
-const ENV_PREFIX: &str = "REQUISITA_VAR_";
+const ENV_PREFIX: &str = "SENDPAD_VAR_";
 /// Quantas variáveis uma dentro da outra.
 const MAX_DEPTH: usize = 10;
 /// Trocas por texto. Sem teto, dez níveis com dez citações cada travam o envio.
@@ -20,7 +20,7 @@ pub struct Scope {
 
 impl Scope {
     /// Da mais fraca para a mais forte: coleção, ambiente, `*.local.yaml`,
-    /// definidas por script, `REQUISITA_VAR_<nome>` e `--var`.
+    /// definidas por script, `SENDPAD_VAR_<nome>` e `--var`.
     pub fn layered(
         collection: &Variables,
         environment: Option<&Environment>,
@@ -230,7 +230,7 @@ fn iso_timestamp(millis: u128) -> String {
     format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}.{millis:03}Z")
 }
 
-/// Separa as variáveis `REQUISITA_VAR_<nome>` do ambiente do processo.
+/// Separa as variáveis `SENDPAD_VAR_<nome>` do ambiente do processo.
 pub fn overrides_from_env(env: impl Iterator<Item = (OsString, OsString)>) -> Variables {
     env.filter_map(|(key, value)| {
         let key = key.into_string().ok()?;
@@ -285,7 +285,7 @@ mod tests {
 
     #[test]
     fn env_overrides_keep_only_the_prefix() {
-        let env = [("REQUISITA_VAR_base", "x"), ("PATH", "y")];
+        let env = [("SENDPAD_VAR_base", "x"), ("PATH", "y")];
         let env = env.into_iter().map(|(k, v)| (k.into(), v.into()));
         assert_eq!(
             overrides_from_env(env),

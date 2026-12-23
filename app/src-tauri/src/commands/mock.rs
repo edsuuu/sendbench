@@ -1,7 +1,7 @@
 //! Ligar e desligar o mock de uma coleção aberta.
 
-use requisita_core::mock::{MockHit, serve};
-use requisita_core::store::load_collection;
+use sendpad_core::mock::{MockHit, serve};
+use sendpad_core::store::load_collection;
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Runtime, State};
 

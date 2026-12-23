@@ -33,7 +33,7 @@ const SCRIPT_GRACE: Duration = Duration::from_secs(2);
 #[derive(Debug, Clone)]
 pub struct Session {
     pub environment: Option<String>,
-    /// `REQUISITA_VAR_<nome>` e `--var`: ganham de todas as outras.
+    /// `SENDPAD_VAR_<nome>` e `--var`: ganham de todas as outras.
     pub overrides: Variables,
     /// Definidas por script durante a execução.
     pub runtime: Variables,

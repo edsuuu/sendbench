@@ -1,6 +1,6 @@
 [package]
-name = "requisita-cli"
-description = "Linha de comando do Requisita"
+name = "sendpad-cli"
+description = "Linha de comando do sendpad"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,18 +8,18 @@ license.workspace = true
 repository.workspace = true
 
 [[bin]]
-name = "requisita"
+name = "sendpad"
 path = "src/main.rs"
 
 [dependencies]
 clap.workspace = true
 indexmap.workspace = true
-requisita-core.workspace = true
+sendpad-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true
 url.workspace = true
 
 [dev-dependencies]
-requisita-core = { workspace = true, features = ["test-support"] }
+sendpad-core = { workspace = true, features = ["test-support"] }
 tempfile.workspace = true

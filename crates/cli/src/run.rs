@@ -4,9 +4,9 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::{Args, ValueEnum};
-use requisita_core::execute::{Session, run_collection};
-use requisita_core::http::build_client;
-use requisita_core::store::load_collection;
+use sendpad_core::execute::{Session, run_collection};
+use sendpad_core::http::build_client;
+use sendpad_core::store::load_collection;
 
 use crate::report::{Mask, RequestReport, RunReport, summary_text, warn_unprotected_secrets};
 use crate::vars::VarArgs;
@@ -16,7 +16,7 @@ const REFUSED: u8 = 2;
 
 #[derive(Args)]
 pub struct RunArgs {
-    /// Pasta da coleção, a que tem requisita.yaml
+    /// Pasta da coleção, a que tem sendpad.yaml
     collection: PathBuf,
     /// Roda só esta pasta da coleção, por exemplo usuarios/admin
     #[arg(long)]

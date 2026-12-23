@@ -4,8 +4,8 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::Args;
-use requisita_core::import::{Report, Source, import_files};
-use requisita_core::store::write_collection;
+use sendpad_core::import::{Report, Source, import_files};
+use sendpad_core::store::write_collection;
 
 use crate::report::Mask;
 

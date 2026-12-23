@@ -3,12 +3,12 @@
 use std::fs;
 use std::sync::{Arc, Mutex};
 
-use requisita_core::http::build_client;
-use requisita_core::mock::{MockError, MockHandle, MockHit, serve};
-use requisita_core::model::{Collection, Settings};
-use requisita_core::store::load_collection;
-use requisita_core::test_support::{listener, temp_dir};
 use reqwest::{Client, Method, Response};
+use sendpad_core::http::build_client;
+use sendpad_core::mock::{MockError, MockHandle, MockHit, serve};
+use sendpad_core::model::{Collection, Settings};
+use sendpad_core::store::load_collection;
+use sendpad_core::test_support::{listener, temp_dir};
 use serde_json::{Value, json};
 
 const USERS: &str = r#"name: Listar
@@ -61,7 +61,7 @@ fn collection() -> Collection {
     let dir = temp_dir();
     let files = [
         (
-            "requisita.yaml",
+            "sendpad.yaml",
             "format: 1\nname: T\nvariables:\n  nome: Ana\n",
         ),
         ("environments/dev.yaml", "variables:\n  nome: Bia\n"),
@@ -165,7 +165,7 @@ async fn header_selects_named_example() {
     let mock = start(None, |_| {}).await;
     let url = format!("http://{}/usuarios", mock.addr);
     let ask = |name: &'static str| {
-        let request = client().get(&url).header("X-Requisita-Example", name);
+        let request = client().get(&url).header("X-Sendpad-Example", name);
         async move { request.send().await.unwrap() }
     };
 

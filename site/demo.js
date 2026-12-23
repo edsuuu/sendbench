@@ -90,6 +90,7 @@ class RequestDemo {
     const shown = lines.filter((_, index) => (changed.length ? changed.some((position) => Math.abs(position - index) <= 3) : index < 8));
     const path = this.sheet.querySelector('[data-path]');
     const switched = path.textContent !== this.#request.path;
+    if (switched) this.#moveLeaf([{ transform: 'perspective(900px)' }, { transform: 'perspective(900px) rotateX(82deg)', opacity: 0.4 }], 260);
     path.textContent = this.#request.path;
     const count = (wanted) => lines.filter(([mark]) => mark === wanted).length;
     this.sheet.querySelector('[data-summary]').textContent = changed.length ? `+${count('+')} -${count('-')}` : 'sem mudança';
@@ -102,6 +103,16 @@ class RequestDemo {
     }).join('');
     if (switched) list.scrollTop = 0;
     else this.#reveal(list, [...list.querySelectorAll('[data-fresh]')].at(-1));
+  }
+
+  // Uma cópia da folha se move; a de verdade continua no bloco.
+  #moveLeaf(keyframes, duration) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const leaf = this.sheet.querySelector('ol').cloneNode(true);
+    leaf.classList.add('leaf');
+    leaf.inert = true;
+    this.sheet.append(leaf);
+    leaf.animate(keyframes, { duration, easing: 'cubic-bezier(0.4, 0, 0.7, 0.4)' }).finished.finally(() => leaf.remove());
   }
 
   // scrollIntoView rolaria a página junto.
@@ -175,7 +186,7 @@ class RequestDemo {
     const items = this.#requests.map((request, index) => `<li><button type="button" class="tree-row" style="--depth:1" data-open="${index}"${index === this.#current ? ' aria-current="true"' : ''}><span class="method" data-method="${request.method}">${this.#short(request.method)}</span><span class="tree-name">${request.name}</span></button></li>`);
     this.frame.innerHTML = `<div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="shell">
-        <div class="topbar"><span class="brand-mark">Requisita</span><div class="topbar-center"><div class="crumbs"><strong>API da loja</strong><span aria-hidden="true">/</span><span>usuarios</span><span aria-hidden="true">/</span><span>${name}</span></div></div></div>
+        <div class="topbar"><span class="brand-mark">sendpad</span><div class="topbar-center"><div class="crumbs"><strong>API da loja</strong><span aria-hidden="true">/</span><span>usuarios</span><span aria-hidden="true">/</span><span>${name}</span></div></div></div>
         <div class="workspace">
           <div class="sidebar" role="group" aria-label="Coleção">
             <div class="sidebar-controls"><div class="environment"><span class="select">${this.#icon('environment')}<select aria-label="Ambiente"><option>local</option><option>homologação</option></select>${this.#icon('chevron-down')}</span></div></div>
@@ -206,6 +217,7 @@ class RequestDemo {
       return;
     }
     this.#drawResponse('sending');
+    this.#moveLeaf([{ transform: 'none' }, { transform: 'translateY(8px) rotate(-1.5deg)', offset: 0.25 }, { transform: 'translate(24px, -190px) rotate(5deg) scale(0.75)', opacity: 1, offset: 0.8 }, { transform: 'translate(30px, -260px) rotate(7deg) scale(0.6)', opacity: 0 }], 640);
     this.#timer = setTimeout(() => this.#drawResponse('done'), 700);
   }
 

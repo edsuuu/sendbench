@@ -1,6 +1,6 @@
 [package]
-name = "requisita-core"
-description = "Núcleo do Requisita: coleções em arquivos, envio, scripts, mock e importação"
+name = "sendpad-core"
+description = "Núcleo do sendpad: coleções em arquivos, envio, scripts, mock e importação"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -28,4 +28,4 @@ thiserror.workspace = true
 tokio.workspace = true
 
 [dev-dependencies]
-requisita-core = { path = ".", features = ["test-support"] }
+sendpad-core = { path = ".", features = ["test-support"] }

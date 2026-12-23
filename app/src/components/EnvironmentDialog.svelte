@@ -42,7 +42,7 @@
     {#if isLossy && !workspace.collection?.read_only}
       <div class="banner" role="status">
         <Icon name="lock" />
-        <p>Este ambiente tem comentários ou formatação que o Requisita não mantém.</p>
+        <p>Este ambiente tem comentários ou formatação que o sendpad não mantém.</p>
         <button type="button" class="btn" onclick={() => workspace.convertEnvironment(draft.path)}>Converter e editar</button>
       </div>
     {/if}

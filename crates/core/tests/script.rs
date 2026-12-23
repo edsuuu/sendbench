@@ -2,10 +2,10 @@
 
 use std::time::{Duration, Instant};
 
-use requisita_core::model::{
+use sendpad_core::model::{
     Body, Environment, Field, HttpResponse, ResolvedRequest, TestResult, Variables,
 };
-use requisita_core::script::{
+use sendpad_core::script::{
     SUPPORTED_API, ScriptError, ScriptInput, ScriptLimits, ScriptOutput, ScriptResponse, run_script,
 };
 

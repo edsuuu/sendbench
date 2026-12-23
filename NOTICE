@@ -1,4 +1,4 @@
-Requisita
+sendpad
 Copyright 2026 edsuuu e colaboradores
 
 Este produto inclui a fonte Recursive, de The Recursive Project Authors
@@ -19,4 +19,4 @@ Foram trazidos e alterados:
 - a abreviação dos métodos HTTP (method-tag.tsx), em app/src/lib/MethodName.ts.
 
 site/styles é cópia de app/src/styles. O nome, o logotipo e as marcas do Insomnia
-não são usados. O Requisita não tem ligação com a Kong.
+não são usados. O sendpad não tem ligação com a Kong.

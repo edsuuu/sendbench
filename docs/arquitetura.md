@@ -1,9 +1,9 @@
-# Requisita: arquitetura
+# sendpad: arquitetura
 
 ## Desenho
 
 ```
-┌──────────────── app (Tauri 2) ────────────────┐      ┌──── requisita (CLI) ────┐
+┌──────────────── app (Tauri 2) ────────────────┐      ┌───── sendpad (CLI) ─────┐
 │ Svelte 5: Sidebar | RequestPane | ResponsePane │      │ send  run  mock  import │
 │            │ invoke / eventos (IPC)            │      └───────────┬─────────────┘
 │ src-tauri/commands: fino, traduz e abre os     │                  │
@@ -11,13 +11,13 @@
 └────────────┬───────────────────────────────────┘                  │
              └──────────────────┬───────────────────────────────────┘
                                 ▼
-                     requisita-core (Rust, sem UI)
+                     sendpad-core (Rust, sem UI)
    puro:  model  variables  script (QuickJS)  import  curl
    borda: store (disco)  http (reqwest)  mock (axum)
    cola:  execute (antes → envia → depois)
 ```
 
-Uma regra: app e CLI chamam as mesmas funções do núcleo. O que passa no `requisita run` é o que o app executa.
+Uma regra: app e CLI chamam as mesmas funções do núcleo. O que passa no `sendpad run` é o que o app executa.
 
 ## Módulos
 
@@ -43,7 +43,7 @@ Os módulos puros não importam `store`, `http` nem `mock`. Não há trait para 
 ```rust
 // store
 pub fn load_collection(root: &Path) -> Result<Collection, StoreError>;
-pub fn create_collection(root: &Path, name: &str) -> Result<(), StoreError>;             // recusa pasta que já tem requisita.yaml
+pub fn create_collection(root: &Path, name: &str) -> Result<(), StoreError>;             // recusa pasta que já tem sendpad.yaml
 pub fn write_collection(root: &Path, collection: &Collection) -> Result<(), StoreError>; // importar: só pasta inexistente ou vazia
 pub fn create_node(root: &Path, parent: &str, node: &NodeContent) -> Result<String, StoreError>; // criação exclusiva; devolve o rel_path
 pub fn write_node(root: &Path, rel_path: &str, node: &NodeContent, reformat: Reformat) -> Result<Written, StoreError>;
@@ -101,7 +101,7 @@ Tipos que atravessam as bordas:
 
 ```
 minha-api/
-  requisita.yaml          format: 1, name, variables, auth, before, after, settings
+  sendpad.yaml            format: 1, name, variables, auth, before, after, settings
   .gitignore              contém *.local.yaml (linha acrescentada, o resto é da pessoa)
   environments/
     local.yaml            variables: { base: http://localhost:3000 }
@@ -135,9 +135,9 @@ examples:
     { "id": 1 }
 ```
 
-Chaves em inglês, um arquivo por request, texto longo em bloco `|`. Nome do arquivo é o slug do nome; `seq` ordena a barra lateral. Nomes reservados: `requisita.yaml`, `folder.yaml`, `environments/`.
+Chaves em inglês, um arquivo por request, texto longo em bloco `|`. Nome do arquivo é o slug do nome; `seq` ordena a barra lateral. Nomes reservados: `sendpad.yaml`, `folder.yaml`, `environments/`.
 
-Precedência das variáveis, da mais fraca para a mais forte: coleção, ambiente, `*.local.yaml`, execução (definidas por script), `REQUISITA_VAR_<nome>` do ambiente do processo, `--var` do CLI. Uma variável pode citar outra até 10 níveis; ciclo é erro com o nome dela. Auth e scripts herdam de coleção para pasta para request; os scripts rodam nessa ordem.
+Precedência das variáveis, da mais fraca para a mais forte: coleção, ambiente, `*.local.yaml`, execução (definidas por script), `SENDPAD_VAR_<nome>` do ambiente do processo, `--var` do CLI. Uma variável pode citar outra até 10 níveis; ciclo é erro com o nome dela. Auth e scripts herdam de coleção para pasta para request; os scripts rodam nessa ordem.
 
 ## Gravação: nada se perde em silêncio
 
@@ -145,11 +145,11 @@ Precedência das variáveis, da mais fraca para a mais forte: coleção, ambient
 2. **Um ponto só.** `Backend.invoke` espera `flush()` antes de qualquer comando que não seja a própria gravação. Enviar, rodar coleção, copiar cURL, ligar o mock, mover, apagar e importar passam por ali, então nenhum deles lê do disco uma versão mais velha que a da tela. Trocar de request, a janela perder o foco, fechar a janela e sair do app (`Cmd+Q`) chamam `flush()` direto; fechar e sair só continuam depois que ele termina.
 3. **Falhou, não segue.** Se a gravação falha, o comando não roda, o erro aparece e o rascunho continua na tela, marcado como não salvo.
 4. **Sem mudança, sem gravação.** `write_node` compara os bytes novos com os do disco e devolve `Unchanged` sem tocar no arquivo. Abrir e fechar uma request não muda o `git status`.
-5. **Arquivo que perderia conteúdo.** Ao carregar, o `store` serializa de novo o que leu. Se o resultado difere do arquivo (comentário, aspas, ordem das chaves, linha em branco), o nó sai com `lossy: true`, e toda gravação com `Reformat::Refuse` devolve `WouldLoseFormatting`. A tela abre esse arquivo só para leitura, com o aviso "Este arquivo tem comentários ou formatação que o Requisita não mantém" e o botão "Converter e editar". Só esse clique manda `Reformat::Allow`. Vale também para `requisita.yaml`, `folder.yaml` e ambientes. Script que chama `environment.set` sobre um `*.local.yaml` nesse estado não grava: o valor vale na sessão e o motivo entra em `Execution.logs`.
+5. **Arquivo que perderia conteúdo.** Ao carregar, o `store` serializa de novo o que leu. Se o resultado difere do arquivo (comentário, aspas, ordem das chaves, linha em branco), o nó sai com `lossy: true`, e toda gravação com `Reformat::Refuse` devolve `WouldLoseFormatting`. A tela abre esse arquivo só para leitura, com o aviso "Este arquivo tem comentários ou formatação que o sendpad não mantém" e o botão "Converter e editar". Só esse clique manda `Reformat::Allow`. Vale também para `sendpad.yaml`, `folder.yaml` e ambientes. Script que chama `environment.set` sobre um `*.local.yaml` nesse estado não grava: o valor vale na sessão e o motivo entra em `Execution.logs`.
 6. **Campo desconhecido.** Os tipos de disco usam `deny_unknown_fields`, sem `flatten`. Campo que o app não conhece vira `Problem` com linha e mensagem; o arquivo não é editável nem regravado.
-7. **Formato mais novo.** `format` maior que 1, ou `requisita.yaml` que não dá para ler, abre com `read_only: true` e um aviso fixo. O app não grava nada nessa coleção e o CLI recusa com saída 2.
+7. **Formato mais novo.** `format` maior que 1, ou `sendpad.yaml` que não dá para ler, abre com `read_only: true` e um aviso fixo. O app não grava nada nessa coleção e o CLI recusa com saída 2.
 8. **Arquivo novo.** Criar coleção, pasta, request, ambiente e tudo que o importador grava usa criação exclusiva (`OpenOptions::create_new`): se o nome já existe, a gravação falha com `Exists` em vez de trocar o arquivo. Atualizar arquivo existente continua sendo temporário mais `rename`. `move_node` confere o destino antes de renomear. `ponytail:` conferir e renomear não é atômico; basta para um app de uma pessoa só, trocar por `renameat2`/`MoveFileEx` sem substituição se aparecer corrida.
-9. **Criar e importar.** `create_collection` recusa pasta que já tem `requisita.yaml` e, fora isso, só acrescenta arquivos. `write_collection` (importar) exige pasta inexistente ou vazia.
+9. **Criar e importar.** `create_collection` recusa pasta que já tem `sendpad.yaml` e, fora isso, só acrescenta arquivos. `write_collection` (importar) exige pasta inexistente ou vazia.
 10. **`.gitignore`.** Nunca é trocado. `ensure_gitignore` cria o arquivo se ele não existe; se existe sem a linha `*.local.yaml`, acrescenta a linha no fim. Roda ao criar, ao importar, antes de toda gravação em `*.local.yaml` e ao carregar uma coleção que já tem um. Se a linha não pode ser gravada ao carregar, a coleção abre e o motivo entra em `problems`; `send` e `run` avisam na saída de erro e seguem.
 
 Limite conhecido, escrito no README: se o processo for morto (`kill -9`, queda de energia) dentro dos 400 ms, a última edição se perde. O app não preserva comentários de YAML; ele avisa antes de perdê-los. No macOS, "Encerrar" pelo Dock e desligar a máquina terminam o processo sem evento que dê para segurar, então valem os mesmos 400 ms; `Cmd+Q`, o menu e o botão de fechar esperam a gravação.
@@ -163,9 +163,9 @@ Limite conhecido, escrito no README: se o processo for morto (`kill -9`, queda d
 5. `http::send` confere os arquivos do multipart (caminho já interpolado e depois dos scripts, ver Segurança) e envia com tempo limite, redirecionamento e TLS da coleção.
 6. Scripts "depois" rodam com a resposta. Sai: testes, variáveis, logs.
 7. `environment.set` grava em `*.local.yaml` (no app). No CLI nada é gravado.
-8. Volta um `Execution`. A tela mostra; `requisita run` imprime a versão mascarada e soma.
+8. Volta um `Execution`. A tela mostra; `sendpad run` imprime a versão mascarada e soma.
 
-`run_collection` repete isso em ordem de `seq`, com a mesma `Session`, e avisa a cada resultado (evento `run-progress` no app, linha no CLI). Antes de enviar a primeira request ele confere o escopo e devolve `RunRefused` com a lista de motivos se houver `Problem` em arquivo do escopo (as requests pedidas, as pastas acima delas, `requisita.yaml` e o ambiente usado), pasta inexistente, ambiente inexistente, nenhuma request ou `format` mais novo.
+`run_collection` repete isso em ordem de `seq`, com a mesma `Session`, e avisa a cada resultado (evento `run-progress` no app, linha no CLI). Antes de enviar a primeira request ele confere o escopo e devolve `RunRefused` com a lista de motivos se houver `Problem` em arquivo do escopo (as requests pedidas, as pastas acima delas, `sendpad.yaml` e o ambiente usado), pasta inexistente, ambiente inexistente, nenhuma request ou `format` mais novo.
 
 ## Resposta grande
 
@@ -179,7 +179,7 @@ Limite conhecido, escrito no README: se o processo for morto (`kill -9`, queda d
 
 ## Relatórios e saída do CLI
 
-`requisita run` termina com:
+`sendpad run` termina com:
 
 | Saída | Quando |
 |---|---|
@@ -190,12 +190,12 @@ Limite conhecido, escrito no README: se o processo for morto (`kill -9`, queda d
 Os relatórios `text` e `json` do `run` mostram, por request: caminho, nome, método, URL, status, tempo, tamanho, testes, logs e erro. Não incluem headers nem corpo da request ou da resposta. Antes de imprimir:
 
 - na URL, usuário e senha, o valor de cada parâmetro de query e o fragmento viram `***`. Os segredos são procurados na URL inteira, como foi enviada, e trechos escondidos vizinhos viram um `***` só;
-- em URL, nomes de teste, mensagens, logs e erros, toda ocorrência de um valor de `Session::secrets()` vira `***`. São os valores de `*.local.yaml`, de `--var`, de `REQUISITA_VAR_<nome>` e os definidos por script durante a execução, com o texto cru e com o valor resolvido quando citam outra variável. `ponytail:` só valores com 4 caracteres ou mais; mascarar `1` ou `a` estraga o relatório sem proteger nada;
+- em URL, nomes de teste, mensagens, logs e erros, toda ocorrência de um valor de `Session::secrets()` vira `***`. São os valores de `*.local.yaml`, de `--var`, de `SENDPAD_VAR_<nome>` e os definidos por script durante a execução, com o texto cru e com o valor resolvido quando citam outra variável. `ponytail:` só valores com 4 caracteres ou mais; mascarar `1` ou `a` estraga o relatório sem proteger nada;
 - valores de `Authorization`, `Proxy-Authorization`, `Cookie` e `Set-Cookie` nunca aparecem em mensagem ou log do CLI. Erros do reqwest são impressos sem a URL (`without_url`).
 
-`requisita send` é a ferramenta de olhar uma request: imprime status, tempo, tamanho, headers e corpo da resposta. Testes, logs e erro vão mascarados para a saída de erro, e teste que falha dá saída 1. `Set-Cookie` sai mascarado, a menos de `--show-secrets`.
+`sendpad send` é a ferramenta de olhar uma request: imprime status, tempo, tamanho, headers e corpo da resposta. Testes, logs e erro vão mascarados para a saída de erro, e teste que falha dá saída 1. `Set-Cookie` sai mascarado, a menos de `--show-secrets`.
 
-Segredo no CI entra por variável de ambiente, `REQUISITA_VAR_token=...`, que não aparece na lista de processos. `--var` continua existindo para valores que não são segredo. Só o CLI e o modo de medida do app leem `REQUISITA_VAR_<nome>`.
+Segredo no CI entra por variável de ambiente, `SENDPAD_VAR_token=...`, que não aparece na lista de processos. `--var` continua existindo para valores que não são segredo. Só o CLI e o modo de medida do app leem `SENDPAD_VAR_<nome>`.
 
 ## IPC
 
@@ -207,7 +207,7 @@ Todo comando é `async` (os diálogos bloqueantes não podem rodar na thread pri
 | `send_request(collection_id, rel_path, environment, allowed_files)` | `execute_request`; devolve o `Execution`. Cancelado ou substituído por outro envio, falha com `envio cancelado` | T1, T4 |
 | `create_collection(name)` | Seletor de pasta e `create_collection` | T2 |
 | `reload_collection(collection_id)` | Relê a árvore (foco da janela) | T2 |
-| `create_node(collection_id, parent, node)`, `write_node(collection_id, rel_path, node, reformat)`, `move_node(collection_id, from, to, seq)`, `delete_node(collection_id, rel_path)` | Os contratos de `store`. `node` é um `NodeContent`; `rel_path` é o arquivo da request, a pasta ou `requisita.yaml` | T2 |
+| `create_node(collection_id, parent, node)`, `write_node(collection_id, rel_path, node, reformat)`, `move_node(collection_id, from, to, seq)`, `delete_node(collection_id, rel_path)` | Os contratos de `store`. `node` é um `NodeContent`; `rel_path` é o arquivo da request, a pasta ou `sendpad.yaml` | T2 |
 | `create_environment(collection_id, name)`, `save_environment(collection_id, environment, reformat)` | Ambiente novo só nasce no primeiro, que devolve o nome; o segundo recusa ambiente que não existe | T2 |
 | `recent_collections()`, `open_recent(path)` | Lista gravada pelo Rust na pasta de configuração; `open_recent` só aceita caminho dessa lista | T2 |
 | `exit_app()` | Fechar a janela e sair (`Cmd+Q`) são segurados: a tela recebe `before-exit`, faz `flush()` e chama este comando. Se a tela não responder em 2 s o app sai assim mesmo | T2 |
@@ -234,7 +234,7 @@ O formato JSON de cada resposta é conferido dos dois lados: `app/src-tauri/test
 
 Para quem vem do Postman: `request.url` e `request.body` são texto (em formulário e multipart, `body` é o objeto como está no YAML), `response.status` é o número e `to.be.ok` aceita qualquer 2xx. Asserção que não existe (`response.to.be.json`) dá erro em vez de passar calada.
 
-Precedência na leitura: `REQUISITA_VAR_<nome>` e `--var` ganham em todo `get`. Entre `variables`, `collectionVariables` e `environment` vale a última gravação. `set` com `undefined` é erro; com `null`, texto vazio.
+Precedência na leitura: `SENDPAD_VAR_<nome>` e `--var` ganham em todo `get`. Entre `variables`, `collectionVariables` e `environment` vale a última gravação. `set` com `undefined` é erro; com `null`, texto vazio.
 
 Código assíncrono não existe na v1 e nunca passa por aprovado:
 
@@ -253,7 +253,7 @@ Fora: `sendRequest`, `require`, `setTimeout`, `globals`, `iterationData`, `varia
 | Formato dos arquivos | JSON (texto longo com `\n` escapado, diff ruim); TOML (bom, mas o import do Insomnia já obriga a ter YAML); formato próprio (mais um parser) | **YAML com serde-saphyr 3.1**: um parser para arquivos próprios e para o import, bloco `|` para corpo e script, limite contra bomba de alias. `serde_yaml` está descontinuado; `serde_yaml_ng` e `serde_norway` sem versão nova desde 2024. |
 | Salvar | Botão salvar (Postman); salvar sozinho (Insomnia) | **Salva sozinho em 400 ms**, gravação atômica, com `flush()` antes de enviar, rodar, trocar de request, perder o foco e fechar. É a fluidez pedida, sem enviar versão velha nem perder a última edição. |
 | Mudança no disco | Vigiar com `notify`; reler ao focar a janela | **Reler ao focar.** Sem dependência; cobre `git pull`. `ponytail:` trocar por `notify` se alguém editar com o app em primeiro plano. |
-| Segredos | Chaveiro do sistema (`keyring`); arquivo fora do Git | **`*.local.yaml` no `.gitignore`**, como `.env`. `ponytail:` texto puro em disco; chaveiro se houver pedido. No CI o segredo entra por `REQUISITA_VAR_<nome>`. |
+| Segredos | Chaveiro do sistema (`keyring`); arquivo fora do Git | **`*.local.yaml` no `.gitignore`**, como `.env`. `ponytail:` texto puro em disco; chaveiro se houver pedido. No CI o segredo entra por `SENDPAD_VAR_<nome>`. |
 | Tela | React; Svelte 5; sem framework | **Svelte 5 + Vite, sem SvelteKit.** Menos código para estado reativo; estado em classes `.svelte.ts`. |
 | Editor | `textarea`; Monaco (grande); CodeMirror 6 | **CodeMirror 6**, um componente para corpo, script e resposta. |
 | Mock | Arquivo de rotas separado; exemplos dentro da request | **Exemplos na request.** O mesmo arquivo documenta e serve; é o que o Postman exporta em `response[]`. |
@@ -262,7 +262,7 @@ Fora: `sendRequest`, `require`, `setTimeout`, `globals`, `iterationData`, `varia
 | Comentários no YAML | Editar só as linhas do campo (pede um editor de YAML que preserve comentários; o serde-saphyr não tem e escrever um é mais um parser); regravar sempre (perde em silêncio) | **Avisar e pedir confirmação.** Arquivo cuja regravação mudaria mais que a edição abre só para leitura até "Converter e editar". Campo desconhecido é problema visível. |
 | Diálogos do sistema | Plugin JS `@tauri-apps/plugin-dialog` com `dialog:allow-open` e `dialog:allow-save` (a tela poderia mandar qualquer caminho para os comandos) | **Diálogo aberto pelo Rust** com `tauri-plugin-dialog` 2.9.0. A tela não recebe permissão de diálogo nem informa caminho absoluto. |
 | Corpo maior que 5 MB | Reenviar para salvar (repete POST com efeito colateral); guardar tudo em memória | **Arquivo temporário** gravado durante o envio, com teto de 1 GiB, apagado no envio seguinte e ao sair. |
-| Relatório do `run` | Relatório completo com máscara de valores (basta um valor não previsto para vazar) | **Sem headers e sem corpos**, URL com query mascarada e máscara dos valores secretos no que sobra. Quem quer ver a resposta usa `requisita send`. |
+| Relatório do `run` | Relatório completo com máscara de valores (basta um valor não previsto para vazar) | **Sem headers e sem corpos**, URL com query mascarada e máscara dos valores secretos no que sobra. Quem quer ver a resposta usa `sendpad send`. |
 | Código assíncrono nos scripts | Rodar a fila de jobs do QuickJS até o fim (sem `setTimeout` nem rede no sandbox quase nada resolveria, e o resultado dependeria da ordem dos jobs) | **Não suportado e nunca aprovado**: teste `async` ou com `done` falha com mensagem própria. |
 
 ## Segurança
@@ -277,19 +277,19 @@ Fora: `sendRequest`, `require`, `setTimeout`, `globals`, `iterationData`, `varia
 - **YAML.** Limite de nós do serde-saphyr recusa bomba de alias.
 - **Mock.** Só `127.0.0.1`, CORS aberto (é para o front local), não executa script.
 - **TLS.** Verificação ligada. Desligar é por coleção (`settings.verify_tls: false`) e a tela mostra um aviso fixo.
-- **Segredos.** `*.local.yaml` fora do Git, com a linha garantida no `.gitignore` antes de cada gravação. No CI o segredo entra por `REQUISITA_VAR_<nome>`. Os relatórios do `run` não trazem headers nem corpos e mascaram os valores secretos (ver "Relatórios e saída do CLI").
+- **Segredos.** `*.local.yaml` fora do Git, com a linha garantida no `.gitignore` antes de cada gravação. No CI o segredo entra por `SENDPAD_VAR_<nome>`. Os relatórios do `run` não trazem headers nem corpos e mascaram os valores secretos (ver "Relatórios e saída do CLI").
 - **Importação.** O importador compara cada membro de `pm.`, `insomnia.` e `postman.` usado nos scripts com `SUPPORTED_API` e avisa, com o nome da request, o que não existe. Também avisa ao achar `async`, `await`, `.then(`, callback de `test` com parâmetro, `require(` e `setTimeout`.
 
 ## Falhas
 
 | Falha | Comportamento |
 |---|---|
-| YAML inválido ou campo desconhecido em um arquivo | Entra em `Collection.problems`; aparece marcado na barra lateral com linha e mensagem; o resto abre no app. `requisita run` com esse arquivo no escopo sai com 2 e não envia nada |
+| YAML inválido ou campo desconhecido em um arquivo | Entra em `Collection.problems`; aparece marcado na barra lateral com linha e mensagem; o resto abre no app. `sendpad run` com esse arquivo no escopo sai com 2 e não envia nada |
 | `format` maior que 1 | App abre só para leitura; CLI sai com 2 |
 | Arquivo com comentário ou formatação própria | Abre só para leitura até "Converter e editar"; nunca é regravado sem esse clique |
 | Gravação do rascunho falha (disco cheio, sem permissão) | Não envia nem roda; mostra o erro; o rascunho fica na tela como não salvo |
 | Editar e enviar, trocar de request, perder o foco ou fechar em menos de 400 ms | `flush()` grava antes; a request enviada é a da tela e a edição não se perde |
-| Apagar pasta com arquivo que o app não mostra (imagem, link, oculto, `requisita.yaml` de outra coleção) | Recusa com o nome do arquivo; nada é apagado |
+| Apagar pasta com arquivo que o app não mostra (imagem, link, oculto, `sendpad.yaml` de outra coleção) | Recusa com o nome do arquivo; nada é apagado |
 | Reordenar arquivo com comentário | `WouldLoseFormatting` e nada muda. Mover com a mesma `seq` funciona e mantém o arquivo intacto |
 | Criar ou importar sobre arquivo existente | Recusa (`Exists`, `NotEmpty`, `AlreadyCollection`); nada é trocado |
 | Variável sem valor ou em ciclo | Não envia; lista os nomes |

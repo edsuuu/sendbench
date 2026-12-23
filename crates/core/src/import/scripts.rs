@@ -58,10 +58,10 @@ pub(super) fn check(source: &str) -> Vec<String> {
                 Some("`.then(` é assíncrono e não é suportado; o script vai falhar".to_owned())
             }
             "require" if !is_member && is_call => {
-                Some("`require(` não existe no Requisita".to_owned())
+                Some("`require(` não existe no sendpad".to_owned())
             }
             "setTimeout" | "setInterval" | "queueMicrotask" => {
-                Some(format!("`{word}` não existe no Requisita"))
+                Some(format!("`{word}` não existe no sendpad"))
             }
             "tests" if !is_member && after.starts_with('[') => {
                 Some("`tests[` é a API antiga do Postman; use `pm.test`".to_owned())
@@ -71,7 +71,7 @@ pub(super) fn check(source: &str) -> Vec<String> {
                 && (MISSING_GLOBALS.contains(&word) || word == "_" && after.starts_with('.'))
                 && !declared.contains(word) =>
             {
-                Some(format!("`{word}` não existe no Requisita"))
+                Some(format!("`{word}` não existe no sendpad"))
             }
             _ => None,
         };
@@ -143,7 +143,7 @@ fn bracket(text: &str) -> Option<(&str, &str)> {
 fn check_member(root: &str, after: &str) -> Option<String> {
     let (members, rest) = chain(after);
     let path = members.join(".");
-    let unsupported = || Some(format!("`{root}.{path}` não existe no Requisita"));
+    let unsupported = || Some(format!("`{root}.{path}` não existe no sendpad"));
     if root == "postman" {
         return unsupported();
     }
@@ -170,7 +170,7 @@ fn check_member(root: &str, after: &str) -> Option<String> {
             "`{root}.test` com parâmetro (`done`) é assíncrono: o teste vai falhar"
         )),
         "request.url" | "request.body" if is_extended => Some(format!(
-            "`{root}.{path}`: no Requisita `{root}.{known}` é texto, não o objeto do Postman"
+            "`{root}.{path}`: no sendpad `{root}.{known}` é texto, não o objeto do Postman"
         )),
         "response.status" if statement.contains(['"', '\'', '`']) => Some(format!(
             "`{root}.response.status` é o número (200), não o texto (\"OK\")"

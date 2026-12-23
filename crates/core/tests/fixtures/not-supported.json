@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Sobras",
-    "description": "Texto que o Requisita não guarda.",
+    "description": "Texto que o sendpad não guarda.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [{ "key": "desligada", "value": "1", "disabled": true }],

@@ -14,7 +14,7 @@ Só a versão mais nova recebe correção. A falha vira pública junto com a cor
 
 ## O que conta como falha
 
-O Requisita trata como não confiável toda coleção que veio de outra pessoa. É falha de segurança se uma coleção, uma resposta ou um arquivo importado conseguir:
+O sendpad trata como não confiável toda coleção que veio de outra pessoa. É falha de segurança se uma coleção, uma resposta ou um arquivo importado conseguir:
 
 - sair do sandbox dos scripts, usar a rede por ele ou passar dos limites de tempo e memória;
 - ler ou enviar arquivo de fora da pasta da coleção sem a pessoa confirmar;
@@ -24,7 +24,7 @@ O Requisita trata como não confiável toda coleção que veio de outra pessoa. 
 
 Também conta:
 
-- segredo que aparece no relatório de `requisita run`;
+- segredo que aparece no relatório de `sendpad run`;
 - mock que atende fora de `127.0.0.1`;
 - `*.local.yaml` que entra no Git por ação do app.
 

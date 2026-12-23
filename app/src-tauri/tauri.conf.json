@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Requisita",
+  "productName": "sendpad",
   "version": "../package.json",
-  "identifier": "io.github.edsuuu.requisita",
+  "identifier": "io.github.edsuuu.sendpad",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://127.0.0.1:4139",
@@ -10,7 +10,7 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [{ "title": "Requisita", "width": 1280, "height": 800, "minWidth": 900, "minHeight": 560 }],
+    "windows": [{ "title": "sendpad", "width": 1280, "height": 800, "minWidth": 900, "minHeight": 560 }],
     "security": {
       "csp": {
         "default-src": "'self'",

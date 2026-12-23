@@ -2,8 +2,8 @@
 
 use std::path::PathBuf;
 
-use requisita_core::model::{Collection, Environment, NodeContent, Variables};
-use requisita_core::store::{self, Reformat, StoreError, Written};
+use sendpad_core::model::{Collection, Environment, NodeContent, Variables};
+use sendpad_core::store::{self, Reformat, StoreError, Written};
 use serde::Serialize;
 use tauri::{AppHandle, Runtime, State};
 use tauri_plugin_dialog::DialogExt;

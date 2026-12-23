@@ -26,7 +26,7 @@ interface Outcome {
 }
 
 export class WorkspaceState {
-  static readonly MANIFEST = 'requisita.yaml';
+  static readonly MANIFEST = 'sendpad.yaml';
 
   collection = $state.raw<Collection | null>(null);
   draft = $state.raw<Draft<RequestData> | null>(null);

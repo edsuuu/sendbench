@@ -1,4 +1,4 @@
-//! App desktop: comandos IPC finos sobre o `requisita-core`.
+//! App desktop: comandos IPC finos sobre o `sendpad-core`.
 
 pub mod commands;
 pub mod exit;

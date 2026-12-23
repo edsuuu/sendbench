@@ -27,14 +27,14 @@ body:
     id: where
     attributes:
       label: Onde
-      options: [App, Comando requisita, Os dois]
+      options: [App, Comando sendpad, Os dois]
     validations:
       required: true
   - type: input
     id: system
     attributes:
       label: Versão e sistema
-      placeholder: Requisita 0.1.0, macOS 15
+      placeholder: sendpad 0.1.0, macOS 15
     validations:
       required: true
   - type: textarea

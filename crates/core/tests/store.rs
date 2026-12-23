@@ -6,24 +6,24 @@ use std::path::Path;
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-use requisita_core::model::{
+use sendpad_core::model::{
     Auth, Body, Collection, Environment, Field, Folder, FolderNode, Manifest, Node, NodeContent,
     Request, RequestNode, Variables,
 };
-use requisita_core::store::{
+use sendpad_core::store::{
     Reformat, StoreError, Written, create_collection, create_environment, create_node, delete_node,
     load_collection, move_node, save_environment, set_local_variable, write_collection, write_node,
 };
-use requisita_core::test_support::temp_dir;
+use sendpad_core::test_support::temp_dir;
 
 const MANIFEST: &str = "format: 1\nname: Demo\n";
 const REQUEST: &str = "name: A\nmethod: GET\nurl: http://a\n";
 const COMMENTED: &str = "# importante\nname: A\nmethod: GET\nurl: 'http://a'\n";
 
-/// Coleção com `requisita.yaml` e os arquivos dados.
+/// Coleção com `sendpad.yaml` e os arquivos dados.
 fn collection(files: &[(&str, &str)]) -> tempfile::TempDir {
     let dir = temp_dir();
-    fs::write(dir.path().join("requisita.yaml"), MANIFEST).unwrap();
+    fs::write(dir.path().join("sendpad.yaml"), MANIFEST).unwrap();
     for (path, content) in files {
         let path = dir.path().join(path);
         fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -164,7 +164,7 @@ fn comment_added_after_loading_is_seen_when_writing() {
 #[test]
 fn every_kind_of_file_reports_lossy() {
     let dir = collection(&[
-        ("requisita.yaml", "# c\nformat: 1\nname: Demo\n"),
+        ("sendpad.yaml", "# c\nformat: 1\nname: Demo\n"),
         ("p/folder.yaml", "# c\nname: P\n"),
         ("environments/dev.yaml", "# c\nvariables:\n  a: b\n"),
         ("environments/dev.local.yaml", "variables:\n  a: \"b\"\n"),
@@ -233,7 +233,7 @@ fn unknown_field_becomes_problem() {
 #[test]
 fn newer_format_is_read_only() {
     let dir = collection(&[
-        ("requisita.yaml", "format: 2\nname: Futuro\nnovidade: 1\n"),
+        ("sendpad.yaml", "format: 2\nname: Futuro\nnovidade: 1\n"),
         ("a.yaml", REQUEST),
         ("p/b.yaml", REQUEST),
         ("environments/dev.yaml", "variables:\n  a: b\n"),
@@ -252,7 +252,7 @@ fn newer_format_is_read_only() {
     let manifest = NodeContent::Manifest(Manifest::default());
     let attempts = [
         write_node(root, "a.yaml", &request_node("B"), Reformat::Allow).map(drop),
-        write_node(root, "requisita.yaml", &manifest, Reformat::Allow).map(drop),
+        write_node(root, "sendpad.yaml", &manifest, Reformat::Allow).map(drop),
         create_node(root, "", &request_node("B")).map(drop),
         move_node(root, "a.yaml", "p/a.yaml", 1),
         delete_node(root, "a.yaml"),
@@ -269,10 +269,10 @@ fn newer_format_is_read_only() {
 #[test]
 fn unreadable_manifest_blocks_writing() {
     let conflict = "<<<<<<< HEAD\nformat: 1\n=======\nformat: 2\n>>>>>>> x\n";
-    let dir = collection(&[("requisita.yaml", conflict), ("a.yaml", REQUEST)]);
+    let dir = collection(&[("sendpad.yaml", conflict), ("a.yaml", REQUEST)]);
     let loaded = load_collection(dir.path()).unwrap();
     assert!(loaded.read_only);
-    assert_eq!(loaded.problems[0].path, "requisita.yaml");
+    assert_eq!(loaded.problems[0].path, "sendpad.yaml");
     assert!(loaded.request("a.yaml").is_some());
     let written = write_node(dir.path(), "a.yaml", &request_node("B"), Reformat::Allow);
     assert!(matches!(written, Err(StoreError::Unreadable(_))));
@@ -325,7 +325,7 @@ fn rejects_path_outside_root() {
         ".oculto.yaml",
         "environments/dev.yaml",
         "p/folder.yaml",
-        "requisita.yaml",
+        "sendpad.yaml",
         absolute.as_str(),
     ];
     #[cfg(unix)]
@@ -384,7 +384,7 @@ fn duplicate_and_reserved_names_get_unique_slug() {
         ("Criar usua\u{301}rio", "criar-usuario-3.yaml"),
         ("GET /a/../b", "get-a-b.yaml"),
         ("../../etc/passwd", "etc-passwd.yaml"),
-        ("requisita", "requisita-2.yaml"),
+        ("sendpad", "sendpad-2.yaml"),
         ("Folder", "folder-2.yaml"),
         (" !? ", "sem-nome.yaml"),
         ("日本語", "日本語.yaml"),
@@ -503,23 +503,23 @@ fn delete_refuses_folder_with_files_the_app_does_not_show() {
     // Outra coleção guardada na pasta: o app também não a mostra.
     fs::rename(
         dir.path().join("p/q/foto.png"),
-        dir.path().join("p/q/requisita.yaml"),
+        dir.path().join("p/q/sendpad.yaml"),
     )
     .unwrap();
     let refused = delete_node(dir.path(), "p").unwrap_err();
     assert!(
-        refused.to_string().contains("p/q/requisita.yaml"),
+        refused.to_string().contains("p/q/sendpad.yaml"),
         "{refused}"
     );
     assert!(dir.path().join("p/a.yaml").exists());
 
-    fs::remove_file(dir.path().join("p/q/requisita.yaml")).unwrap();
+    fs::remove_file(dir.path().join("p/q/sendpad.yaml")).unwrap();
     delete_node(dir.path(), "p").unwrap();
     assert!(!dir.path().join("p").exists());
 }
 
 #[test]
-fn create_refuses_dir_with_requisita_yaml() {
+fn create_refuses_dir_with_sendpad_yaml() {
     let dir = collection(&[]);
     let before = snapshot(dir.path());
     let created = create_collection(dir.path(), "Outra");
@@ -534,7 +534,7 @@ fn create_collection_only_adds_files() {
     create_collection(dir.path(), "Minha API").unwrap();
     assert_eq!(read(dir.path(), "README.md"), "meu");
     assert_eq!(
-        read(dir.path(), "requisita.yaml"),
+        read(dir.path(), "sendpad.yaml"),
         "format: 1\nname: Minha API\n"
     );
     assert_eq!(read(dir.path(), ".gitignore"), "*.local.yaml\n");
@@ -599,7 +599,7 @@ fn import_writes_the_whole_tree() {
             "environments/producao-2.yaml",
             "environments/producao.local.yaml",
             "environments/producao.yaml",
-            "requisita.yaml",
+            "sendpad.yaml",
             "usuarios",
             "usuarios/criar-2.yaml",
             "usuarios/criar.yaml",
@@ -787,7 +787,7 @@ fn update_keeps_permissions_and_leaves_no_temporary() {
     let written = write_node(dir.path(), "a.yaml", &request_node("C"), Reformat::Refuse);
     assert!(matches!(written, Err(StoreError::Io { .. })));
     let files: Vec<_> = snapshot(dir.path()).into_keys().collect();
-    assert_eq!(files, ["a.yaml", "requisita.yaml"]);
+    assert_eq!(files, ["a.yaml", "sendpad.yaml"]);
     assert!(read(dir.path(), "a.yaml").contains("name: B"));
 }
 
@@ -795,7 +795,7 @@ fn update_keeps_permissions_and_leaves_no_temporary() {
 fn auth_and_scripts_are_inherited_in_order() {
     let dir = collection(&[
         (
-            "requisita.yaml",
+            "sendpad.yaml",
             "format: 1\nname: Demo\nauth:\n  type: bearer\n  token: raiz\nbefore: colecao\n",
         ),
         ("p/folder.yaml", "name: P\nbefore: pasta\nafter: pasta\n"),

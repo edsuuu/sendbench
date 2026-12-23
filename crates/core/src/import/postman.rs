@@ -12,7 +12,7 @@ use crate::model::{
     Node, Part, Request, RequestNode, Variables,
 };
 
-/// Dinâmicas que o Requisita tem com o mesmo nome.
+/// Dinâmicas que o sendpad tem com o mesmo nome.
 const DYNAMIC: &[&str] = &["$uuid", "$timestamp", "$isoTimestamp", "$randomInt"];
 
 pub(super) fn convert(document: &Value) -> Result<Imported, ImportError> {

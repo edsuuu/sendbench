@@ -8,6 +8,6 @@ import './styles/base.css';
 const workspace = new WorkspaceState(new Backend());
 mount(App, { target: document.getElementById('app')!, props: { workspace } });
 
-if ('__REQUISITA_MEASURE__' in window) {
+if ('__SENDPAD_MEASURE__' in window) {
   import('./lib/Measure').then(({ Measure }) => new Measure(workspace).run());
 }

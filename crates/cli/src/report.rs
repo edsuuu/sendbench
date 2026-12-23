@@ -1,11 +1,11 @@
-//! Relatórios do `requisita run`: texto e JSON, sem headers, sem corpos e sem segredos.
+//! Relatórios do `sendpad run`: texto e JSON, sem headers, sem corpos e sem segredos.
 
 use std::cmp::Reverse;
 use std::collections::HashSet;
 
-use requisita_core::execute::RunSummary;
-use requisita_core::model::{Collection, Execution, Field, TestResult};
-use requisita_core::store::GITIGNORE_FILE;
+use sendpad_core::execute::RunSummary;
+use sendpad_core::model::{Collection, Execution, Field, TestResult};
+use sendpad_core::store::GITIGNORE_FILE;
 use serde::Serialize;
 use url::{Position, Url};
 

@@ -3,8 +3,8 @@
 use std::ops::ControlFlow;
 use std::path::PathBuf;
 
-use requisita_core::execute::{self, RunRefused, RunSummary};
-use requisita_core::model::{Execution, TestResult};
+use sendpad_core::execute::{self, RunRefused, RunSummary};
+use sendpad_core::model::{Execution, TestResult};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Runtime, State};
 

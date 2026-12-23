@@ -2,10 +2,10 @@
 
 use std::path::PathBuf;
 
-use requisita_core::curl::to_curl;
-use requisita_core::execute::{execute_request, resolve_request, send_options};
-use requisita_core::http::{HttpError, with_checked_files};
-use requisita_core::model::Execution;
+use sendpad_core::curl::to_curl;
+use sendpad_core::execute::{execute_request, resolve_request, send_options};
+use sendpad_core::http::{HttpError, with_checked_files};
+use sendpad_core::model::Execution;
 use serde::Serialize;
 use tauri::{AppHandle, Runtime, State};
 use tauri_plugin_dialog::DialogExt;

@@ -59,7 +59,9 @@ p {
   align-items: center;
   margin-right: auto;
   color: var(--text-0);
-  font: 720 19px var(--title);
+  font: 760 21px var(--title);
+  font-variation-settings: 'MONO' 1;
+  letter-spacing: -0.04em;
 }
 
 .brand img {
@@ -76,7 +78,7 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(46px, 8vw, 112px);
+  font-size: clamp(46px, 8vw, 84px);
   font-weight: 800;
   line-height: 1.02;
 }
@@ -115,7 +117,7 @@ h1 span {
   background: var(--accent-hover);
 }
 
-/* Primeira dobra: a janela é grafite, o arquivo é papel */
+/* Primeira dobra: a coleção é um bloco, cada arquivo é uma folha presa na faixa de cima */
 
 .hero {
   padding: 28px var(--edge) 0;
@@ -174,21 +176,23 @@ h1 span {
 .sheet {
   color: var(--text-0);
   background: var(--bg-1);
-  box-shadow: 0 0 0 1px var(--bg-3), 0 18px 48px rgb(0 0 0 / 0.28);
+  /* As folhas de baixo */
+  box-shadow: 0 0 0 1px var(--bg-3), 0 5px 0 var(--bg-2), 0 5px 0 1px var(--bg-3), 0 10px 0 var(--bg-2), 0 10px 0 1px var(--bg-3), 0 28px 48px rgb(0 0 0 / 0.28);
 }
 
 .sheet-head {
   display: flex;
   gap: 8px;
   align-items: center;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--bg-3);
+  padding: 9px 14px 13px;
+  /* O picote por onde a folha se solta */
+  background: radial-gradient(circle, var(--bg-1) 1.75px, transparent 2.25px) 0 100% / 10px 6px repeat-x var(--send);
+  color: var(--on-send);
   font: 600 13px / 18px var(--font-mono);
 }
 
 .sheet-head > [data-summary] {
   margin-left: auto;
-  color: var(--text-1);
   font-weight: 400;
 }
 
@@ -237,6 +241,16 @@ h1 span {
   overflow-y: auto;
 }
 
+.stage .leaf {
+  position: absolute;
+  inset: 40px 0 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+  background: var(--bg-1);
+  box-shadow: 0 0 0 1px var(--bg-3), 0 12px 32px rgb(0 0 0 / 0.24);
+  pointer-events: none;
+}
+
 /* --covered é quanto o papel cobre da janela: o conteúdo rola acima dessa faixa */
 .stage [data-response] > .pane-body {
   margin-bottom: var(--covered);
@@ -265,7 +279,7 @@ h1 span {
 
 .stage > p {
   position: absolute;
-  bottom: 28px;
+  bottom: 18px;
   left: 0;
   width: min(420px, calc(100% - 540px));
   margin: 0;
@@ -376,7 +390,7 @@ h1 span {
 }
 
 .ci h2 {
-  font: 640 clamp(23px, 4.7vw, 66px) / 1.2 var(--font-mono);
+  font: 640 clamp(23px, 5vw, 74px) / 1.2 var(--font-mono);
   letter-spacing: -0.05em;
 }
 
@@ -524,6 +538,13 @@ h1 span {
   margin-right: auto;
 }
 
+/* Ao lado do texto, o título cabe em duas linhas e o bloco aparece inteiro na primeira dobra */
+@media (min-width: 1041px) {
+  h1 {
+    font-size: min(84px, calc((100vw - 500px) / 10.5));
+  }
+}
+
 @media (max-width: 1380px) {
   .stage .sheet {
     right: 0;
@@ -576,6 +597,10 @@ h1 span {
     margin-top: 112px;
   }
 
+  .turn {
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  }
+
   .move {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -613,7 +638,7 @@ h1 span {
     position: static;
     width: auto;
     max-width: 52ch;
-    margin-top: 16px;
+    margin-top: 30px;
   }
 }
 
@@ -676,8 +701,7 @@ h1 span {
   }
 
   .turn > .icon {
-    rotate: 180deg;
-    scale: -1 1;
+    rotate: 90deg;
   }
 
   .terminal {

@@ -66,7 +66,7 @@ pub fn menu<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     if let Some(app_menu) = items.first().and_then(|item| item.as_submenu()) {
         let last = app_menu.items()?.len().saturating_sub(1);
         app_menu.remove_at(last)?;
-        let label = "Encerrar Requisita";
+        let label = "Encerrar sendpad";
         let quit = MenuItem::with_id(app, QUIT, label, true, Some("CmdOrCtrl+Q"))?;
         app_menu.append(&quit)?;
     }

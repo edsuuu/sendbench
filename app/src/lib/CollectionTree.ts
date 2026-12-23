@@ -130,7 +130,7 @@ export class CollectionTree {
       pushed.push(node);
     }
     const locked = [...pushed, ...(seq === own ? [] : [moved])].find((node) => node.lossy);
-    if (locked) throw new Error(`${locked.path} tem comentários ou formatação que o Requisita não mantém. Converta o arquivo antes de reordenar.`);
+    if (locked) throw new Error(`${locked.path} tem comentários ou formatação que o sendpad não mantém. Converta o arquivo antes de reordenar.`);
 
     const steps = pushed.map((node, position) => ({ from: node.path, to: node.path, seq: seq + position + 1 }));
     return seq === own && to === path ? steps.reverse() : [...steps.reverse(), { from: path, to, seq }];

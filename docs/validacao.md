@@ -4,7 +4,7 @@ QA em 2026-12-23, commit `7083fc9`, macOS 27.2 ARM64, Rust 1.97.1, Node 24.15.0.
 
 ## Como foi conferido
 
-Clone limpo numa pasta temporária, com os comandos do README. `requisita` abaixo é o binário desse clone. As coleções são fictícias e o servidor é local, em `127.0.0.1:4131`, e devolve o que recebeu.
+Clone limpo numa pasta temporária, com os comandos do README. `sendpad` abaixo é o binário desse clone. As coleções são fictícias e o servidor é local, em `127.0.0.1:4131`, e devolve o que recebeu.
 
 O Mac estava com a tela bloqueada. A tela do dono não foi capturada nem desbloqueada. Por isso a janela foi conferida de dois jeitos:
 
@@ -21,7 +21,7 @@ Limites desse método:
 
 | n | critério | estado | evidência |
 |---|---|---|---|
-| 1 | Fio de ponta a ponta | passou | `requisita send eco/ambiente.yaml --env dev` e Cmd+Enter na janela: 200, 1 ms, 245 bytes, os mesmos 6 headers e o mesmo JSON; o terminal mostra `set-cookie: ***`. Trocar a URL e enviar em 16 ms mandou `/nX`, o que estava na tela. |
+| 1 | Fio de ponta a ponta | passou | `sendpad send eco/ambiente.yaml --env dev` e Cmd+Enter na janela: 200, 1 ms, 245 bytes, os mesmos 6 headers e o mesmo JSON; o terminal mostra `set-cookie: ***`. Trocar a URL e enviar em 16 ms mandou `/nX`, o que estava na tela. |
 | 2 | Tela em três colunas | passou | O mouse levou os divisores de 326 para 388 px e de 820 para 923 px. As setas movem 16 px. Ao reabrir, 372 e 891 px, iguais aos de antes. |
 | 3 | Coleção em arquivos | passou | Criar coleção, pasta e request gerou YAML legível e manteve a regra que já estava no `.gitignore`. Trocar um header mudou 1 linha no `git diff`. Abrir 7 requests sem editar deixou `git status` vazio. Arquivo com comentário só abriu para leitura até "Converter e editar"; campo desconhecido virou problema com a linha. Criar e importar por cima foram recusados. Trocar de request (8 de 8 vezes), perder o foco, fechar a janela e Cmd+Q gravaram a última edição. Mudança feita por fora apareceu ao voltar. |
 | 4 | Ambientes | passou | `dev` e `prod` trocam `{{sabor}}` no terminal e na janela. Falta de valor lista `nao_existe, outra` e não envia. `environments/dev.local.yaml` criado à mão, sem `.gitignore`, sumiu de `git status -uall` depois de `send` e, em outra cópia, depois de abrir pela janela. |
@@ -29,13 +29,13 @@ Limites desse método:
 | 6 | Testes em script | passou | `rq.test` passa e falha por teste, no terminal e na aba Testes. "Antes" mudou header e variável. `pm` e `insomnia` funcionam. `async`, Promise e `done` saem como falhou. |
 | 7 | Sandbox | passou | Laço interrompido em 5000 ms e memória parada em 32 MB, no terminal e na janela. `require`, `fetch`, `process`, `XMLHttpRequest`, `Deno`, `std` e `os` não existem. Durante o laço a janela trocou de request, com pior intervalo de 16 ms. |
 | 8 | Rodar a coleção | passou | Demo: saída 0, 5 requests, 6 testes, token do login usado no perfil; o Rodar da janela deu o mesmo. Teste falho: 1. YAML inválido, pasta, ambiente, coleção vazia e formato 99: 2, com o motivo e nenhum pedido no servidor. `--reporter json` é válido, sem headers nem corpos, e nenhum dos 4 segredos usados apareceu. |
-| 9 | Mock | passou | `requisita mock --port 4130` e o botão do app na 4132: `curl` recebeu 200 e 201 com headers e corpo do exemplo e 404 com a lista de rotas. Porta ocupada deu "porta 4130 em uso" nos dois. Só em `127.0.0.1`; o endereço da rede local recusou. Desligar soltou a porta. |
-| 10 | Importar do Postman | passou | `requisita import loja.json amb.json --out pm`, arquivos escritos para o QA: pasta, corpo, auth, scripts, exemplo e variáveis, segredo em `*.local.yaml` e 9 avisos. A janela gerou os mesmos arquivos (`diff -r` vazio). `run` executou as 5 requests; só falhou a que tinha script já apontado no relatório. |
+| 9 | Mock | passou | `sendpad mock --port 4130` e o botão do app na 4132: `curl` recebeu 200 e 201 com headers e corpo do exemplo e 404 com a lista de rotas. Porta ocupada deu "porta 4130 em uso" nos dois. Só em `127.0.0.1`; o endereço da rede local recusou. Desligar soltou a porta. |
+| 10 | Importar do Postman | passou | `sendpad import loja.json amb.json --out pm`, arquivos escritos para o QA: pasta, corpo, auth, scripts, exemplo e variáveis, segredo em `*.local.yaml` e 9 avisos. A janela gerou os mesmos arquivos (`diff -r` vazio). `run` executou as 5 requests; só falhou a que tinha script já apontado no relatório. |
 | 11 | Importar do Insomnia | passou | YAML v5: `{{ _.nome }}` virou `{{nome}}`, ambiente base virou variável da coleção, subambiente virou ambiente, 4 avisos (tag `uuid`, `sendRequest`, digest e segredo do ambiente base). `diff -r` vazio entre terminal e janela, e a coleção rodou. |
 | 12 | Copiar como cURL | passou | As 11 requests do critério 5 copiadas pelo menu da janela. O texto lido da área de transferência de teste rodou em bash e em zsh, e o servidor recebeu a mesma request nas 22 vezes. `@/etc/hosts` foi como texto. |
 | 13 | Teclado e acessibilidade | passou | Cmd+N, nome, URL, Cmd+Enter e Tab até a resposta, sem mouse; Cmd+K, Cmd+E e Esc também. Foco visível nas 26 paradas do Tab nos dois temas, inclusive nos editores (barra e cursor na cor de destaque). Contraste AA pelo teste automático do `ci.sh`. Com `prefers-reduced-motion` ligado no Chrome, o CSS do app zera as durações e para a barra de progresso. |
 | 14 | Não quebra com entrada ruim | passou | YAML inválido marcado com arquivo, linha e erro, e o resto abriu. DNS, conexão recusada e TLS com a causa no terminal e na janela; tempo esgotado no terminal. 50 MB na tela em 0,26 s, com o aviso dos 5 MB; "Salvar resposta" gerou arquivo com o mesmo `shasum -a 256`, sem novo pedido ao servidor. |
-| 15 | Desempenho | passou | `cargo test --release -p requisita-core load_500 -- --nocapture`: 500 requests em 29 ms. Janela, em build de debug: abrir 500 em 168 a 177 ms (3 vezes), trocar de request em até 14 ms (6 vezes). `env -i PATH=/usr/bin:/bin requisita send` rodou sem Node. |
+| 15 | Desempenho | passou | `cargo test --release -p sendpad-core load_500 -- --nocapture`: 500 requests em 29 ms. Janela, em build de debug: abrir 500 em 168 a 177 ms (3 vezes), trocar de request em até 14 ms (6 vezes). `env -i PATH=/usr/bin:/bin sendpad send` rodou sem Node. |
 | 16 | Identidade própria | passou | Os 293 crates do macOS e os 19 pacotes npm de produção estão em `docs/licencas-terceiros.md`. Nenhum desenho dos ícones é igual aos do Insomnia. O visual portado é pedido do dono e está no `NOTICE`. |
 | 17 | Pronto para publicar | não testado | Passou: os três comandos de instalar no clone limpo, `send`, `run` e o exemplo de CI do README, `scripts/ci.sh`, arquivos do repositório, prints e vídeo na página. Falta, no caminho do app, uma pessoa escolher `examples/demo` no seletor do macOS e confirmar. |
 
@@ -47,7 +47,7 @@ Nenhum derruba critério.
 
 1. Seguir o README até o fim de "Instalar".
 2. `bash scripts/ci.sh`
-3. Abrir `target/debug/requisita-app`.
+3. Abrir `target/debug/sendpad-app`.
 
 Esperado: o app abre como antes. Obtido: o binário foi trocado por um que busca a tela em `127.0.0.1:4139`, onde não há servidor. O `cargo test --workspace` compila sem a tela embutida, no mesmo lugar. Repetir o `tauri build` do README resolve. Quem contribui passa por isso.
 
@@ -62,7 +62,7 @@ Esperado: campo vazio. Obtido: "Primeira". Quem digita sem olhar cria "PrimeiraS
 
 - Erro de rede repete a causa: duas vezes em DNS, três em TLS, no terminal e na janela.
 - Erro de script pode apontar a linha errada: script de uma linha com `insomnia.sendRequest` falha com "(linha 28)".
-- O menu do macOS está meio em inglês ("File", "Hide requisita-app", "Close Window") e meio em português ("Encerrar Requisita").
+- O menu do macOS está meio em inglês ("File", "Hide sendpad-app", "Close Window") e meio em português ("Encerrar sendpad").
 
 ## Mídia do site
 
@@ -74,9 +74,9 @@ No Chrome sem janela, em 1440, 768 e 375 px, as cinco imagens carregam, o vídeo
 
 | Comando | Resultado |
 |---|---|
-| Clone limpo: `npm --prefix app ci`, `npm --prefix app run tauri build -- --debug --no-bundle`, `cargo build -p requisita-cli` | saída 0, 4 min 33 s |
+| Clone limpo: `npm --prefix app ci`, `npm --prefix app run tauri build -- --debug --no-bundle`, `cargo build -p sendpad-cli` | saída 0, 4 min 33 s |
 | `bash scripts/ci.sh` no clone | saída 0; Vitest 79, Rust 215 |
-| `requisita run examples/demo --env local --var base=http://127.0.0.1:4130 --reporter json > resultado.json` | saída 0; JSON válido, 5 requests, 6 testes |
+| `sendpad run examples/demo --env local --var base=http://127.0.0.1:4130 --reporter json > resultado.json` | saída 0; JSON válido, 5 requests, 6 testes |
 
 ## Não testado
 
