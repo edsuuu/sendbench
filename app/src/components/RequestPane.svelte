@@ -41,7 +41,7 @@
     <div class="pane-head url-head"><UrlBar {workspace} {view} /></div>
     <div class="tabs-row">
       <Tabs id="request" label="Request" items={tabs} selected={tab} onselect={(id) => (tab = id)} />
-      {#if draft.dirty}<span class="unsaved"><Icon name="edit" />Não salvo</span>{/if}
+      {#if draft.dirty}<span class="unsaved"><Icon name="edit" /><span class="unsaved-label">Não salvo</span></span>{/if}
       <button type="button" class="btn" data-kind="icon" aria-label="Mais ações" title="Mais ações" aria-haspopup="menu" onclick={openMenu}><Icon name="more" /></button>
     </div>
     <ReadOnlyBanner {workspace} />

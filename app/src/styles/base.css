@@ -194,7 +194,7 @@ textarea {
 
 .workspace {
   --sidebar-width: 280px;
-  --request-width: 50%;
+  --request-width: 52%;
   display: grid;
   grid-template-columns: min(var(--sidebar-width), calc(100% - 562px)) 1px minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
@@ -621,6 +621,38 @@ input[type='checkbox']:disabled {
   box-shadow: inset 0 -1px var(--bg-3);
   scroll-padding-inline: var(--space-5);
   scrollbar-width: none;
+}
+
+/* Abas que não cabem esmaecem na borda, com uma seta para o lado em que continuam */
+.tabs[data-hidden~='start']::before,
+.tabs[data-hidden~='end']::after {
+  position: sticky;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center end;
+  width: var(--space-5);
+  height: calc(100% - 1px);
+  background: linear-gradient(to right, transparent, var(--bg-1) 60%);
+  color: var(--text-1);
+  font-size: var(--size-2);
+  pointer-events: none;
+}
+
+.tabs[data-hidden~='start']::before {
+  left: 0;
+  place-items: center start;
+  margin-right: calc(-1 * var(--space-5));
+  background: linear-gradient(to left, transparent, var(--bg-1) 60%);
+  content: '‹';
+  content: '‹' / '';
+}
+
+.tabs[data-hidden~='end']::after {
+  right: 0;
+  margin-left: calc(-1 * var(--space-5));
+  content: '›';
+  content: '›' / '';
 }
 
 .tabs > [role='tab'] {
@@ -1581,7 +1613,6 @@ input[type='checkbox']:disabled {
   font-size: var(--size-1);
 }
 
-/* Coluna estreita: as abas rolam em uma linha e somem na borda antes do botão de ações */
 #app .panes > .pane {
   container: pane / inline-size;
 }
@@ -1596,17 +1627,30 @@ input[type='checkbox']:disabled {
   }
 }
 
-@container pane (max-width: 420px) {
+@container pane (max-width: 640px) {
+  .tabs-row > .unsaved,
+  .tabs-row > .btn {
+    margin-right: var(--space-1);
+  }
+
+  .unsaved-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* As seis abas da request cabem na janela de 1280 px, que é a de abertura */
+@container pane (max-width: 560px) {
   .tabs > [role='tab'] {
     gap: 4px;
     padding: 0 6px;
   }
+}
 
-  .tabs-row > .tabs {
-    padding-right: var(--space-4);
-    mask-image: linear-gradient(to left, transparent, #000 var(--space-4));
-  }
-
+@container pane (max-width: 420px) {
   .response-summary {
     gap: 5px;
   }

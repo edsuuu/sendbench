@@ -22,11 +22,22 @@
   let { id, label, items, selected, onselect }: Props = $props();
   let list: HTMLDivElement;
   let width = $state(0);
+  let hidden = $state('');
 
   $effect(() => {
     void [selected, width];
     list.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   });
+
+  $effect(() => {
+    void [items, width];
+    findHidden();
+  });
+
+  function findHidden(): void {
+    const { scrollLeft, scrollWidth, clientWidth } = list;
+    hidden = [scrollLeft > 1 ? 'start' : '', scrollLeft + clientWidth < scrollWidth - 1 ? 'end' : ''].join(' ').trim();
+  }
 
   async function onkeydown(event: KeyboardEvent): Promise<void> {
     const position = items.findIndex((item) => item.id === selected);
@@ -40,7 +51,7 @@
   }
 </script>
 
-<div class="tabs" role="tablist" aria-label={label} tabindex="-1" bind:this={list} bind:clientWidth={width} {onkeydown}>
+<div class="tabs" role="tablist" aria-label={label} tabindex="-1" bind:this={list} bind:clientWidth={width} data-hidden={hidden || undefined} onscroll={findHidden} {onkeydown}>
   {#each items as item (item.id)}
     <button
       type="button"
