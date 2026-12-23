@@ -405,6 +405,12 @@ pub struct HttpResponse {
     /// Por que o corpo inteiro não foi para `body_file`, quando deveria.
     #[serde(skip)]
     pub spool_failure: Option<String>,
+    /// `HTTP/1.1` ou `HTTP/2.0`.
+    pub protocol: String,
+    /// Quem respondeu, como `127.0.0.1:4010`.
+    pub remote_address: Option<String>,
+    /// O endereço que respondeu. Muda quando há redirecionamento.
+    pub final_url: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

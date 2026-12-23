@@ -26,7 +26,10 @@
     "truncated": true,
     "body_file": "/cache/respostas/.tmpAb12Cd",
     "elapsed_ms": 12,
-    "size_bytes": 52428800
+    "size_bytes": 52428800,
+    "protocol": "HTTP/1.1",
+    "remote_address": "127.0.0.1:4010",
+    "final_url": "http://127.0.0.1:4010/eco?origem=demo"
   },
   "tests": [],
   "logs": [],

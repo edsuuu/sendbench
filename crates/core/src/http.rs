@@ -134,6 +134,9 @@ pub async fn send(
     let started = Instant::now();
     let response = builder.headers(headers).send().await?;
     let status = response.status();
+    let protocol = format!("{:?}", response.version());
+    let remote_address = response.remote_addr().map(|address| address.to_string());
+    let final_url = response.url().to_string();
     let response_headers = response
         .headers()
         .iter()
@@ -150,6 +153,9 @@ pub async fn send(
         elapsed_ms: started.elapsed().as_millis() as u64,
         size_bytes: received.size_bytes,
         spool_failure: received.spool_failure,
+        protocol,
+        remote_address,
+        final_url,
     })
 }
 

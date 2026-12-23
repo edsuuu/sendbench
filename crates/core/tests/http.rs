@@ -367,6 +367,19 @@ async fn redirects_stop_at_the_limit() {
 }
 
 #[tokio::test]
+async fn response_tells_who_answered_and_where() {
+    let mut case = Case::new(get("/redirect?n=1"));
+    let execution = case.send().await;
+    let response = execution.response.unwrap();
+
+    assert_eq!(response.protocol, "HTTP/1.1");
+    let address = response.remote_address.unwrap();
+    assert!(address.starts_with("127.0.0.1:"));
+    assert!(execution.request.url.ends_with("/redirect?n=1"));
+    assert_eq!(response.final_url, format!("http://{address}/redirect?n=0"));
+}
+
+#[tokio::test]
 async fn cookies_are_kept_in_the_session() {
     let mut case = Case::new(get("/cookie"));
     case.send().await;
