@@ -66,16 +66,16 @@ Esperado: campo vazio. Obtido: "Primeira". Quem digita sem olhar cria "PrimeiraS
 
 ## Mídia do site
 
-Cinco prints de 2560 x 1536 e `demo.mp4` (31 s, 1920 x 1152, sem som) em `site/midia/`, gravados de novo em 2026-12-23 com o nome e o símbolo do sendbench. É o app em execução, com o mock dele na porta 4130 e dados fictícios. Os prints e um quadro por segundo do vídeo foram abertos e olhados.
+Sete prints de 2560 x 1536 e `demo.mp4` (36 s, 1920 x 1152, sem som) em `site/midia/`, gravados em 2026-12-23. É o app em execução, com o mock dele na porta 4622 e dados fictícios. Os prints e todos os quadros diferentes do vídeo foram abertos e olhados.
 
 Como gravar de novo:
 
 1. Copie o repositório para uma pasta temporária e acrescente na cópia um módulo que lê comandos da entrada padrão: rodar JavaScript na janela, mudar o tamanho dela e gravar a imagem de `WKWebView.takeSnapshot`.
 2. Rode com um `HOME` temporário, com a coleção `examples/demo` numa pasta `projetos/loja-api` e só ela na lista de recentes. Assim nenhum caminho pessoal aparece.
-3. Com a janela em 1280 x 800, siga a ordem: abrir a coleção, ligar o mock, enviar três requests, rodar a coleção, desligar o mock e importar do Postman. A janela não está na frente, então o roteiro zera as durações do CSS e troca o `requestAnimationFrame` por um temporizador. Por isso o vídeo não mostra transições.
+3. Com a janela em 1280 x 800, siga a ordem: abrir a coleção, ligar o mock, enviar **Listar pedidos**, filtrar, dobrar, ver a linha do tempo, completar uma variável em **Criar pedido**, enviar, abrir o histórico, rodar a coleção, ver os acessos do mock e importar do Postman. A janela não está na frente, então o roteiro zera as durações do CSS e troca o `requestAnimationFrame` por um temporizador. Por isso o vídeo não mostra transições.
 4. Corte os 64 px vazios do pé de cada imagem e junte os quadros com `ffmpeg` em H.264, 15 quadros por segundo.
 
-No Chrome sem janela, em 1440, 768 e 375 px, as cinco imagens carregam, o vídeo toca, não há erro nem rolagem horizontal.
+No Chrome sem janela, em 1440, 768 e 375 px, as sete imagens carregam, o vídeo toca, não há erro nem rolagem horizontal.
 
 ## Comandos principais
 
@@ -112,3 +112,14 @@ Depois da revisão da troca de nome, também em 2026-12-23:
 - Abas da request em uma linha só com a janela em 900 px. Conferido com IPC simulado, nos dois temas. Num `WKWebView` fora da tela, em 900 px, a aba clicada fica inteira na vista. No Chrome sem janela, em 1440, 1280, 900, 768 e 375 px, também por teclado e ao diminuir a janela de 1280 para 900 px. Não conferido na janela do app em execução. As duas capturas `app-900-request-*` são novas; as outras imagens não mudam, porque a regra só vale em coluna de até 420 px.
 - `bash scripts/ci.sh`: saída 0; Vitest 80, Rust 216.
 - `node scripts/pagina.mjs`: sem problemas.
+
+## Tela igual à do Insomnia
+
+Conferido em 2026-12-23. As medidas estão em `docs/evidencias/design/medidas.md`.
+
+- `bash scripts/ci.sh`: saída 0; Vitest 124, Rust 217.
+- `sendbench run examples/demo` contra o mock: 11 requests e 14 testes, sem falha.
+- No app em execução, com a janela oculta: enviar, filtrar por JSONPath, dobrar um bloco, linha do tempo, completar `{{$isoTimestamp}}` no corpo, histórico, rodar a coleção, acessos do mock e leitura do arquivo a importar.
+- No Chrome sem janela, com IPC simulado, nos dois temas: as mesmas telas mais ambientes, busca, erro e envio em andamento. Em 900 px não há rolagem lateral.
+- Defeitos achados e corrigidos: o aviso do mock sem acesso ficava fora da vista, e a caixa marcada perdia o fundo quando a janela não estava em foco.
+- Não testado: a janela do app em foco, com teclado e ponteiro de verdade; leitor de tela; Linux e Windows. O Insomnia não foi aberto: a comparação usa o código dele.
