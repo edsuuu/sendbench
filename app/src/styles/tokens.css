@@ -36,8 +36,10 @@
   --tag-err: #e15251;
   --tag-info: #20aed9;
   --on-tag: #111111;
+  --method-mix: 50%;
+  --pill-mix: 60%;
   --scrim: rgb(30 30 30 / 0.8);
-  --shadow-float: 0 0 0 1px #464646, 0 12px 32px rgb(0 0 0 / 0.45);
+  --shadow-float: 0 0 0 1px #464646, 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
 [data-theme='light'] {
@@ -67,8 +69,10 @@
   --tag-err: #da5b56;
   --tag-info: #20aed9;
   --on-tag: #111111;
+  --method-mix: 100%;
+  --pill-mix: 100%;
   --scrim: rgb(230 240 250 / 0.8);
-  --shadow-float: 0 0 0 1px #d9d9d9, 0 12px 32px rgb(27 29 31 / 0.18);
+  --shadow-float: 0 0 0 1px #d9d9d9, 0 8px 24px rgb(27 29 31 / 0.14);
 }
 
 @media (prefers-color-scheme: light) {
@@ -99,8 +103,10 @@
     --tag-err: #da5b56;
     --tag-info: #20aed9;
     --on-tag: #111111;
+    --method-mix: 100%;
+    --pill-mix: 100%;
     --scrim: rgb(230 240 250 / 0.8);
-    --shadow-float: 0 0 0 1px #d9d9d9, 0 12px 32px rgb(27 29 31 / 0.18);
+    --shadow-float: 0 0 0 1px #d9d9d9, 0 8px 24px rgb(27 29 31 / 0.14);
   }
 }
 
@@ -118,11 +124,11 @@
 :root {
   --font-ui: system-ui, sans-serif;
   --font-mono: 'Recursive Mono', ui-monospace, monospace;
-  --size-0: 11px;
-  --size-1: 12px;
+  --size-0: 10px;
+  --size-1: 11px;
   --size-2: 13px;
-  --size-3: 14px;
-  --size-4: 16px;
+  --size-3: 15px;
+  --size-4: 19px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -130,12 +136,13 @@
   --space-5: 24px;
   --radius-1: 3px;
   --radius-2: 4px;
-  --radius-3: 6px;
+  --radius-3: 4px;
   --radius-pill: 999px;
-  --row: 28px;
+  --row: 27px;
   --row-tree: 32px;
+  --indent: 13px;
   --topbar: 50px;
-  --head: 47px;
+  --head: 37px;
   --tabs: 37px;
   --statusbar: 30px;
   --window-controls: 0px;
