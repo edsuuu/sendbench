@@ -4,6 +4,7 @@
     label: string;
     count?: string | number;
     tone?: 'ok' | 'err';
+    filled?: boolean;
   }
 </script>
 
@@ -50,7 +51,7 @@
       tabindex={item.id === selected ? 0 : -1}
       onclick={() => onselect(item.id)}
     >
-      {item.label}{#if item.count}<span class="count" data-tone={item.tone}>{item.count}</span>{/if}
+      {item.label}{#if item.count}<span class="count" data-tone={item.tone}>{item.count}</span>{:else if item.filled}<span class="tab-dot"><span class="visually-hidden">, preenchido</span></span>{/if}
     </button>
   {/each}
 </div>

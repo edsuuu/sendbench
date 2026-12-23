@@ -23,16 +23,16 @@
   const enabled = (items: { disabled?: boolean }[] = []) => items.filter((item) => !item.disabled).length;
   const tabs = $derived([
     { id: 'query', label: 'Parâmetros', count: enabled(request?.query) },
-    { id: 'body', label: 'Corpo' },
-    { id: 'auth', label: 'Auth' },
+    { id: 'body', label: 'Corpo', filled: Boolean(request?.body) },
+    { id: 'auth', label: 'Auth', filled: !['inherit', 'none', undefined].includes(request?.auth?.type) },
     { id: 'headers', label: 'Headers', count: enabled(request?.headers) },
-    { id: 'scripts', label: 'Scripts', count: [request?.before, request?.after].filter(Boolean).length },
+    { id: 'scripts', label: 'Scripts', filled: Boolean(request?.before || request?.after) },
     { id: 'examples', label: 'Exemplos', count: request?.examples?.length },
   ]);
 
   function openMenu(event: MouseEvent & { currentTarget: HTMLElement }): void {
     const { right, bottom } = event.currentTarget.getBoundingClientRect();
-    if (workspace.selected) view.openMenu(workspace.selected, right - 232, bottom + 4);
+    if (workspace.selected) view.openMenu(workspace.selected, right, bottom + 4, 'end');
   }
 </script>
 

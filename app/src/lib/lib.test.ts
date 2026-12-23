@@ -107,4 +107,5 @@ describe('CollectionTree', () => {
 test('sizes_and_times_are_readable', () => {
   expect([0, 95, 1434, 52428800].map((bytes) => Format.size(bytes))).toEqual(['0 B', '95 B', '1,4 KB', '50 MB']);
   expect([12, 1800].map((time) => Format.time(time))).toEqual(['12 ms', '1,8 s']);
+  expect([5, 90, 7200, 200_000].map((seconds) => Format.ago(0, seconds * 1000))).toEqual(['agora mesmo', 'há 1 minuto', 'há 2 horas', 'há 2 dias']);
 });

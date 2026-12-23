@@ -493,6 +493,7 @@ test('truncated_response_saves_without_resending', async () => {
   screen.answers.send_request = () => ({ ...truncated, response: { ...truncated.response, body_file: null } });
   screen.click('Enviar');
   await vi.waitFor(() => expect(screen.pane('Resposta')).toContain('Só o início desta resposta foi guardado'));
+  screen.click('Visualização: Formatado');
   expect(screen.button('Salvar resposta').disabled).toBe(true);
 });
 

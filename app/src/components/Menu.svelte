@@ -10,8 +10,9 @@
   const opener = document.activeElement as HTMLElement | null;
 
   onMount(() => {
-    left = Math.max(8, Math.min(menu.left, innerWidth - element.offsetWidth - 8));
-    top = Math.max(8, Math.min(menu.top, innerHeight - element.offsetHeight - 8));
+    left = Math.max(8, Math.min(menu.align === 'end' ? menu.left - element.offsetWidth : menu.left, innerWidth - element.offsetWidth - 8));
+    const isTooLow = menu.top + element.offsetHeight > innerHeight - 8;
+    top = Math.max(8, isTooLow ? Math.min(menu.top, innerHeight - 8) - element.offsetHeight : menu.top);
     options()[0]?.focus();
   });
 
@@ -54,10 +55,13 @@
 
 <div class="menu menu-floating" role="menu" aria-label={menu.label} tabindex="-1" bind:this={element} style:left="{left}px" style:top="{top}px" {onkeydown}>
   {#each menu.groups as group, position (position)}
-    {#if position > 0}<hr />{/if}
-    {#each group as item (item.label)}
+    {#if menu.titles?.[position]}<p class="menu-title">{menu.titles[position]}</p>{:else if position > 0}<hr />{/if}
+    {#each group as item, index (index)}
       <button type="button" role={item.checked === undefined ? 'menuitem' : 'menuitemradio'} aria-checked={item.checked} tabindex="-1" data-tone={item.tone} disabled={item.disabled} onclick={() => choose(item)}>
-        {item.label}{#if item.key}<kbd>{item.key}</kbd>{/if}{#if item.checked}<Icon name="pass" />{/if}
+        {#if item.tags}<span class="menu-tags">{#each item.tags as tag, order (order)}<span class="tag" data-family={tag.family}>{tag.text}</span>{/each}</span>{/if}
+        <span class="menu-label">{item.label}</span>
+        {#if item.hint}<span class="menu-hint">{item.hint}</span>{/if}
+        {#if item.key}<kbd>{item.key}</kbd>{/if}{#if item.checked}<Icon name="pass" />{/if}
       </button>
     {/each}
   {/each}

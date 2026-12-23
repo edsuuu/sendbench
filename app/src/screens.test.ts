@@ -128,7 +128,7 @@ test('mock_panel_shows_port_in_use_error', async () => {
 test('palette_finds_request_by_name_and_opens_it', async () => {
   screen = await Screen.opened(collectionFixture);
   shortcut('k');
-  const search = screen.get<HTMLInputElement>('[role="combobox"]');
+  const search = screen.get<HTMLInputElement>('dialog [role="combobox"]');
   screen.type(search, 'criar usu');
   expect(document.querySelectorAll('[role="option"]')).toHaveLength(1);
   screen.press('Enter', {}, search);
@@ -136,8 +136,8 @@ test('palette_finds_request_by_name_and_opens_it', async () => {
   expect(document.querySelector('dialog')).toBeNull();
 
   shortcut('k');
-  screen.type(screen.get<HTMLInputElement>('[role="combobox"]'), 'não existe isso');
-  expect(screen.get('[role="listbox"]').textContent).toContain('Nada com');
+  screen.type(screen.get<HTMLInputElement>('dialog [role="combobox"]'), 'não existe isso');
+  expect(screen.get('dialog [role="listbox"]').textContent).toContain('Nada com');
 });
 
 test('focus_reloads_changed_file', async () => {

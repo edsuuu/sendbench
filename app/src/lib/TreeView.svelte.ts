@@ -4,8 +4,15 @@ import { CollectionTree, type Direction } from './CollectionTree';
 import type { Problem, TreeNode } from './ipc';
 import type { WorkspaceState } from './WorkspaceState.svelte';
 
+export interface MenuTag {
+  text: string;
+  family?: number;
+}
+
 export interface MenuItem {
   label: string;
+  hint?: string;
+  tags?: MenuTag[];
   checked?: boolean;
   key?: string;
   tone?: 'err';
@@ -18,6 +25,8 @@ export interface OpenMenu {
   top: number;
   label: string;
   groups: MenuItem[][];
+  titles?: string[];
+  align?: 'end';
 }
 
 export type Sort = 'seq' | 'name' | 'method';
@@ -166,7 +175,7 @@ export class TreeView {
     await this.focus(this.visible[Math.min(position, this.visible.length - 1)] ?? null);
   }
 
-  openMenu(node: TreeNode, left: number, top: number): void {
+  openMenu(node: TreeNode, left: number, top: number, align?: 'end'): void {
     this.#focused = node.path;
     const isRequest = node.kind === 'request';
     const locked = !this.canChange;
@@ -196,7 +205,7 @@ export class TreeView {
       action: () => this.move(node, direction),
     }));
     const remove: MenuItem = { label: 'Apagar', key: '⌫', tone: 'err', disabled: locked, action: () => (this.removing = node) };
-    this.menu = { left, top, label: `Ações de ${CollectionTree.nameOf(node)}`, groups: [isRequest ? change : [...create, ...change], move, [remove]] };
+    this.menu = { left, top, align, label: `Ações de ${CollectionTree.nameOf(node)}`, groups: [isRequest ? change : [...create, ...change], move, [remove]] };
   }
 
   startRenaming(node: TreeNode): void {

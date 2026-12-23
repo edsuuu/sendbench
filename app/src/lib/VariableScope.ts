@@ -8,16 +8,32 @@ export interface TextPiece {
 
 export class VariableScope {
   static readonly PATTERN = /\{\{(.*?)\}\}/gs;
-  static readonly DYNAMIC = ['$uuid', '$timestamp', '$isoTimestamp', '$randomInt'];
+  static readonly DYNAMIC: Record<string, string> = {
+    $uuid: 'identificador aleatório',
+    $timestamp: 'segundos desde 1970',
+    $isoTimestamp: 'data e hora em ISO 8601',
+    $randomInt: 'inteiro de 0 a 1000',
+  };
+  static readonly HIDDEN = '••••••';
 
   #values: Map<string, string>;
+  #secrets: string[];
   #scripts: string;
   #scriptsSetUnknownNames: boolean;
 
-  constructor(layers: (Variables | undefined)[], scripts: string[] = []) {
+  constructor(layers: (Variables | undefined)[], scripts: string[] = [], secrets: string[] = []) {
     this.#values = new Map(layers.flatMap((layer) => Object.entries(layer ?? {})));
+    this.#secrets = secrets;
     this.#scripts = scripts.join('\n');
     this.#scriptsSetUnknownNames = /\.set\(\s*[^'"\s]/.test(this.#scripts);
+  }
+
+  /** Nome e o que mostrar ao lado dele. Segredo não aparece. */
+  variables(): [string, string][] {
+    const known = [...this.#values].map(([name, value]): [string, string] => [name, this.#secrets.includes(name) ? VariableScope.HIDDEN : value]);
+    const fromScripts = [...this.#scripts.matchAll(/(?<!headers)\.set\(\s*(['"])([\w.-]+)\1/g)].map(([, , name]) => name!);
+    const others = [...new Set(fromScripts)].filter((name) => !this.#values.has(name));
+    return [...known, ...others.map((name): [string, string] => [name, 'definida por script'])];
   }
 
   missingIn(value: unknown): string[] {
@@ -43,7 +59,7 @@ export class VariableScope {
       visited.add(name);
       const value = this.#values.get(name);
       if (value !== undefined) return this.#missing(value, visited);
-      return VariableScope.DYNAMIC.includes(name) || this.#mayComeFromScript(name) ? [] : [name];
+      return Object.hasOwn(VariableScope.DYNAMIC, name) || this.#mayComeFromScript(name) ? [] : [name];
     });
   }
 

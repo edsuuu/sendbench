@@ -62,6 +62,11 @@
     return type === 'text' ? { type, name, value, disabled } : { type, name, path: value, content_type, disabled };
   }
 
+  function format(): void {
+    const formatted = JsonText.formatTemplate(text);
+    if (formatted !== null && body?.type === 'raw') onchange({ ...body, text: formatted });
+  }
+
   function jsonErrorLine(source: string): number | null {
     if (source.trim() === '' || source.length > HIGHLIGHT_LIMIT_BYTES) return null;
     const filled = source.replace(/\{\{[^{}\n]*\}\}/g, (found) => '0'.padEnd(found.length));
@@ -77,8 +82,8 @@
 </script>
 
 <div class="body-editor">
-  <div class="body-kind">
-    <span class="select">
+  <div class="editor-bar">
+    <span class="select" data-kind="quiet">
       <select aria-label="Tipo do corpo" value={kind} disabled={readonly} onchange={(event) => choose(event.currentTarget.value as BodyKind)}>
         {#each Object.entries(labels) as [value, name] (value)}<option {value}>{name}</option>{/each}
       </select>
@@ -140,6 +145,11 @@
     <div class="banner" data-tone="err" role="status">
       <Icon name="warning" />
       <p>Linha {invalidLine}: o JSON está incompleto ou tem um sinal fora do lugar. Dá para enviar assim mesmo.</p>
+    </div>
+  {/if}
+  {#if kind === 'json'}
+    <div class="editor-bar" data-place="bottom">
+      <button type="button" class="btn" data-kind="quiet" disabled={readonly || text.trim() === '' || invalidLine !== null} onclick={format}>Formatar JSON</button>
     </div>
   {/if}
 </div>

@@ -139,7 +139,7 @@
           <div class="panes">
             <RequestPane {workspace} {view} />
             <SplitPane label="Largura da request" name="request" min={280} max={2000} reserve={281} />
-            <ResponsePane {workspace} onenvironments={editEnvironments} />
+            <ResponsePane {workspace} {view} onenvironments={editEnvironments} />
           </div>
         {/if}
       </div>

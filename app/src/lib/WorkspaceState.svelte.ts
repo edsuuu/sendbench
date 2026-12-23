@@ -6,6 +6,7 @@ import { EnvironmentRows } from './EnvironmentRows';
 import { Format } from './Format';
 import type { Auth, Collection, Environment, Execution, ImportPreview, OpenedCollection, Problem, RequestData, RequestNode, TreeNode } from './ipc';
 import { MockState } from './MockState.svelte';
+import { type PastResponse, ResponseHistory } from './ResponseHistory.svelte';
 import { RunState } from './RunState.svelte';
 import { VariableScope } from './VariableScope';
 
@@ -18,9 +19,8 @@ export interface ExternalFile {
   allowed: string[];
 }
 
-interface Outcome {
+interface Refusal {
   path: string;
-  execution: Execution | null;
   missing: string[];
   error: string | null;
 }
@@ -43,6 +43,7 @@ export class WorkspaceState {
 
   readonly run: RunState;
   readonly mock: MockState;
+  readonly history = new ResponseHistory();
 
   tree = $derived(new CollectionTree(this.collection?.children ?? []));
   selected = $derived(this.draft ? (this.tree.request(this.draft.path) ?? null) : null);
@@ -54,7 +55,7 @@ export class WorkspaceState {
   scope = $derived.by(() => {
     const environment = this.collection?.environments.find(({ name }) => name === this.environment);
     const layers = [this.collection?.manifest.variables, environment?.variables, environment?.local_variables];
-    return new VariableScope(layers, [...this.#scripts, this.#draftScripts]);
+    return new VariableScope(layers, [...this.#scripts, this.#draftScripts], Object.keys(environment?.local_variables ?? {}));
   });
   missing = $derived.by(() => {
     if (!this.draft) return [];
@@ -67,13 +68,16 @@ export class WorkspaceState {
 
   #scripts = $derived(this.collection ? this.tree.scripts(this.collection) : []);
   #draftScripts = $derived(`${this.draft?.value.before ?? ''}\n${this.draft?.value.after ?? ''}`);
-  #outcome = $state.raw<Outcome | null>(null);
+  #refusal = $state.raw<Refusal | null>(null);
   #sendingPath = $state<string | null>(null);
-  #shown = $derived(this.#outcome?.path === this.draft?.path ? this.#outcome : null);
+  #savableId = $state<number | null>(null);
+  #refused = $derived(this.#refusal?.path === this.draft?.path ? this.#refusal : null);
 
-  execution = $derived(this.#shown?.execution ?? null);
-  sendError = $derived(this.#shown?.error ?? null);
-  blockedBy = $derived((this.#shown?.missing ?? []).filter((name) => this.missing.includes(name)));
+  entry = $derived(this.draft && !this.#refused ? this.history.shown(this.draft.path) : null);
+  execution = $derived(this.entry?.execution ?? null);
+  canSaveEntry = $derived(this.entry !== null && this.entry.id === this.#savableId);
+  sendError = $derived(this.#refused?.error ?? null);
+  blockedBy = $derived((this.#refused?.missing ?? []).filter((name) => this.missing.includes(name)));
   sending = $derived(this.#sendingPath !== null && this.#sendingPath === this.draft?.path);
 
   #backend: Backend;
@@ -133,7 +137,9 @@ export class WorkspaceState {
     this.draft = null;
     this.environmentDraft = null;
     this.problem = null;
-    this.#outcome = null;
+    this.history.reset();
+    this.#refusal = null;
+    this.#savableId = null;
     this.#sendingPath = null;
     this.#turn++;
   }
@@ -220,24 +226,28 @@ export class WorkspaceState {
     this.mode = 'requests';
     this.notice = null;
     if (this.missing.length > 0) {
-      this.#outcome = { path, execution: null, missing: this.missing, error: null };
+      this.#refusal = { path, missing: this.missing, error: null };
       return;
     }
     const turn = ++this.#turn;
     this.#sendingPath = path;
-    this.#outcome = null;
-    let outcome: Outcome = { path, execution: null, missing: [], error: null };
+    this.#refusal = null;
+    const { environment } = this;
+    let execution: Execution | null = null;
+    let sentAt = 0;
     try {
       await this.flush();
       if (turn !== this.#turn) return;
-      outcome.execution = await this.#backend.sendRequest(this.#collectionId, path, this.environment, allowedFiles);
+      this.#savableId = null;
+      sentAt = Date.now();
+      execution = await this.#backend.sendRequest(this.#collectionId, path, environment, allowedFiles);
     } catch (error) {
-      outcome.error = Format.error(error);
+      if (turn === this.#turn) this.#refusal = { path, missing: [], error: Format.error(error) };
     }
     if (turn !== this.#turn) return;
-    this.#outcome = outcome;
+    if (execution) this.#savableId = this.history.add({ ...execution, path }, environment, sentAt).id;
     this.#sendingPath = null;
-    const external = outcome.execution?.external_file;
+    const external = execution?.external_file;
     // Confirmar envia a request aberta: com outra na tela, a pergunta seria sobre o arquivo errado.
     if (external && this.draft?.path === path) this.externalFile = { path: external, purpose: 'send', request: path, allowed: allowedFiles };
     if (this.#scripts.some((script) => script.includes('environment.'))) await this.#attempt(() => this.reload());
@@ -247,6 +257,28 @@ export class WorkspaceState {
     this.#turn++;
     this.#sendingPath = null;
     await this.#attempt(() => this.#backend.cancelRequest(this.#collectionId));
+  }
+
+  showPast(entry: PastResponse): void {
+    this.#refusal = null;
+    this.history.choose(entry);
+  }
+
+  async copyResponse(): Promise<void> {
+    const body = this.execution?.response?.body;
+    if (body && 'text' in body) await this.copyText(body.text, 'Resposta copiada.');
+  }
+
+  async copyText(text: string, notice: string): Promise<void> {
+    this.notice = null;
+    this.error = null;
+    try {
+      await Clipboard.write(Promise.resolve(text));
+      this.notice = notice;
+    } catch (error) {
+      console.error('[ERRO] copiar da resposta', error);
+      this.error = `Não deu para copiar: ${Format.error(error)}`;
+    }
   }
 
   async copyAsCurl(path = this.draft?.path, allowedFiles: string[] = []): Promise<void> {

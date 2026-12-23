@@ -127,6 +127,9 @@ export interface HttpResponse {
   body_file: string | null;
   elapsed_ms: number;
   size_bytes: number;
+  protocol: string;
+  remote_address: string | null;
+  final_url: string;
 }
 
 export interface TestResult {

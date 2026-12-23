@@ -34,8 +34,9 @@
   function openSendMenu(event: MouseEvent & { currentTarget: HTMLElement }): void {
     const { right, bottom } = event.currentTarget.getBoundingClientRect();
     view.menu = {
-      left: right - 232,
+      left: right,
       top: bottom,
+      align: 'end',
       label: 'Opções de envio',
       groups: [
         [
