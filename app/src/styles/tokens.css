@@ -36,8 +36,18 @@
   --tag-err: #e15251;
   --tag-info: #20aed9;
   --on-tag: #111111;
-  --method-mix: 50%;
-  --pill-mix: 60%;
+  --m-get: #6a6196;
+  --m-post: #557e2c;
+  --m-put: #966326;
+  --m-patch: #7a7430;
+  --m-delete: #965749;
+  --m-other: #397689;
+  --pill-get: #6b6296;
+  --pill-post: #4c7c1a;
+  --pill-put: #995c13;
+  --pill-patch: #78701c;
+  --pill-delete: #994e3d;
+  --pill-other: #2a748a;
   --scrim: rgb(30 30 30 / 0.8);
   --shadow-float: 0 0 0 1px #464646, 0 8px 24px rgb(0 0 0 / 0.35);
 }
@@ -69,8 +79,18 @@
   --tag-err: #da5b56;
   --tag-info: #20aed9;
   --on-tag: #111111;
-  --method-mix: 100%;
-  --pill-mix: 100%;
+  --m-get: #6030bf;
+  --m-post: #2a7040;
+  --m-put: #8c5200;
+  --m-patch: #705b00;
+  --m-delete: #bd3128;
+  --m-other: #006690;
+  --pill-get: #6030bf;
+  --pill-post: #2a7040;
+  --pill-put: #8c5200;
+  --pill-patch: #705b00;
+  --pill-delete: #bd3128;
+  --pill-other: #006690;
   --scrim: rgb(230 240 250 / 0.8);
   --shadow-float: 0 0 0 1px #d9d9d9, 0 8px 24px rgb(27 29 31 / 0.14);
 }
@@ -103,8 +123,18 @@
     --tag-err: #da5b56;
     --tag-info: #20aed9;
     --on-tag: #111111;
-    --method-mix: 100%;
-    --pill-mix: 100%;
+    --m-get: #6030bf;
+    --m-post: #2a7040;
+    --m-put: #8c5200;
+    --m-patch: #705b00;
+    --m-delete: #bd3128;
+    --m-other: #006690;
+    --pill-get: #6030bf;
+    --pill-post: #2a7040;
+    --pill-put: #8c5200;
+    --pill-patch: #705b00;
+    --pill-delete: #bd3128;
+    --pill-other: #006690;
     --scrim: rgb(230 240 250 / 0.8);
     --shadow-float: 0 0 0 1px #d9d9d9, 0 8px 24px rgb(27 29 31 / 0.14);
   }
@@ -112,18 +142,13 @@
 
 :root,
 [data-theme] {
-  --m-get: var(--accent);
-  --m-post: var(--ok);
-  --m-put: var(--warn);
-  --m-patch: var(--patch);
-  --m-delete: var(--err);
-  --m-other: var(--info);
   --focus: 2px solid var(--accent);
 }
 
 :root {
   --font-ui: system-ui, sans-serif;
-  --font-mono: 'Recursive Mono', ui-monospace, monospace;
+  --font-mono: Menlo, ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', monospace;
+  --font-brand: 'Recursive Mono', ui-monospace, monospace;
   --size-0: 10px;
   --size-1: 11px;
   --size-2: 13px;

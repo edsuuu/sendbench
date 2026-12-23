@@ -171,7 +171,7 @@
     </p>
     {#if entry && !workspace.sending}
       <button type="button" class="btn history-button" data-kind="quiet" aria-label="Histórico de respostas, {Format.ago(entry.at, now)}" title={Format.clock(entry.at)} aria-haspopup="menu" onclick={openHistory}>
-        {#if entry !== past[0]}<Icon name="clock" />{/if}<span class="btn-label">{Format.ago(entry.at, now)}</span><Icon name="chevron-down" />
+        {#if entry !== past[0]}<Icon name="clock" />{/if}<span class="btn-label">{Format.ago(entry.at, now)}</span><Icon name="caret-down" />
       </button>
     {/if}
   </div>
@@ -238,7 +238,7 @@
       <div class="body-editor">
         <div class="editor-bar">
           <button type="button" class="btn" data-kind="quiet" aria-label="Visualização: {body.kind === 'text' ? PREVIEWS[preview] : body.kind === 'image' ? 'Imagem' : 'Binário'}" aria-haspopup="menu" onclick={openPreviewMenu}>
-            {body.kind === 'text' ? PREVIEWS[preview] : body.kind === 'image' ? 'Imagem' : 'Binário'}<Icon name="chevron-down" />
+            {body.kind === 'text' ? PREVIEWS[preview] : body.kind === 'image' ? 'Imagem' : 'Binário'}<Icon name="caret-down" />
           </button>
         </div>
         <div class="body-content">

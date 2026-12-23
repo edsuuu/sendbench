@@ -81,7 +81,7 @@ textarea {
   display: flex;
   gap: var(--space-2);
   align-items: center;
-  font: 700 var(--size-3) / 1 var(--font-mono);
+  font: 700 var(--size-3) / 1 var(--font-brand);
   letter-spacing: -0.04em;
 }
 
@@ -389,6 +389,11 @@ textarea {
   border-color: transparent;
   background: var(--bg-2);
   color: var(--text-2);
+}
+
+.btn[data-kind='quiet']:disabled,
+.btn[data-kind='icon']:disabled {
+  background: none;
 }
 
 .btn[data-kind='icon']:disabled {
@@ -823,8 +828,8 @@ input[type='radio'] {
 }
 
 .method {
-  --m: var(--text-2);
-  --mix: var(--method-mix);
+  --m: var(--m-other);
+  --pill: var(--pill-other);
   display: inline-grid;
   flex: none;
   place-items: center;
@@ -832,35 +837,34 @@ input[type='radio'] {
   overflow: hidden;
   border: 1px solid var(--bg-3);
   border-radius: 2px;
-  background: color-mix(in srgb, var(--m) var(--mix), var(--bg-0));
+  background: var(--m);
   color: #ffffff;
   font: 500 8.5px / 13px var(--font-ui);
 }
 
 .method[data-method='GET'] {
   --m: var(--m-get);
+  --pill: var(--pill-get);
 }
 
 .method[data-method='POST'] {
   --m: var(--m-post);
+  --pill: var(--pill-post);
 }
 
 .method[data-method='PUT'] {
   --m: var(--m-put);
+  --pill: var(--pill-put);
 }
 
 .method[data-method='PATCH'] {
   --m: var(--m-patch);
-  --mix: calc(var(--method-mix) - 10%);
+  --pill: var(--pill-patch);
 }
 
 .method[data-method='DELETE'] {
   --m: var(--m-delete);
-}
-
-.method[data-method='HEAD'],
-.method[data-method='OPTIONS'] {
-  --m: var(--m-other);
+  --pill: var(--pill-delete);
 }
 
 .unsaved {
@@ -906,23 +910,17 @@ input[type='radio'] {
   stroke-width: 2.25;
 }
 
-/* Contraste do texto branco: PATCH precisa de um fundo mais escuro que os outros */
 .url-bar .select > select {
-  --mix: var(--pill-mix);
   display: block;
-  width: calc(var(--chars, 6) * 1.2ch + 26px);
+  width: calc(var(--chars, 6) * 1.15ch + 28px);
   height: 22px;
   padding: 0 18px 0 7px;
   border: 0;
   border-radius: var(--radius-1);
-  background: color-mix(in srgb, var(--m) var(--mix), #000000);
+  background: var(--pill);
   color: #ffffff;
   font: 590 12px / 22px var(--font-ui);
   text-transform: uppercase;
-}
-
-.url-bar .select > select[data-method='PATCH'] {
-  --mix: calc(var(--pill-mix) - 10%);
 }
 
 .url-bar .select > select:hover {
@@ -1367,27 +1365,24 @@ input[type='radio'] {
 }
 
 .fold-caret::before {
-  width: 5px;
-  height: 5px;
-  border: solid currentColor;
-  border-width: 0 1.25px 1.25px 0;
+  border: solid transparent;
+  border-width: 4px 3.5px 0;
+  border-top-color: currentColor;
   content: '';
-  transform: translateY(-1px) rotate(45deg);
 }
 
 .fold-caret[data-open='false']::before {
-  transform: translateX(-1px) rotate(-45deg);
+  transform: rotate(-90deg);
 }
 
 .fold-mark {
   margin: 0 3px;
-  padding: 0 4px;
+  padding: 0 2px;
   border: 0;
   border-radius: 2px;
-  background: var(--send);
-  color: var(--on-send);
+  background: none;
+  color: var(--accent);
   font: inherit;
-  line-height: 1.2;
   cursor: default;
 }
 
@@ -1562,6 +1557,16 @@ input[type='radio'] {
 /* Coluna estreita: as abas rolam em uma linha e somem na borda antes do botão de ações */
 #app .panes > .pane {
   container: pane / inline-size;
+}
+
+@container pane (max-width: 340px) {
+  .history-button .btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 @container pane (max-width: 420px) {
@@ -2059,6 +2064,12 @@ kbd {
 
 .dialog-body {
   padding: var(--space-2) 32px var(--space-4);
+}
+
+/* O texto das células fica na mesma margem do título */
+.dialog > .tabs,
+.dialog > [role='tabpanel']:not(.dialog-body) {
+  padding-inline: 24px;
 }
 
 .dialog > .banner {

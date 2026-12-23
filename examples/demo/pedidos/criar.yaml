@@ -1,0 +1,71 @@
+name: Criar pedido
+seq: 2
+method: POST
+url: "{{base}}/pedidos"
+body:
+  type: raw
+  content_type: application/json
+  text: |
+    {
+      "cliente_id": 1,
+      "entrega": {
+        "tipo": "expressa",
+        "cidade": "Recife",
+        "uf": "PE"
+      },
+      "itens": [
+        {
+          "sku": "CAN-350",
+          "quantidade": 2
+        },
+        {
+          "sku": "CAD-PONT",
+          "quantidade": 1
+        }
+      ],
+      "observacao": "Embrulhar para presente",
+      "referencia": "{{$uuid}}"
+    }
+after: |
+  rq.test('pedido criado', () => rq.response.to.have.status(201));
+  rq.test('começa como pago', () => rq.expect(rq.response.json().status).to.equal('pago'));
+examples:
+- name: criado
+  status: 201
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: Location
+    value: /pedidos/1043
+  body: |
+    {
+      "id": 1043,
+      "status": "pago",
+      "criado_em": "2026-12-23T10:08:00-03:00",
+      "cliente": {
+        "id": 1,
+        "nome": "Ana Prado",
+        "email": "ana@exemplo.com"
+      },
+      "entrega": {
+        "tipo": "expressa",
+        "cidade": "Recife",
+        "uf": "PE",
+        "frete": 24.9
+      },
+      "itens": [
+        {
+          "sku": "CAN-350",
+          "nome": "Caneca esmaltada 350 ml",
+          "quantidade": 2,
+          "preco": 59.9
+        },
+        {
+          "sku": "CAD-PONT",
+          "nome": "Caderno pontilhado A5",
+          "quantidade": 1,
+          "preco": 34.5
+        }
+      ],
+      "total": 179.2
+    }

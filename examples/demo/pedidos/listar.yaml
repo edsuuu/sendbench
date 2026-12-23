@@ -1,0 +1,232 @@
+name: Listar pedidos
+seq: 1
+method: GET
+url: "{{base}}/pedidos"
+query:
+- name: pagina
+  value: "1"
+- name: status
+  value: pago
+  disabled: true
+headers:
+- name: Accept
+  value: application/json
+- name: X-Request-Id
+  value: "{{$uuid}}"
+after: |
+  const { itens, total_de_itens } = rq.response.json();
+  rq.test('veio uma página de pedidos', () => rq.expect(itens).to.have.lengthOf(6));
+  rq.test('todo pedido tem cliente', () => rq.expect(itens.every(({ cliente }) => cliente.email)).to.be.true);
+  console.log(`${itens.length} de ${total_de_itens} pedidos`);
+examples:
+- name: primeira página
+  status: 200
+  headers:
+  - name: Content-Type
+    value: application/json
+  - name: X-Total-Count
+    value: "148"
+  - name: Set-Cookie
+    value: sessao=exemplo-1042; Path=/; HttpOnly
+  body: |
+    {
+      "itens": [
+        {
+          "id": 1042,
+          "status": "pago",
+          "criado_em": "2026-12-22T09:14:00-03:00",
+          "cliente": {
+            "id": 1,
+            "nome": "Ana Prado",
+            "email": "ana@exemplo.com"
+          },
+          "entrega": {
+            "tipo": "expressa",
+            "cidade": "Recife",
+            "uf": "PE",
+            "frete": 24.9
+          },
+          "itens": [
+            {
+              "sku": "CAN-350",
+              "nome": "Caneca esmaltada 350 ml",
+              "quantidade": 2,
+              "preco": 59.9
+            },
+            {
+              "sku": "CAD-PONT",
+              "nome": "Caderno pontilhado A5",
+              "quantidade": 1,
+              "preco": 34.5
+            }
+          ],
+          "total": 179.2
+        },
+        {
+          "id": 1041,
+          "status": "enviado",
+          "criado_em": "2026-12-21T10:31:00-03:00",
+          "cliente": {
+            "id": 2,
+            "nome": "Bia Moura",
+            "email": "bia@exemplo.com"
+          },
+          "entrega": {
+            "tipo": "comum",
+            "cidade": "Curitiba",
+            "uf": "PR",
+            "frete": 12.0
+          },
+          "itens": [
+            {
+              "sku": "GAR-750",
+              "nome": "Garrafa térmica 750 ml",
+              "quantidade": 1,
+              "preco": 129.9
+            }
+          ],
+          "total": 141.9
+        },
+        {
+          "id": 1040,
+          "status": "entregue",
+          "criado_em": "2026-12-20T11:48:00-03:00",
+          "cliente": {
+            "id": 3,
+            "nome": "Caio Rocha",
+            "email": "caio@exemplo.com"
+          },
+          "entrega": {
+            "tipo": "comum",
+            "cidade": "Belém",
+            "uf": "PA",
+            "frete": 12.0
+          },
+          "itens": [
+            {
+              "sku": "CAM-ALG-M",
+              "nome": "Camiseta de algodão, M",
+              "quantidade": 1,
+              "preco": 89.0
+            },
+            {
+              "sku": "ECO-LONA",
+              "nome": "Ecobag de lona crua",
+              "quantidade": 2,
+              "preco": 45.0
+            }
+          ],
+          "total": 191.0
+        },
+        {
+          "id": 1039,
+          "status": "pago",
+          "criado_em": "2026-12-19T12:05:00-03:00",
+          "cliente": {
+            "id": 4,
+            "nome": "Davi Luz",
+            "email": "davi@exemplo.com"
+          },
+          "entrega": {
+            "tipo": "expressa",
+            "cidade": "Santos",
+            "uf": "SP",
+            "frete": 24.9
+          },
+          "itens": [
+            {
+              "sku": "POS-A3",
+              "nome": "Pôster A3 sem moldura",
+              "quantidade": 1,
+              "preco": 72.0
+            },
+            {
+              "sku": "CAD-PONT",
+              "nome": "Caderno pontilhado A5",
+              "quantidade": 3,
+              "preco": 34.5
+            }
+          ],
+          "total": 200.4
+        },
+        {
+          "id": 1038,
+          "status": "cancelado",
+          "criado_em": "2026-12-18T13:22:00-03:00",
+          "cliente": {
+            "id": 5,
+            "nome": "Elis Porto",
+            "email": "elis@exemplo.com"
+          },
+          "entrega": {
+            "tipo": "comum",
+            "cidade": "Natal",
+            "uf": "RN",
+            "frete": 12.0
+          },
+          "itens": [
+            {
+              "sku": "CAN-350",
+              "nome": "Caneca esmaltada 350 ml",
+              "quantidade": 1,
+              "preco": 59.9
+            }
+          ],
+          "total": 71.9
+        },
+        {
+          "id": 1037,
+          "status": "enviado",
+          "criado_em": "2026-12-17T14:39:00-03:00",
+          "cliente": {
+            "id": 6,
+            "nome": "Gil Serra",
+            "email": "gil@exemplo.com"
+          },
+          "entrega": {
+            "tipo": "expressa",
+            "cidade": "Goiânia",
+            "uf": "GO",
+            "frete": 24.9
+          },
+          "itens": [
+            {
+              "sku": "CAM-ALG-M",
+              "nome": "Camiseta de algodão, M",
+              "quantidade": 2,
+              "preco": 89.0
+            },
+            {
+              "sku": "GAR-750",
+              "nome": "Garrafa térmica 750 ml",
+              "quantidade": 1,
+              "preco": 129.9
+            },
+            {
+              "sku": "CAD-PONT",
+              "nome": "Caderno pontilhado A5",
+              "quantidade": 1,
+              "preco": 34.5
+            }
+          ],
+          "total": 367.3
+        }
+      ],
+      "pagina": 1,
+      "por_pagina": 6,
+      "total_de_itens": 148,
+      "proxima": "/pedidos?pagina=2"
+    }
+- name: sem pedidos
+  status: 200
+  headers:
+  - name: Content-Type
+    value: application/json
+  body: |
+    {
+      "itens": [],
+      "pagina": 1,
+      "por_pagina": 6,
+      "total_de_itens": 0,
+      "proxima": null
+    }

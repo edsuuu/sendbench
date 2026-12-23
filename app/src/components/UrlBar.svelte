@@ -66,12 +66,12 @@
   {#if isTyping}
     <input class="method-field" aria-label="Outro método" maxlength="20" autocomplete="off" spellcheck="false" placeholder={methodBefore} oninput={typeMethod} onblur={() => (typingIn = null)} onkeydown={(event) => event.key === 'Enter' && event.currentTarget.blur()} />
   {:else}
-    <span class="select">
+    <span class="select" style:--chars={request.method.length}>
       <select class="method" data-method={request.method} aria-label="Método" value={request.method} disabled={workspace.readOnly} onchange={chooseMethod}>
         {#each methods as method (method)}<option value={method}>{method}</option>{/each}
         <option value={OTHER}>Outro…</option>
       </select>
-      <Icon name="chevron-down" />
+      <Icon name="caret-down" />
     </span>
   {/if}
   {#key draft}
@@ -86,5 +86,5 @@
     />
   {/key}
   <button class="btn" data-kind={workspace.sending ? undefined : 'primary'} {onclick}>{workspace.sending ? 'Cancelar' : 'Enviar'}</button>
-  <button type="button" class="btn send-more" data-kind="primary" aria-label="Mais opções de envio" title="Mais opções de envio" aria-haspopup="menu" onclick={openSendMenu}><Icon name="chevron-down" /></button>
+  <button type="button" class="btn send-more" data-kind="primary" aria-label="Mais opções de envio" title="Mais opções de envio" aria-haspopup="menu" onclick={openSendMenu}><Icon name="caret-down" /></button>
 </form>

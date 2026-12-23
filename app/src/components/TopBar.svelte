@@ -40,7 +40,7 @@
     <div class="topbar-center">
       <div class="crumbs">
         <button type="button" class="btn collection-button" data-kind="quiet" aria-haspopup="menu" title={collection.manifest.name} onclick={openCollectionMenu}>
-          <span>{collection.manifest.name}</span><Icon name="chevron-down" />
+          <span>{collection.manifest.name}</span><Icon name="caret-down" />
         </button>
         {#each trail as name, index (index)}<span aria-hidden="true">/</span><span title={name}>{name}</span>{/each}
       </div>

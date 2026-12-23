@@ -1,0 +1,24 @@
+name: Mudar entrega
+seq: 3
+method: PATCH
+url: "{{base}}/pedidos/1041/entrega"
+body:
+  type: raw
+  content_type: application/json
+  text: |
+    { "tipo": "expressa" }
+after: |
+  rq.test('virou expressa', () => rq.expect(rq.response.json().tipo).to.equal('expressa'));
+examples:
+- name: mudou
+  status: 200
+  headers:
+  - name: Content-Type
+    value: application/json
+  body: |
+    {
+      "tipo": "expressa",
+      "cidade": "Curitiba",
+      "uf": "PR",
+      "frete": 24.9
+    }

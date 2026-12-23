@@ -1,0 +1,9 @@
+name: Cancelar pedido
+seq: 4
+method: DELETE
+url: "{{base}}/pedidos/1038"
+after: |
+  rq.test('sem corpo', () => rq.response.to.have.status(204));
+examples:
+- name: cancelado
+  status: 204

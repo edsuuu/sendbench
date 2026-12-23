@@ -1,0 +1,54 @@
+name: Listar produtos
+seq: 1
+method: GET
+url: "{{base}}/produtos"
+headers:
+- name: Accept
+  value: application/json
+after: |
+  rq.test('tem produto sem estoque', () => rq.expect(rq.response.json().some(({ estoque }) => estoque === 0)).to.be.true);
+examples:
+- name: seis produtos
+  status: 200
+  headers:
+  - name: Content-Type
+    value: application/json
+  body: |
+    [
+      {
+        "sku": "CAN-350",
+        "nome": "Caneca esmaltada 350 ml",
+        "preco": 59.9,
+        "estoque": 42
+      },
+      {
+        "sku": "CAM-ALG-M",
+        "nome": "Camiseta de algodão, M",
+        "preco": 89.0,
+        "estoque": 17
+      },
+      {
+        "sku": "CAD-PONT",
+        "nome": "Caderno pontilhado A5",
+        "preco": 34.5,
+        "estoque": 120
+      },
+      {
+        "sku": "GAR-750",
+        "nome": "Garrafa térmica 750 ml",
+        "preco": 129.9,
+        "estoque": 8
+      },
+      {
+        "sku": "ECO-LONA",
+        "nome": "Ecobag de lona crua",
+        "preco": 45.0,
+        "estoque": 0
+      },
+      {
+        "sku": "POS-A3",
+        "nome": "Pôster A3 sem moldura",
+        "preco": 72.0,
+        "estoque": 31
+      }
+    ]

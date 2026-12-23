@@ -87,7 +87,7 @@
       <select aria-label="Tipo do corpo" value={kind} disabled={readonly} onchange={(event) => choose(event.currentTarget.value as BodyKind)}>
         {#each Object.entries(labels) as [value, name] (value)}<option {value}>{name}</option>{/each}
       </select>
-      <Icon name="chevron-down" />
+      <Icon name="caret-down" />
     </span>
     {#if kind === 'text' && body?.type === 'raw'}
       <input
@@ -133,7 +133,7 @@
               <option value="text">Texto</option>
               <option value="file">Arquivo</option>
             </select>
-            <Icon name="chevron-down" />
+            <Icon name="caret-down" />
           </span>
         {/snippet}
       </KeyValueTable>

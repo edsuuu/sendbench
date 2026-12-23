@@ -1,0 +1,24 @@
+name: Repor estoque
+seq: 2
+method: PUT
+url: "{{base}}/produtos/ECO-LONA/estoque"
+body:
+  type: raw
+  content_type: application/json
+  text: |
+    { "estoque": 60, "motivo": "reposição" }
+after: |
+  rq.test('estoque reposto', () => rq.expect(rq.response.json().estoque).to.equal(60));
+examples:
+- name: reposto
+  status: 200
+  headers:
+  - name: Content-Type
+    value: application/json
+  body: |
+    {
+      "sku": "ECO-LONA",
+      "nome": "Ecobag de lona crua",
+      "preco": 45.0,
+      "estoque": 60
+    }

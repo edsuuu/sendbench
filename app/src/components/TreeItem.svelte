@@ -78,7 +78,7 @@
         <span class="tree-name">{request.name}</span>
       {:else}
         <Icon name="chevron-right" extra="tree-caret" />
-        <Icon name="folder" />
+        <Icon name={isExpanded ? 'folder-open' : 'folder'} />
         <span class="tree-name">{CollectionTree.nameOf(node)}</span>
       {/if}
       {#if node.lossy}<Icon name="lock" /><span class="visually-hidden">só para leitura</span>{/if}

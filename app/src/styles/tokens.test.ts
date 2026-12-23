@@ -19,6 +19,7 @@ const minimums: [string[], string[], number][] = [
   [['text-0', 'text-1', 'text-2', ...colored], surfaces, 4.5],
   [['text-0', 'text-1'], ['bg-3'], 4.5],
   [['on-accent'], ['accent', 'accent-hover'], 4.5],
+  [['white'], ['get', 'post', 'put', 'patch', 'delete', 'other'].flatMap((method) => [`m-${method}`, `pill-${method}`]), 4.5],
   [['on-send'], ['send', 'send-hover'], 4.5],
   [['on-tag'], ['tag-ok', 'tag-warn', 'tag-err', 'tag-info'], 4.5],
   [['line-strong', 'accent'], surfaces, 3],
@@ -28,7 +29,7 @@ function block(selector: string): Record<string, string> {
   const start = tokens.indexOf(selector);
   if (start < 0) throw new Error(`sem bloco ${selector}`);
   const body = tokens.slice(start, tokens.indexOf('}', start));
-  return Object.fromEntries([...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]));
+  return Object.fromEntries([['white', '#ffffff'], ...[...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value])]);
 }
 
 function luminance(hex = ''): number {

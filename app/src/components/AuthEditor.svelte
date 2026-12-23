@@ -51,7 +51,7 @@
       <select {id} value={auth.type} disabled={readonly} onchange={(event) => choose(event.currentTarget.value as Auth['type'])}>
         {#each Object.entries(labels) as [value, name] (value)}<option {value}>{name}</option>{/each}
       </select>
-      <Icon name="chevron-down" />
+      <Icon name="caret-down" />
     </span>
   </div>
   {#if auth.type === 'inherit'}
@@ -71,7 +71,7 @@
           <option value="header">Header</option>
           <option value="query">Parâmetro da URL</option>
         </select>
-        <Icon name="chevron-down" />
+        <Icon name="caret-down" />
       </span>
     </div>
   {/if}

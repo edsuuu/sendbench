@@ -156,9 +156,13 @@
 
   function marksFor(names: VariableScope | undefined): Extension {
     if (!names) return [];
+    const attributesOf = (found: string): Record<string, string> => {
+      if (names.missingIn(found).length > 0) return { 'data-missing': '' };
+      return /^\{\{\s*\$/.test(found) ? { 'data-kind': 'function' } : {};
+    };
     const matcher = new MatchDecorator({
       regexp: /\{\{[^{}\n]*\}\}/g,
-      decoration: ([found]) => Decoration.mark({ class: 'var', attributes: names.missingIn(found).length > 0 ? { 'data-missing': '' } : {} }),
+      decoration: ([found]) => Decoration.mark({ class: 'var', attributes: attributesOf(found) }),
     });
     return ViewPlugin.define(
       (editor) => ({

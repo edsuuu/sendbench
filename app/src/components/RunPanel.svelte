@@ -21,7 +21,7 @@
         <option value="">Coleção inteira</option>
         {#each folders as folder (folder.path)}<option value={folder.path}>{folder.path}</option>{/each}
       </select>
-      <Icon name="chevron-down" />
+      <Icon name="caret-down" />
     </span>
     <p>Ambiente: {workspace.environment ?? 'nenhum'}</p>
     <span class="spacer"></span>

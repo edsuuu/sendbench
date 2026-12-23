@@ -39,7 +39,7 @@
         <select aria-label="Exemplo" value={position} onchange={(event) => (chosen = Number(event.currentTarget.value))}>
           {#each examples as item, index (index)}<option value={index}>{item.name}</option>{/each}
         </select>
-        <Icon name="chevron-down" />
+        <Icon name="caret-down" />
       </span>
       <input class="field" aria-label="Nome do exemplo" value={example.name} {readonly} oninput={(event) => change({ name: event.currentTarget.value })} />
       <input class="field port" type="number" min="100" max="599" aria-label="Status do exemplo" value={example.status} {readonly} oninput={changeStatus} />

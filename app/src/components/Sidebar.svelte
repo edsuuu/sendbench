@@ -46,7 +46,7 @@
           {/each}
           <option value={null}>Sem ambiente</option>
         </select>
-        <Icon name="chevron-down" />
+        <Icon name="caret-down" />
       </span>
       <button type="button" class="btn" data-kind="icon" aria-label="Editar ambientes" title="Editar ambientes ({Shortcuts.label('E')})" onclick={onenvironments}>
         <Icon name="edit" />

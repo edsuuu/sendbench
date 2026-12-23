@@ -1,0 +1,5 @@
+name: Pedidos
+seq: 5
+auth:
+  type: bearer
+  token: "{{token}}"

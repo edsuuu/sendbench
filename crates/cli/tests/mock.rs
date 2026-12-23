@@ -73,7 +73,7 @@ fn demo_request_is_answered_by_its_own_mock() {
     let ran = sendbench(&["run", DEMO, "--env", "local", "--var", &base]);
     let report = String::from_utf8(ran.stdout).unwrap();
     assert_eq!(ran.status.code(), Some(0), "{report}");
-    assert!(report.contains("requests: 5"), "{report}");
+    assert!(report.contains("requests: 11"), "{report}");
 }
 
 #[test]
