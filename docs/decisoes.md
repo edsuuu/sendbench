@@ -249,7 +249,7 @@ Para as próximas tarefas:
 | Reordenar | Renumerar a pasta; mexer no mínimo | **Mexer no mínimo de `seq`.** Menos arquivos no diff. Arquivo com comentários não é reordenado, porque isso o reescreveria |
 | Clique duplo em Enviar | O segundo cancela; o segundo é ignorado | **Ignorado.** Cmd+Enter de novo troca o envio em andamento |
 | JSON da resposta | `JSON.parse` e `stringify`; reindentar o texto | **Reindentar o texto.** O `parse` mudaria números grandes e `1.0` |
-| Coluna estreita | Rolar as abas; apertar | **Apertar.** Até 360 px as contagens somem e "Salvar resposta" vira ícone com nome acessível |
+| Coluna estreita | Quebrar as abas em linhas; esconder as contagens; rolar | **Rolar em uma linha, com as contagens.** Até 420 px o espaço entre as abas diminui e "Salvar resposta" vira ícone com nome acessível. Sem as contagens as seis abas da request ainda não caberiam nos 310 px da janela mínima. A aba escolhida sempre rola para a vista |
 | Ambiente aberto e script que grava nele | Gravar o que a tela leu ao abrir; reler e juntar | **Reler antes de cada gravação e juntar por variável.** O que só o arquivo mudou entra na tela. Se a mesma variável mudou dos dois lados, a tela avisa e não grava até a pessoa descartar a edição |
 | "Outro…" no método | Gravar ao sair do campo; gravar a cada tecla | **A cada tecla.** Cmd+Enter e Cmd+Q não tiram o foco, então o método antigo saía com o novo escrito na tela. Campo vazio volta ao método anterior, que aparece como texto de exemplo |
 | Nome sendo digitado na árvore ao fechar o app | Descartar; gravar | **Gravar**, como já acontece ao clicar fora. A saída tira o foco do campo e espera a gravação; se ela falha, o app fica aberto com o erro. Esc continua cancelando |

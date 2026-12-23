@@ -106,3 +106,9 @@ Conferido em 2026-12-23, depois dos critérios acima. As tabelas citam o nome de
 - Página e design system abertos no Chrome sem janela em 1440, 768 e 375 px, nos dois temas: sem erro no console e sem rolagem horizontal. Imagens em `docs/evidencias/design/`.
 - App em execução nos dois temas, em 1440 e 900 px de largura: símbolo, assinatura e telas de request, rodar, mock e importar.
 - Não testado: ícone no Dock e no Finder, e os ícones no Linux e no Windows.
+
+Depois da revisão da troca de nome, também em 2026-12-23:
+
+- Abas da request em uma linha só com a janela em 900 px. Conferido com IPC simulado, nos dois temas. Num `WKWebView` fora da tela, em 900 px, a aba clicada fica inteira na vista. No Chrome sem janela, em 1440, 1280, 900, 768 e 375 px, também por teclado e ao diminuir a janela de 1280 para 900 px. Não conferido na janela do app em execução. As duas capturas `app-900-request-*` são novas; as outras imagens não mudam, porque a regra só vale em coluna de até 420 px.
+- `bash scripts/ci.sh`: saída 0; Vitest 80, Rust 216.
+- `node scripts/pagina.mjs`: sem problemas.
