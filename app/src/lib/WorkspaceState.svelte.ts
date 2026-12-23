@@ -71,13 +71,17 @@ export class WorkspaceState {
   #refusal = $state.raw<Refusal | null>(null);
   #sendingPath = $state<string | null>(null);
   #savableId = $state<number | null>(null);
-  #refused = $derived(this.#refusal?.path === this.draft?.path ? this.#refusal : null);
+  #refused = $derived.by((): Refusal | null => {
+    if (!this.#refusal || this.#refusal.path !== this.draft?.path) return null;
+    const missing = this.#refusal.missing.filter((name) => this.missing.includes(name));
+    return this.#refusal.error !== null || missing.length > 0 ? { ...this.#refusal, missing } : null;
+  });
 
   entry = $derived(this.draft && !this.#refused ? this.history.shown(this.draft.path) : null);
   execution = $derived(this.entry?.execution ?? null);
   canSaveEntry = $derived(this.entry !== null && this.entry.id === this.#savableId);
   sendError = $derived(this.#refused?.error ?? null);
-  blockedBy = $derived((this.#refused?.missing ?? []).filter((name) => this.missing.includes(name)));
+  blockedBy = $derived(this.#refused?.missing ?? []);
   sending = $derived(this.#sendingPath !== null && this.#sendingPath === this.draft?.path);
 
   #backend: Backend;

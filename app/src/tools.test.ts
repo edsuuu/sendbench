@@ -130,6 +130,43 @@ test('history_goes_back_to_an_older_response', async () => {
   expect(screen.pane('Resposta')).toContain('Nada enviado ainda');
 });
 
+test('refusal_ends_when_the_variable_is_fixed_and_the_history_stays', async () => {
+  screen = await Screen.withRequest();
+  await sendAndSee('{"envio":1}');
+  const url = screen.get<HTMLInputElement>('#request-url').value;
+  screen.typeUrl(`${url}/{{naoexiste}}`);
+  screen.click('Enviar');
+  await screen.settle();
+  expect(screen.pane('Resposta')).toContain('Falta o valor de naoexiste');
+  openHistory();
+  expect(screen.button('Apagar esta resposta').disabled).toBe(true);
+  screen.press('Escape');
+
+  screen.typeUrl(url);
+  await screen.settle();
+  expect(body()).toContain('"envio": 1');
+  expect(screen.pane('Resposta')).toContain('200 OK');
+  expect(screen.pane('Resposta')).not.toContain('Nada enviado ainda');
+  expect(screen.get('.history-button').textContent).toContain('agora mesmo');
+  expect(screen.sent('send_request')).toHaveLength(1);
+});
+
+test('failed_send_keeps_the_history_within_reach', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  screen = await Screen.withRequest();
+  await sendAndSee('{"envio":1}');
+  screen.answers.send_request = () => Promise.reject('sem conexão');
+  screen.click('Enviar');
+  await vi.waitFor(() => expect(screen.pane('Resposta')).toContain('A request não teve resposta'));
+  openHistory();
+  expect(document.querySelector('.menu [aria-checked="true"]')).toBeNull();
+  screen.get('.menu [role="menuitemradio"]').click();
+  await screen.settle();
+  expect(body()).toContain('"envio": 1');
+  expect(screen.pane('Resposta')).not.toContain('sem conexão');
+  expect(screen.sent('send_request')).toHaveLength(2);
+});
+
 test('each_request_keeps_its_response_when_you_come_back', async () => {
   const collection = structuredClone(openCollection.collection) as Collection;
   const folder = collection.children[0] as FolderNode;
@@ -232,4 +269,20 @@ test('url_field_completes_with_the_keyboard', async () => {
   screen.get('.suggest li').click();
   await screen.settle();
   expect(url.value).toBe('{{base}}');
+});
+
+test('tabs_that_do_not_fit_are_announced_at_the_edge', async () => {
+  screen = await Screen.withRequest();
+  const tabs = screen.get('[role="tablist"][aria-label="Request"]');
+  const scrollTo = (left: number) => {
+    Object.defineProperties(tabs, { scrollWidth: { value: 500, configurable: true }, clientWidth: { value: 300, configurable: true } });
+    tabs.scrollLeft = left;
+    tabs.dispatchEvent(new Event('scroll'));
+    flushSync();
+    return tabs.dataset.hidden;
+  };
+  expect(tabs.dataset.hidden).toBeUndefined();
+  expect(scrollTo(0)).toBe('end');
+  expect(scrollTo(100)).toBe('start end');
+  expect(scrollTo(200)).toBe('start');
 });

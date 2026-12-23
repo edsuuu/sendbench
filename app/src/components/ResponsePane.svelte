@@ -109,11 +109,10 @@
   function openHistory(event: MouseEvent & { currentTarget: HTMLElement }): void {
     const { right, bottom } = event.currentTarget.getBoundingClientRect();
     const shown = entry;
-    if (!shown) return;
     const titles = ['Histórico, só enquanto a coleção está aberta'];
     const groups: MenuItem[][] = [
       [
-        { label: 'Apagar esta resposta', action: () => workspace.history.remove(shown) },
+        { label: 'Apagar esta resposta', disabled: !shown, action: () => shown && workspace.history.remove(shown) },
         { label: 'Limpar histórico', tone: 'err', action: () => workspace.history.clear(path) },
       ],
     ];
@@ -169,9 +168,9 @@
       {/if}
       {#if workspace.notice}<span class="metric">{workspace.notice}</span>{/if}
     </p>
-    {#if entry && !workspace.sending}
-      <button type="button" class="btn history-button" data-kind="quiet" aria-label="Histórico de respostas, {Format.ago(entry.at, now)}" title={Format.clock(entry.at)} aria-haspopup="menu" onclick={openHistory}>
-        {#if entry !== past[0]}<Icon name="clock" />{/if}<span class="btn-label">{Format.ago(entry.at, now)}</span><Icon name="caret-down" />
+    {#if past.length > 0 && !workspace.sending}
+      <button type="button" class="btn history-button" data-kind="quiet" aria-label="Histórico de respostas{entry ? `, ${Format.ago(entry.at, now)}` : ''}" title={entry ? Format.clock(entry.at) : undefined} aria-haspopup="menu" onclick={openHistory}>
+        {#if entry !== past[0]}<Icon name="clock" />{/if}<span class="btn-label">{entry ? Format.ago(entry.at, now) : 'Histórico'}</span><Icon name="caret-down" />
       </button>
     {/if}
   </div>
