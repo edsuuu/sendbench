@@ -30,6 +30,11 @@ export class Screen {
       save_environment: () => 'saved',
       create_node: ({ parent, node }) => this.#create(parent as string, (node as { request: RequestData }).request),
     };
+    globalThis.ResizeObserver ??= class {
+      observe(): void {}
+      unobserve(): void {}
+      disconnect(): void {}
+    };
     HTMLDialogElement.prototype.showModal = function showModal() {
       this.open = true;
     };

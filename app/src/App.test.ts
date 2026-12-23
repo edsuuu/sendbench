@@ -442,6 +442,19 @@ test('split_pane_moves_with_arrow_keys_and_restores_width', async () => {
   expect(screen.get('.workspace').style.getPropertyValue('--sidebar-width')).toBe('216px');
 });
 
+test('selected_tab_is_scrolled_into_view', async () => {
+  const revealed: string[] = [];
+  Element.prototype.scrollIntoView = function scrollIntoView() {
+    revealed.push(this.id);
+  };
+  screen = await Screen.withRequest();
+  revealed.length = 0;
+  screen.get('#request-tab-examples').click();
+  flushSync();
+  Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+  expect(revealed).toEqual(['request-tab-examples']);
+});
+
 test('missing_variable_is_marked_and_blocks_send', async () => {
   screen = await Screen.withRequest();
   screen.typeUrl('{{base}}/lojas/{{loja}}');

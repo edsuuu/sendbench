@@ -576,6 +576,7 @@ input[type='radio'] {
   height: var(--tabs);
   overflow-x: auto;
   box-shadow: inset 0 -1px var(--bg-3);
+  scroll-padding-inline: var(--space-5);
   scrollbar-width: thin;
 }
 
@@ -1272,20 +1273,20 @@ input[type='radio'] {
   line-height: 28px;
 }
 
-/* Coluna estreita: abas e resumo cabem sem corte */
+/* Coluna estreita: as abas rolam em uma linha e somem na borda antes do botão de ações */
 #app .panes > .pane {
   container: pane / inline-size;
 }
 
 @container pane (max-width: 420px) {
-  .tabs {
-    flex-wrap: wrap;
-    height: auto;
+  .tabs > [role='tab'] {
+    gap: 4px;
+    padding: 0 6px;
   }
 
-  .tabs > [role='tab'] {
-    height: var(--tabs);
-    padding: 0 var(--space-2);
+  .tabs-row > .tabs {
+    padding-right: var(--space-4);
+    mask-image: linear-gradient(to left, transparent, #000 var(--space-4));
   }
 
   .pane-head .btn-label {

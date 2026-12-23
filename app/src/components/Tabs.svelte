@@ -20,6 +20,12 @@
 
   let { id, label, items, selected, onselect }: Props = $props();
   let list: HTMLDivElement;
+  let width = $state(0);
+
+  $effect(() => {
+    void [selected, width];
+    list.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  });
 
   async function onkeydown(event: KeyboardEvent): Promise<void> {
     const position = items.findIndex((item) => item.id === selected);
@@ -33,7 +39,7 @@
   }
 </script>
 
-<div class="tabs" role="tablist" aria-label={label} tabindex="-1" bind:this={list} {onkeydown}>
+<div class="tabs" role="tablist" aria-label={label} tabindex="-1" bind:this={list} bind:clientWidth={width} {onkeydown}>
   {#each items as item (item.id)}
     <button
       type="button"
