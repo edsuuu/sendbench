@@ -32,6 +32,8 @@ body { font-size: var(--size-3); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
 .states { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: end; }
 .states > div { display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.states > .response-summary { flex: none; max-width: 100%; }
+#url-states .url-bar { height: var(--head); }
 .states small, .label { color: var(--text-1); font-size: var(--size-1); }
 .source { margin-top: var(--space-3); }
 .source > summary { width: fit-content; color: var(--text-1); font-size: var(--size-1); }
@@ -260,8 +262,8 @@ body { font-size: var(--size-3); }
     <div class="spec">
       <div><h3>Salvar resposta</h3><p>Copia o corpo inteiro que já chegou, sem reenviar. Desligado, diz o motivo.</p></div>
       <div class="demo">
-        <div class="frame"><div class="pane-head"><p class="response-summary"><strong class="status" data-family="2">200 OK</strong><span class="metric">1,8 s</span><span class="metric">50 MB</span></p><span class="spacer"></span><button class="btn" data-kind="quiet"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Salvar resposta</button></div><div class="banner"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p>Mostrando os primeiros 5 MB de 50 MB. Salvar grava tudo.</p></div></div>
-        <div class="frame"><div class="pane-head"><p class="response-summary"><strong class="status" data-family="2">200 OK</strong><span class="metric">41 s</span><span class="metric">1 GB</span></p><span class="spacer"></span><button class="btn" data-kind="quiet" disabled aria-describedby="why"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Salvar resposta</button></div><div class="banner" data-tone="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><p id="why">A resposta passou de 1 GB, então o arquivo inteiro não foi guardado.</p></div></div>
+        <div class="frame"><div class="pane-head"><p class="response-summary"><strong class="status" data-family="2">200 OK</strong><span class="metric">1,8 s</span><span class="metric">50 MB</span></p><button class="btn" data-kind="quiet"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Salvar resposta</button></div><div class="banner"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p>Mostrando os primeiros 5 MB de 50 MB. Salvar grava tudo.</p></div></div>
+        <div class="frame"><div class="pane-head"><p class="response-summary"><strong class="status" data-family="2">200 OK</strong><span class="metric">41 s</span><span class="metric">1 GB</span></p><button class="btn" data-kind="quiet" disabled aria-describedby="why"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Salvar resposta</button></div><div class="banner" data-tone="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><p id="why">A resposta passou de 1 GB, então o arquivo inteiro não foi guardado.</p></div></div>
       </div>
     </div>
     <div class="spec">
@@ -390,7 +392,7 @@ const created = { id: 1, nome: 'Ana', email: 'ana@exemplo.com', ativo: true, cri
 const people = Array.from({ length: 80 }, (_, index) => ({ id: index + 1, nome: `Cliente ${index + 1}`, cidade: ['Recife', 'Curitiba', 'Belém'][index % 3], saldo: index * 12.5, observacao: index % 9 ? null : 'Pediu para receber a nota por e-mail e confirmar a entrega na portaria do prédio dos fundos, das 9h às 17h' }));
 const weight = (value) => `${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 }).format(new Blob([JSON.stringify(value)]).size / 1000)} KB`;
 const responseTabs = (tests, tone, selected = 'Corpo') => tabs('Resposta', [['Corpo'], ['Headers', tests ? '4' : ''], ['Testes', tests, tone], ['Console']], selected);
-const head = (status, family, time, size) => `<div class="pane-head"><p class="response-summary"><strong class="status" data-family="${family}">${status}</strong><span class="metric">${time}</span><span class="metric">${size}</span></p><span class="spacer"></span><button class="btn" data-kind="icon" aria-label="Salvar resposta" title="Salvar resposta">${icon('save')}</button></div>`;
+const head = (status, family, time, size) => `<div class="pane-head"><p class="response-summary"><strong class="status" data-family="${family}">${status}</strong><span class="metric">${time}</span><span class="metric">${size}</span></p><button class="btn" data-kind="icon" aria-label="Salvar resposta" title="Salvar resposta">${icon('save')}</button></div>`;
 const noResponse = (title, text, action, alert) => `<div class="pane-head"><span class="status">Sem resposta</span></div>${responseTabs()}<div class="pane-body"><div class="empty"${alert ? ' role="alert"' : ''}>${icon(alert ? 'warning' : 'request')}<h2>${title}</h2><p>${text}</p>${action ? `<div class="actions"><button class="btn">${action}</button></div>` : ''}</div></div>`;
 const success = `${head('201 Created', 2, '12 ms', '95 B')}${responseTabs('2 de 2', 'ok')}<div class="pane-body"><pre class="code" tabindex="0" aria-label="Corpo da resposta">${code(created)}</pre></div>`;
 

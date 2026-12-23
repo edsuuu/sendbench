@@ -66,7 +66,14 @@ Esperado: campo vazio. Obtido: "Primeira". Quem digita sem olhar cria "PrimeiraS
 
 ## Mídia do site
 
-Cinco prints de 2560 x 1536 e `demo.mp4` (31 s, sem som) em `site/midia/`, gravados na rodada anterior do app em execução no build de QA, com dados fictícios. Foram abertos e olhados: batem com a tela de hoje, e a única mudança no app depois deles foi o foco dos editores. Não foi preciso gravar de novo.
+Cinco prints de 2560 x 1536 e `demo.mp4` (31 s, 1920 x 1152, sem som) em `site/midia/`, gravados de novo em 2026-12-23 com o nome e o símbolo do sendpad. É o app em execução, com o mock dele na porta 4130 e dados fictícios. Os prints e um quadro por segundo do vídeo foram abertos e olhados.
+
+Como gravar de novo:
+
+1. Copie o repositório para uma pasta temporária e acrescente na cópia um módulo que lê comandos da entrada padrão: rodar JavaScript na janela, mudar o tamanho dela e gravar a imagem de `WKWebView.takeSnapshot`.
+2. Rode com um `HOME` temporário, com a coleção `examples/demo` numa pasta `projetos/loja-api` e só ela na lista de recentes. Assim nenhum caminho pessoal aparece.
+3. Com a janela em 1280 x 800, siga a ordem: abrir a coleção, ligar o mock, enviar três requests, rodar a coleção, desligar o mock e importar do Postman. A janela não está na frente, então o roteiro zera as durações do CSS e troca o `requestAnimationFrame` por um temporizador. Por isso o vídeo não mostra transições.
+4. Corte os 64 px vazios do pé de cada imagem e junte os quadros com `ffmpeg` em H.264, 15 quadros por segundo.
 
 No Chrome sem janela, em 1440, 768 e 375 px, as cinco imagens carregam, o vídeo toca, não há erro nem rolagem horizontal.
 
@@ -89,3 +96,13 @@ No Chrome sem janela, em 1440, 768 e 375 px, as cinco imagens carregam, o vídeo
 - O comando de **Copiar como cURL** levava caracteres de controle crus. Num terminal, um Ctrl+C no corpo cancelava a linha e o resto do texto rodava como comando. Reproduzido por pseudoterminal em `/bin/bash` e `/bin/zsh`. Agora esses caracteres saem escritos (`$'\x03'`): a mesma colagem não executa nada nos dois, e o servidor recebe os mesmos bytes. Teste: `control_characters_are_written_out_and_reach_the_server`.
 - O campo de nome em **Criar coleção** volta vazio.
 - `bash scripts/ci.sh` passou no macOS depois das duas correções.
+
+## Troca de nome para sendpad
+
+Conferido em 2026-12-23, depois dos critérios acima. As tabelas citam o nome de hoje; o commit `7083fc9` ainda usava o anterior.
+
+- `bash scripts/ci.sh`: saída 0; Vitest 79, Rust 216.
+- `node scripts/pagina.mjs`: sem problemas nas larguras que ele mede.
+- Página e design system abertos no Chrome sem janela em 1440, 768 e 375 px, nos dois temas: sem erro no console e sem rolagem horizontal. Imagens em `docs/evidencias/design/`.
+- App em execução nos dois temas, em 1440 e 900 px de largura: símbolo, assinatura e telas de request, rodar, mock e importar.
+- Não testado: ícone no Dock e no Finder, e os ícones no Linux e no Windows.
