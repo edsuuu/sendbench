@@ -46,7 +46,7 @@ async fn serve_until_killed(args: MockArgs) -> Result<Infallible, Box<dyn Error>
     }
     drop(output);
     // O Ctrl+C encerra o processo, e o mock junto.
-    Ok(std::future::pending().await)
+    std::future::pending().await
 }
 
 fn print_hit(hit: MockHit) {

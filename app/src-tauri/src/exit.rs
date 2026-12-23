@@ -37,7 +37,7 @@ pub async fn exit_app<R: Runtime>(app: AppHandle<R>) {
 
 /// A gravação falhou: o app fica aberto com o rascunho na tela.
 #[tauri::command]
-pub async fn cancel_exit(pending: State<'_, PendingExit>) -> Result<(), ()> {
+pub async fn cancel_exit(pending: State<'_, PendingExit>) -> Result<(), String> {
     pending.0.fetch_add(1, Ordering::SeqCst);
     Ok(())
 }
