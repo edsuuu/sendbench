@@ -7,10 +7,10 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
 license = "Apache-2.0"
-repository = "https://github.com/edsuuu/sendpad"
+repository = "https://github.com/edsuuu/sendbench"
 
 [workspace.dependencies]
-sendpad-core = { path = "crates/core" }
+sendbench-core = { path = "crates/core" }
 
 axum = { version = "=0.8.9", default-features = false }
 base64 = "=0.22.1"

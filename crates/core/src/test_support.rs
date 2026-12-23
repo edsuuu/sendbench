@@ -20,19 +20,19 @@ use serde_json::json;
 const PORT_WAIT: Duration = Duration::from_secs(60);
 static HITS: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
-/// Porta livre em `127.0.0.1`. Com `SENDPAD_TEST_PORTS=4130-4139` usa só essa
+/// Porta livre em `127.0.0.1`. Com `SENDBENCH_TEST_PORTS=4130-4139` usa só essa
 /// faixa e espera uma vagar; sem a variável o sistema escolhe.
 ///
 /// # Panics
 /// Se a faixa é inválida ou nenhuma porta vaga em um minuto.
 pub fn listener() -> TcpListener {
-    let Ok(range) = std::env::var("SENDPAD_TEST_PORTS") else {
+    let Ok(range) = std::env::var("SENDBENCH_TEST_PORTS") else {
         return TcpListener::bind(("127.0.0.1", 0)).expect("sem porta livre");
     };
     let (first, last) = range
         .split_once('-')
         .and_then(|(first, last)| Some((first.parse().ok()?, last.parse().ok()?)))
-        .expect("SENDPAD_TEST_PORTS precisa ser algo como 4130-4139");
+        .expect("SENDBENCH_TEST_PORTS precisa ser algo como 4130-4139");
     let started = Instant::now();
     loop {
         let free = (first..=last).find_map(|port: u16| TcpListener::bind(("127.0.0.1", port)).ok());

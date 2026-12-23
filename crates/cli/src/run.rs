@@ -4,9 +4,9 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::{Args, ValueEnum};
-use sendpad_core::execute::{Session, run_collection};
-use sendpad_core::http::build_client;
-use sendpad_core::store::load_collection;
+use sendbench_core::execute::{Session, run_collection};
+use sendbench_core::http::build_client;
+use sendbench_core::store::load_collection;
 
 use crate::report::{Mask, RequestReport, RunReport, summary_text, warn_unprotected_secrets};
 use crate::vars::VarArgs;
@@ -16,7 +16,7 @@ const REFUSED: u8 = 2;
 
 #[derive(Args)]
 pub struct RunArgs {
-    /// Pasta da coleção, a que tem sendpad.yaml
+    /// Pasta da coleção, a que tem sendbench.yaml
     collection: PathBuf,
     /// Roda só esta pasta da coleção, por exemplo usuarios/admin
     #[arg(long)]

@@ -5,11 +5,11 @@ use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use sendpad_app_lib::workspace::Workspace;
-use sendpad_app_lib::{on_run_event, with_commands};
-use sendpad_core::http::BODY_LIMIT;
-use sendpad_core::model::Variables;
-use sendpad_core::test_support::{echo_hits, echo_server, sample_binary, temp_dir};
+use sendbench_app_lib::workspace::Workspace;
+use sendbench_app_lib::{on_run_event, with_commands};
+use sendbench_core::http::BODY_LIMIT;
+use sendbench_core::model::Variables;
+use sendbench_core::test_support::{echo_hits, echo_server, sample_binary, temp_dir};
 use serde_json::{Value, json};
 use tauri::ipc::{CallbackFn, InvokeBody};
 use tauri::test::{INVOKE_KEY, MockRuntime, get_ipc_response, mock_builder};
@@ -38,7 +38,7 @@ impl Screen {
             .unwrap();
         let root = folder.path().join("colecao");
         fs::create_dir(&root).unwrap();
-        fs::write(root.join("sendpad.yaml"), "format: 1\nname: T\n").unwrap();
+        fs::write(root.join("sendbench.yaml"), "format: 1\nname: T\n").unwrap();
         Self {
             folder,
             app,
@@ -244,7 +244,7 @@ fn settings_edited_on_disk_reach_the_next_send() {
     assert_eq!(screen.send(id)["response"]["status"], 200);
 
     let manifest = "format: 1\nname: T\nsettings:\n  max_redirects: 0\n";
-    fs::write(screen.root().join("sendpad.yaml"), manifest).unwrap();
+    fs::write(screen.root().join("sendbench.yaml"), manifest).unwrap();
 
     assert_eq!(screen.send(id)["response"]["status"], 302);
 }

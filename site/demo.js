@@ -186,7 +186,7 @@ class RequestDemo {
     const items = this.#requests.map((request, index) => `<li><button type="button" class="tree-row" style="--depth:1" data-open="${index}"${index === this.#current ? ' aria-current="true"' : ''}><span class="method" data-method="${request.method}">${this.#short(request.method)}</span><span class="tree-name">${request.name}</span></button></li>`);
     this.frame.innerHTML = `<div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="shell">
-        <div class="topbar"><span class="brand-mark">sendpad</span><div class="topbar-center"><div class="crumbs"><strong>API da loja</strong><span aria-hidden="true">/</span><span>usuarios</span><span aria-hidden="true">/</span><span>${name}</span></div></div></div>
+        <div class="topbar"><span class="brand-mark">sendbench</span><div class="topbar-center"><div class="crumbs"><strong>API da loja</strong><span aria-hidden="true">/</span><span>usuarios</span><span aria-hidden="true">/</span><span>${name}</span></div></div></div>
         <div class="workspace">
           <div class="sidebar" role="group" aria-label="Coleção">
             <div class="sidebar-controls"><div class="environment"><span class="select">${this.#icon('environment')}<select aria-label="Ambiente"><option>local</option><option>homologação</option></select>${this.#icon('chevron-down')}</span></div></div>

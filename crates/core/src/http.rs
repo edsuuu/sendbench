@@ -103,7 +103,7 @@ pub fn build_client(settings: &Settings) -> Result<Client, HttpError> {
         limit => Policy::limited(limit as usize),
     };
     let client = Client::builder()
-        .user_agent(concat!("sendpad/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("sendbench/", env!("CARGO_PKG_VERSION")))
         .redirect(redirect)
         // O `Referer` levaria a query, com o que houver de segredo, a outro servidor.
         .referer(false)

@@ -2,10 +2,10 @@
 
 use std::time::{Duration, Instant};
 
-use sendpad_core::model::{
+use sendbench_core::model::{
     Body, Environment, Field, HttpResponse, ResolvedRequest, TestResult, Variables,
 };
-use sendpad_core::script::{
+use sendbench_core::script::{
     SUPPORTED_API, ScriptError, ScriptInput, ScriptLimits, ScriptOutput, ScriptResponse, run_script,
 };
 

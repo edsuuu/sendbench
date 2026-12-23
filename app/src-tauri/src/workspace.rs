@@ -5,11 +5,11 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use sendpad_core::execute::Session;
-use sendpad_core::http::build_client;
-use sendpad_core::mock::MockHandle;
-use sendpad_core::model::{Collection, Execution, Settings, Variables};
-use sendpad_core::store::load_collection;
+use sendbench_core::execute::Session;
+use sendbench_core::http::build_client;
+use sendbench_core::mock::MockHandle;
+use sendbench_core::model::{Collection, Execution, Settings, Variables};
+use sendbench_core::store::load_collection;
 use tempfile::NamedTempFile;
 use tokio::sync::oneshot;
 

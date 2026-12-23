@@ -1,6 +1,6 @@
 [package]
-name = "sendpad-app"
-description = "App desktop do sendpad"
+name = "sendbench-app"
+description = "App desktop do sendbench"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,7 +9,7 @@ repository.workspace = true
 
 [lib]
 # O sufixo evita a colisão de nomes com o binário no Windows (rust-lang/cargo#8519).
-name = "sendpad_app_lib"
+name = "sendbench_app_lib"
 
 [features]
 # Modo de medida: abre uma coleção sem diálogo, mede a tela e imprime JSON.
@@ -19,7 +19,7 @@ measure = []
 tauri-build.workspace = true
 
 [dependencies]
-sendpad-core.workspace = true
+sendbench-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tauri.workspace = true
@@ -28,5 +28,5 @@ tempfile.workspace = true
 tokio.workspace = true
 
 [dev-dependencies]
-sendpad-core = { workspace = true, features = ["test-support"] }
+sendbench-core = { workspace = true, features = ["test-support"] }
 tauri = { workspace = true, features = ["test"] }

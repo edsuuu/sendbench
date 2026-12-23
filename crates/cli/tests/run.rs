@@ -1,17 +1,17 @@
-//! `sendpad run`: código de saída e o que os relatórios não mostram.
+//! `sendbench run`: código de saída e o que os relatórios não mostram.
 
 use std::fs;
 use std::path::Path;
 use std::process::{Command, Output};
 
-use sendpad_core::test_support::{echo_hits, echo_server, temp_dir};
+use sendbench_core::test_support::{echo_hits, echo_server, temp_dir};
 use serde_json::Value;
 use tempfile::TempDir;
 
 /// `{eco}` nos arquivos vira o endereço do eco.
 fn collection(files: &[(&str, &str)]) -> TempDir {
     let dir = temp_dir();
-    fs::write(dir.path().join("sendpad.yaml"), "format: 1\nname: T\n").unwrap();
+    fs::write(dir.path().join("sendbench.yaml"), "format: 1\nname: T\n").unwrap();
     for (path, content) in files {
         let path = dir.path().join(path);
         fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -21,7 +21,7 @@ fn collection(files: &[(&str, &str)]) -> TempDir {
 }
 
 fn command(root: &Path, args: &[&str]) -> Command {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_sendpad"));
+    let mut command = Command::new(env!("CARGO_BIN_EXE_sendbench"));
     command.arg("run").arg(root).args(args);
     command
 }
@@ -135,7 +135,7 @@ fn unprotected_local_file_is_reported_and_the_run_goes_on() {
     let ran = run(dir.path(), &["--env", "dev"]);
     assert_eq!(ran.status.code(), Some(0), "{}", stderr(&ran));
     let request = dir.path().join("a.yaml");
-    let mut send = Command::new(env!("CARGO_BIN_EXE_sendpad"));
+    let mut send = Command::new(env!("CARGO_BIN_EXE_sendbench"));
     let sent = send.arg("send").arg(request).output().unwrap();
     for output in [ran, sent] {
         let stderr = stderr(&output);
@@ -158,13 +158,13 @@ fn exit_2_when_nothing_runs() {
         assert_refused(&run(dir.path(), args), "/", "nenhuma request");
     }
     let output = run(&dir.path().join("vazia"), &[]);
-    assert_refused(&output, "/", "sendpad.yaml");
+    assert_refused(&output, "/", "sendbench.yaml");
 }
 
 #[test]
 fn exit_2_on_newer_format() {
     let dir = collection(&[
-        ("sendpad.yaml", "format: 2\nname: T\nnovidade: 1\n"),
+        ("sendbench.yaml", "format: 2\nname: T\nnovidade: 1\n"),
         ("a.yaml", &request("futuro", 200)),
     ]);
     assert_refused(&run(dir.path(), &[]), "/futuro", "formato 2");
@@ -284,7 +284,7 @@ fn reporter_hides_var_and_runtime_values() {
     for reporter in ["text", "json"] {
         let args = ["--var", "senha=da linha&de comando", "--reporter", reporter];
         let output = command(dir.path(), &args)
-            .env("SENDPAD_VAR_token", "vem-do-ambiente")
+            .env("SENDBENCH_VAR_token", "vem-do-ambiente")
             .output()
             .unwrap();
         let shown = stdout(&output) + &stderr(&output);
@@ -325,7 +325,7 @@ after: |
 fn reporter_hides_secret_that_cites_another_variable() {
     let dir = collection(&[
         (
-            "sendpad.yaml",
+            "sendbench.yaml",
             "format: 1\nname: T\nvariables:\n  prefixo: live\n",
         ),
         ("a.yaml", COMPOSED),
@@ -336,7 +336,7 @@ fn reporter_hides_secret_that_cites_another_variable() {
     ]);
     for reporter in ["text", "json"] {
         let output = command(dir.path(), &["--env", "dev", "--reporter", reporter])
-            .env("SENDPAD_VAR_do_processo", "{{prefixo}}-pelo-processo")
+            .env("SENDBENCH_VAR_do_processo", "{{prefixo}}-pelo-processo")
             .output()
             .unwrap();
         let shown = stdout(&output) + &stderr(&output);
@@ -380,7 +380,7 @@ fn reporter_hides_secret_that_is_a_url() {
                 let args = |env| ["--env", env, "--reporter", reporter];
                 let from_file = run(dir.path(), &args("com"));
                 let from_process = command(dir.path(), &args("sem"))
-                    .env("SENDPAD_VAR_webhook", webhook)
+                    .env("SENDBENCH_VAR_webhook", webhook)
                     .output()
                     .unwrap();
                 for output in [from_file, from_process] {
@@ -405,7 +405,7 @@ fn reporter_hides_secret_that_goes_from_path_to_query() {
         ("TOKEN secreto?wait=true", "/hooks/***&aberto=***"),
     ] {
         let output = command(dir.path(), &[])
-            .env("SENDPAD_VAR_fim", secret)
+            .env("SENDBENCH_VAR_fim", secret)
             .output()
             .unwrap();
         let shown = stdout(&output);
@@ -426,7 +426,7 @@ fn env_var_sets_variable() {
     let request = "name: A\nmethod: GET\nurl: \"{{base}}/por-ambiente\"\n";
     let dir = collection(&[("a.yaml", request)]);
     let output = command(dir.path(), &[])
-        .env("SENDPAD_VAR_base", echo_server())
+        .env("SENDBENCH_VAR_base", echo_server())
         .output()
         .unwrap();
     assert_eq!(output.status.code(), Some(0), "{}", stdout(&output));
@@ -440,7 +440,7 @@ fn external_file_needs_flag() {
     fs::write(outside.path().join("fora.txt"), "x").unwrap();
     let root = outside.path().join("colecao");
     fs::create_dir(&root).unwrap();
-    fs::write(root.join("sendpad.yaml"), "format: 1\nname: T\n").unwrap();
+    fs::write(root.join("sendbench.yaml"), "format: 1\nname: T\n").unwrap();
     fs::write(root.join("a.yaml"), request.replace("{eco}", echo_server())).unwrap();
 
     let refused = run(&root, &[]);

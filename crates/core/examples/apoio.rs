@@ -5,7 +5,7 @@ use std::error::Error;
 use std::fs;
 use std::path::Path;
 
-use sendpad_core::test_support::{bind, serve_echo};
+use sendbench_core::test_support::{bind, serve_echo};
 
 const REQUESTS_PER_FOLDER: usize = 25;
 
@@ -26,7 +26,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 fn generate(count: usize, root: &Path) -> Result<(), Box<dyn Error>> {
     fs::create_dir_all(root.join("environments"))?;
     fs::write(
-        root.join("sendpad.yaml"),
+        root.join("sendbench.yaml"),
         "format: 1\nname: Coleção gerada\n",
     )?;
     fs::write(

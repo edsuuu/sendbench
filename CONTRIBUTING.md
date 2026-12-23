@@ -16,7 +16,7 @@ npm --prefix app run tauri dev
 | Pasta | O que tem |
 |---|---|
 | `crates/core` | O núcleo: arquivos, variáveis, HTTP, scripts, mock e importação. Não conhece tela |
-| `crates/cli` | O comando `sendpad` |
+| `crates/cli` | O comando `sendbench` |
 | `app/src-tauri` | A casca do app: comandos finos que chamam o núcleo |
 | `app/src` | A tela em Svelte |
 | `design` | O design system, em HTML. Abra `design/design-system.html` no navegador |
@@ -30,7 +30,7 @@ App e CLI chamam as mesmas funções do núcleo. Regra nova entra no núcleo. O 
 bash scripts/ci.sh
 ```
 
-É o mesmo comando do CI: confere tipos, testes da tela, formatação, clippy e testes em Rust. Ele troca `target/debug/sendpad-app` por um binário sem a tela embutida; para abrir o app depois, repita `npm --prefix app run tauri build -- --debug --no-bundle`.
+É o mesmo comando do CI: confere tipos, testes da tela, formatação, clippy e testes em Rust. Ele troca `target/debug/sendbench-app` por um binário sem a tela embutida; para abrir o app depois, repita `npm --prefix app run tauri build -- --debug --no-bundle`.
 
 - Mudou comportamento? Escreva um teste que falha sem a mudança.
 - Mudou a tela? Olhe nos dois temas e use só o teclado uma vez.

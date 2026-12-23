@@ -1,8 +1,8 @@
-# sendpad
+# sendbench
 
 A desktop and command-line API client. A collection is a folder of YAML files that you version in your project's Git repository. No account, no cloud.
 
-The app sends requests, runs a collection with tests, serves saved examples as a mock and imports from Postman and Insomnia. The `sendpad` command does the same in a terminal or in CI. The interface and messages are in Brazilian Portuguese.
+The app sends requests, runs a collection with tests, serves saved examples as a mock and imports from Postman and Insomnia. The `sendbench` command does the same in a terminal or in CI. The interface and messages are in Brazilian Portuguese.
 
 There are no prebuilt packages yet.
 
@@ -13,23 +13,23 @@ The command has been tested on macOS. The app window has only been checked in a 
 You need macOS 13 or later with the Xcode command line tools, Rust 1.95 or later and Node 24.
 
 ```sh
-git clone https://github.com/edsuuu/sendpad.git
-cd sendpad
+git clone https://github.com/edsuuu/sendbench.git
+cd sendbench
 npm --prefix app ci
 npm --prefix app run tauri build -- --debug --no-bundle
-cargo build -p sendpad-cli
+cargo build -p sendbench-cli
 ```
 
 ## First request
 
 ```sh
-target/debug/sendpad mock examples/demo          # in one terminal
-target/debug/sendpad run examples/demo --env local
+target/debug/sendbench mock examples/demo          # in one terminal
+target/debug/sendbench run examples/demo --env local
 ```
 
-In the app (`target/debug/sendpad-app`), open the `examples/demo` folder, pick **Listar usuários** and press **Enviar**.
+In the app (`target/debug/sendbench-app`), open the `examples/demo` folder, pick **Listar usuários** and press **Enviar**.
 
-Secrets come from `*.local.yaml` files or, in CI, from `SENDPAD_VAR_<name>` environment variables. A `*.local.yaml` line in the collection's `.gitignore` keeps those files out of Git. The program adds it when you create or import a collection and, if a local file already exists, when you open, send, run or start the mock. If you build the folder by hand, add the line before your first `git add`.
+Secrets come from `*.local.yaml` files or, in CI, from `SENDBENCH_VAR_<name>` environment variables. A `*.local.yaml` line in the collection's `.gitignore` keeps those files out of Git. The program adds it when you create or import a collection and, if a local file already exists, when you open, send, run or start the mock. If you build the folder by hand, add the line before your first `git add`.
 
 ## Known limits
 
@@ -37,4 +37,4 @@ The app is not signed or notarized. Linux and Windows are untested. Only part of
 
 ## License
 
-[Apache-2.0](LICENSE). Colors, sizes and component design are ported from [Insomnia](https://github.com/Kong/insomnia) (Apache-2.0); sendpad is not affiliated with Kong. See [NOTICE](NOTICE) and [third-party licenses](docs/licencas-terceiros.md).
+[Apache-2.0](LICENSE). Colors, sizes and component design are ported from [Insomnia](https://github.com/Kong/insomnia) (Apache-2.0); sendbench is not affiliated with Kong. See [NOTICE](NOTICE) and [third-party licenses](docs/licencas-terceiros.md).

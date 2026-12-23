@@ -1,7 +1,7 @@
 export type ThemeChoice = 'dark' | 'light' | 'system';
 
 export class Theme {
-  static readonly KEY = 'sendpad.tema';
+  static readonly KEY = 'sendbench.tema';
   static readonly LABELS: Record<ThemeChoice, string> = { dark: 'Tema escuro', light: 'Tema claro', system: 'Tema do sistema' };
 
   choice = $state<ThemeChoice>('dark');

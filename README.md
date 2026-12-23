@@ -1,8 +1,8 @@
-# sendpad
+# sendbench
 
 Cliente de API para desktop e terminal. A coleção é uma pasta com arquivos YAML, que você versiona no mesmo Git do seu projeto. Sem conta e sem nuvem.
 
-O aplicativo envia requests, roda a coleção com testes, serve os exemplos como mock e importa do Postman e do Insomnia. O comando `sendpad` faz o mesmo no terminal e no CI.
+O aplicativo envia requests, roda a coleção com testes, serve os exemplos como mock e importa do Postman e do Insomnia. O comando `sendbench` faz o mesmo no terminal e no CI.
 
 Ainda não há pacote pronto para baixar: é preciso compilar.
 
@@ -17,21 +17,21 @@ Você precisa de:
 - [Node](https://nodejs.org) 24.
 
 ```sh
-git clone https://github.com/edsuuu/sendpad.git
-cd sendpad
+git clone https://github.com/edsuuu/sendbench.git
+cd sendbench
 npm --prefix app ci
 npm --prefix app run tauri build -- --debug --no-bundle
-cargo build -p sendpad-cli
+cargo build -p sendbench-cli
 ```
 
-O aplicativo fica em `target/debug/sendpad-app` e o comando em `target/debug/sendpad`. Para desenvolver, use `npm --prefix app run tauri dev`.
+O aplicativo fica em `target/debug/sendbench-app` e o comando em `target/debug/sendbench`. Para desenvolver, use `npm --prefix app run tauri dev`.
 
 ## Primeira request
 
 A pasta `examples/demo` é uma coleção que conversa com o mock dela mesma. Num terminal, ligue o mock:
 
 ```sh
-target/debug/sendpad mock examples/demo
+target/debug/sendbench mock examples/demo
 ```
 
 Depois abra o aplicativo, clique em **Abrir pasta**, escolha `examples/demo`, clique em **Listar usuários** e em **Enviar** (⌘ Enter). A resposta `200` aparece à direita.
@@ -39,15 +39,15 @@ Depois abra o aplicativo, clique em **Abrir pasta**, escolha `examples/demo`, cl
 No terminal:
 
 ```sh
-target/debug/sendpad send examples/demo/usuarios/listar.yaml --env local
-target/debug/sendpad run examples/demo --env local
+target/debug/sendbench send examples/demo/usuarios/listar.yaml --env local
+target/debug/sendbench run examples/demo --env local
 ```
 
 ## A coleção
 
 ```
 minha-colecao/
-  sendpad.yaml              nome, variáveis, auth, scripts e ajustes da coleção
+  sendbench.yaml            nome, variáveis, auth, scripts e ajustes da coleção
   environments/
     local.yaml              variáveis do ambiente, vai para o Git
     local.local.yaml        segredos, fica fora do Git
@@ -62,10 +62,10 @@ Quem deixa `*.local.yaml` fora do Git é uma linha no `.gitignore` da coleção.
 
 ## No CI
 
-Segredo entra por variável de ambiente, no formato `SENDPAD_VAR_<nome>`. Ela ganha do que está nos arquivos, e `--var nome=valor` ganha dela.
+Segredo entra por variável de ambiente, no formato `SENDBENCH_VAR_<nome>`. Ela ganha do que está nos arquivos, e `--var nome=valor` ganha dela.
 
 ```sh
-SENDPAD_VAR_token="$TOKEN_DO_CI" sendpad run minha-colecao --env producao --reporter json > resultado.json
+SENDBENCH_VAR_token="$TOKEN_DO_CI" sendbench run minha-colecao --env producao --reporter json > resultado.json
 ```
 
 `run` sai com 0 quando tudo passa, 1 quando algo falha e 2, sem enviar nada, quando nem tudo pode rodar (arquivo inválido, ambiente que não existe). O relatório não traz headers nem corpos e mascara query e valores secretos de 4 caracteres ou mais. Nomes de teste, mensagens de erro e o que o script escreve no `console` saem como o script escreveu: não imprima segredo neles.
@@ -101,4 +101,4 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md) e [docs/primeiras-tarefas.md](docs/prime
 
 ## Licença
 
-[Apache-2.0](LICENSE). As cores, as medidas e o desenho da tela vêm do [Insomnia](https://github.com/Kong/insomnia), também Apache-2.0; o sendpad não tem ligação com a Kong. O que veio de fora está em [NOTICE](NOTICE) e em [docs/licencas-terceiros.md](docs/licencas-terceiros.md).
+[Apache-2.0](LICENSE). As cores, as medidas e o desenho da tela vêm do [Insomnia](https://github.com/Kong/insomnia), também Apache-2.0; o sendbench não tem ligação com a Kong. O que veio de fora está em [NOTICE](NOTICE) e em [docs/licencas-terceiros.md](docs/licencas-terceiros.md).

@@ -3,9 +3,9 @@
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
-use sendpad_core::import::{Imported, Report, import_files};
-use sendpad_core::model::Variables;
-use sendpad_core::store::write_collection;
+use sendbench_core::import::{Imported, Report, import_files};
+use sendbench_core::model::Variables;
+use sendbench_core::store::write_collection;
 use serde::Serialize;
 use tauri::{AppHandle, Runtime, State};
 use tauri_plugin_dialog::{DialogExt, FilePath};

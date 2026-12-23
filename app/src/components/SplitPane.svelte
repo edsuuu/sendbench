@@ -16,7 +16,7 @@
   let width = $state<number | null>(null);
   let dragging = $state(false);
 
-  const storageKey = $derived(`sendpad.largura.${name}`);
+  const storageKey = $derived(`sendbench.largura.${name}`);
   const steps: Record<string, number> = { ArrowLeft: -STEP, ArrowRight: STEP, Home: -Infinity, End: Infinity };
 
   onMount(() => {

@@ -11,7 +11,7 @@ use clap::{Parser, Subcommand};
 
 /// Coleções de API em arquivos: envia, roda, serve de mock e importa.
 #[derive(Parser)]
-#[command(name = "sendpad", version)]
+#[command(name = "sendbench", version)]
 struct Cli {
     #[command(subcommand)]
     command: Command,

@@ -15,14 +15,14 @@ fn is_default<T: Default + PartialEq>(value: &T) -> bool {
     *value == T::default()
 }
 
-/// Coleção em memória: o conteúdo de `sendpad.yaml` mais a árvore de pastas e requests.
+/// Coleção em memória: o conteúdo de `sendbench.yaml` mais a árvore de pastas e requests.
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
 pub struct Collection {
     /// Pasta da coleção. A tela não recebe caminho absoluto.
     #[serde(skip)]
     pub root: PathBuf,
     pub manifest: Manifest,
-    /// Regravar `sendpad.yaml` mudaria mais do que a edição.
+    /// Regravar `sendbench.yaml` mudaria mais do que a edição.
     pub lossy: bool,
     /// O formato em disco é mais novo que [`FORMAT`].
     pub read_only: bool,
@@ -141,7 +141,7 @@ pub struct RequestNode {
     pub request: Request,
 }
 
-/// Conteúdo de `sendpad.yaml`.
+/// Conteúdo de `sendbench.yaml`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Manifest {

@@ -5,14 +5,14 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::Args;
-use sendpad_core::mock::{MockHit, serve};
-use sendpad_core::store::load_collection;
+use sendbench_core::mock::{MockHit, serve};
+use sendbench_core::store::load_collection;
 
 use crate::report::Mask;
 
 #[derive(Args)]
 pub struct MockArgs {
-    /// Pasta da coleção, a que tem sendpad.yaml
+    /// Pasta da coleção, a que tem sendbench.yaml
     collection: PathBuf,
     /// Porta em 127.0.0.1
     #[arg(long, default_value_t = 4010)]

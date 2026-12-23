@@ -685,7 +685,7 @@ test('tls_off_shows_a_fixed_warning', async () => {
   expect(document.body.textContent).toContain('Verificação de TLS desligada');
   screen.click('Ligar de novo');
   await vi.waitFor(() => expect(document.body.textContent).not.toContain('Verificação de TLS desligada'));
-  expect(screen.sent('write_node')[0]).toMatchObject({ rel_path: 'sendpad.yaml', reformat: 'refuse', node: { manifest: { settings: { verify_tls: true } } } });
+  expect(screen.sent('write_node')[0]).toMatchObject({ rel_path: 'sendbench.yaml', reformat: 'refuse', node: { manifest: { settings: { verify_tls: true } } } });
 });
 
 test('reload_never_replaces_a_newer_edit', async () => {

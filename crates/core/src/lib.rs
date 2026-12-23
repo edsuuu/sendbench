@@ -1,4 +1,4 @@
-//! Núcleo do sendpad. O app e a linha de comando chamam as mesmas funções daqui.
+//! Núcleo do sendbench. O app e a linha de comando chamam as mesmas funções daqui.
 
 pub mod curl;
 pub mod execute;

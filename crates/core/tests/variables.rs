@@ -1,5 +1,5 @@
-use sendpad_core::model::{Environment, Variables};
-use sendpad_core::variables::{Scope, interpolate};
+use sendbench_core::model::{Environment, Variables};
+use sendbench_core::variables::{Scope, interpolate};
 
 fn variables(pairs: &[(&str, &str)]) -> Variables {
     let pairs = pairs.iter();

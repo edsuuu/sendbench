@@ -3,10 +3,10 @@
 use std::sync::mpsc;
 use std::time::Duration;
 
-use sendpad_core::import::{ImportError, Imported, Source, import_bytes, import_files};
-use sendpad_core::model::{ApiKeyPlace, Auth, Body, Field, Node, Part, Request};
-use sendpad_core::store::{load_collection, write_collection};
-use sendpad_core::test_support::temp_dir;
+use sendbench_core::import::{ImportError, Imported, Source, import_bytes, import_files};
+use sendbench_core::model::{ApiKeyPlace, Auth, Body, Field, Node, Part, Request};
+use sendbench_core::store::{load_collection, write_collection};
+use sendbench_core::test_support::temp_dir;
 
 const POSTMAN: &[u8] = include_bytes!("fixtures/postman-collection.json");
 const ENVIRONMENT: &[u8] = include_bytes!("fixtures/postman-environment.json");
@@ -259,7 +259,7 @@ fn insomnia_tree_and_underscore_variables() {
     assert!(create.before.starts_with("insomnia.environment.set"));
     assert!(create.after.starts_with("insomnia.test"));
     // Header da pasta desce para cada request dela.
-    assert_eq!(create.headers, [Field::new("X-Cliente", "sendpad")]);
+    assert_eq!(create.headers, [Field::new("X-Cliente", "sendbench")]);
 
     let show = request(&imported, "Livros/Ver livro");
     assert_eq!(show.url, "{{base}}/livros/{{livro}}");
@@ -272,7 +272,7 @@ fn insomnia_tree_and_underscore_variables() {
     assert_eq!(
         show.headers,
         [
-            Field::new("X-Cliente", "sendpad"),
+            Field::new("X-Cliente", "sendbench"),
             Field::new("Accept", "application/json")
         ]
     );
@@ -300,7 +300,7 @@ fn insomnia_confidential_keys_go_to_local() {
     // Na pasta importada, o segredo só existe no arquivo que o Git ignora.
     let folder = temp_dir();
     write_collection(folder.path(), &imported.collection).unwrap();
-    for file in ["sendpad.yaml", "environments/local.yaml"] {
+    for file in ["sendbench.yaml", "environments/local.yaml"] {
         let text = std::fs::read_to_string(folder.path().join(file)).unwrap();
         assert!(!text.contains("-de-teste"), "{file}: {text}");
     }
@@ -466,7 +466,7 @@ fn names_with_slash_and_duplicates_get_unique_slug() {
             "name": "T",
             "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
         },
-        "item": [folder, item, item, { "name": "sendpad", "request": "http://b" }]
+        "item": [folder, item, item, { "name": "sendbench", "request": "http://b" }]
     });
     let imported = import_bytes(collection.to_string().as_bytes()).unwrap();
 
@@ -478,7 +478,7 @@ fn names_with_slash_and_duplicates_get_unique_slug() {
         "environments-2/a-b-2.yaml",
         "a-b.yaml",
         "a-b-2.yaml",
-        "sendpad-2.yaml",
+        "sendbench-2.yaml",
     ] {
         assert!(dir.path().join(file).is_file(), "{file}");
     }
@@ -610,14 +610,14 @@ fn postman_globals_missing_here_become_warnings() {
     };
     assert_eq!(
         of("lodash"),
-        ["script \"depois\": `_` não existe no sendpad"]
+        ["script \"depois\": `_` não existe no sendbench"]
     );
     assert_eq!(
         of("base64"),
         [
-            "script \"depois\": `btoa` não existe no sendpad",
-            "script \"depois\": `atob` não existe no sendpad",
-            "script \"depois\": `Buffer` não existe no sendpad",
+            "script \"depois\": `btoa` não existe no sendbench",
+            "script \"depois\": `atob` não existe no sendbench",
+            "script \"depois\": `Buffer` não existe no sendbench",
         ]
     );
     assert_eq!(of("declarado"), Vec::<String>::new());

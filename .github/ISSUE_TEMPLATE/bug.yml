@@ -27,14 +27,14 @@ body:
     id: where
     attributes:
       label: Onde
-      options: [App, Comando sendpad, Os dois]
+      options: [App, Comando sendbench, Os dois]
     validations:
       required: true
   - type: input
     id: system
     attributes:
       label: Versão e sistema
-      placeholder: sendpad 0.1.0, macOS 15
+      placeholder: sendbench 0.1.0, macOS 15
     validations:
       required: true
   - type: textarea

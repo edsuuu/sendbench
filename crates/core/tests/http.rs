@@ -3,13 +3,13 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use sendpad_core::execute::{Session, execute_request};
-use sendpad_core::http::{BODY_LIMIT, build_client};
-use sendpad_core::model::{
+use sendbench_core::execute::{Session, execute_request};
+use sendbench_core::http::{BODY_LIMIT, build_client};
+use sendbench_core::model::{
     ApiKeyPlace, Auth, Body, Collection, Execution, Field, Folder, FolderNode, Node, Part, Request,
     RequestNode, Settings, Variables,
 };
-use sendpad_core::test_support::{echo_server, listener, sample_binary, temp_dir};
+use sendbench_core::test_support::{echo_server, listener, sample_binary, temp_dir};
 use serde_json::{Value, json};
 use tempfile::TempDir;
 

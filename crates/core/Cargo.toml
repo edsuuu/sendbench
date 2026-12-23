@@ -1,6 +1,6 @@
 [package]
-name = "sendpad-core"
-description = "Núcleo do sendpad: coleções em arquivos, envio, scripts, mock e importação"
+name = "sendbench-core"
+description = "Núcleo do sendbench: coleções em arquivos, envio, scripts, mock e importação"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -28,4 +28,4 @@ thiserror.workspace = true
 tokio.workspace = true
 
 [dev-dependencies]
-sendpad-core = { path = ".", features = ["test-support"] }
+sendbench-core = { path = ".", features = ["test-support"] }

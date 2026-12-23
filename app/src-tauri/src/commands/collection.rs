@@ -2,8 +2,8 @@
 
 use std::path::PathBuf;
 
-use sendpad_core::model::{Collection, Environment, NodeContent, Variables};
-use sendpad_core::store::{self, Reformat, StoreError, Written};
+use sendbench_core::model::{Collection, Environment, NodeContent, Variables};
+use sendbench_core::store::{self, Reformat, StoreError, Written};
 use serde::Serialize;
 use tauri::{AppHandle, Runtime, State};
 use tauri_plugin_dialog::DialogExt;

@@ -4,11 +4,11 @@ use std::fs;
 use std::ops::ControlFlow;
 use std::path::Path;
 
-use sendpad_core::execute::{RunRefused, RunSummary, Session, execute_request, run_collection};
-use sendpad_core::http::{BODY_LIMIT, build_client};
-use sendpad_core::model::{Execution, Variables};
-use sendpad_core::store::load_collection;
-use sendpad_core::test_support::{echo_hits, echo_server, temp_dir};
+use sendbench_core::execute::{RunRefused, RunSummary, Session, execute_request, run_collection};
+use sendbench_core::http::{BODY_LIMIT, build_client};
+use sendbench_core::model::{Execution, Variables};
+use sendbench_core::store::load_collection;
+use sendbench_core::test_support::{echo_hits, echo_server, temp_dir};
 use serde_json::Value;
 use tempfile::TempDir;
 
@@ -17,8 +17,8 @@ const MANIFEST: &str = "format: 1\nname: T\n";
 /// `{eco}` nos arquivos vira o endereço do eco.
 fn collection(files: &[(&str, &str)]) -> TempDir {
     let dir = temp_dir();
-    if !files.iter().any(|(path, _)| *path == "sendpad.yaml") {
-        fs::write(dir.path().join("sendpad.yaml"), MANIFEST).unwrap();
+    if !files.iter().any(|(path, _)| *path == "sendbench.yaml") {
+        fs::write(dir.path().join("sendbench.yaml"), MANIFEST).unwrap();
     }
     for (path, content) in files {
         let path = dir.path().join(path);
@@ -117,7 +117,7 @@ async fn inherited_scripts_run_collection_folder_request() {
     let folder = "name: P\nbefore: |\n  console.log('pasta');\n  rq.request.headers.set('x-ordem', rq.request.headers.get('x-ordem') + 'p');\nafter: |\n  console.log('pasta depois');\n";
     let request = "name: A\nmethod: GET\nurl: \"{eco}/ordem\"\nbefore: |\n  console.log('request');\n  rq.request.headers.set('x-ordem', rq.request.headers.get('x-ordem') + 'r');\nafter: |\n  console.log('request depois', rq.request.url.endsWith('/ordem'));\n";
     let dir = collection(&[
-        ("sendpad.yaml", manifest),
+        ("sendbench.yaml", manifest),
         ("p/folder.yaml", folder),
         ("p/a.yaml", request),
     ]);
@@ -185,7 +185,7 @@ async fn file_path_set_by_script_is_checked() {
     fs::write(dir.path().join("segredo.txt"), "x").unwrap();
     let root = dir.path().join("colecao");
     fs::create_dir(&root).unwrap();
-    fs::write(root.join("sendpad.yaml"), MANIFEST).unwrap();
+    fs::write(root.join("sendbench.yaml"), MANIFEST).unwrap();
     for (name, content) in [("a.yaml", by_variable), ("b.yaml", by_body)] {
         fs::write(root.join(name), content.replace("{eco}", echo_server())).unwrap();
     }
@@ -217,7 +217,7 @@ async fn run_refused_when_file_in_scope_has_problem() {
     let cases = [
         ("p/ruim.yaml", Some("p")),
         ("p/folder.yaml", Some("p/filha")),
-        ("sendpad.yaml", Some("p")),
+        ("sendbench.yaml", Some("p")),
         ("environments/dev.local.yaml", Some("p")),
         ("q/ruim.yaml", None),
     ];
@@ -238,7 +238,7 @@ async fn run_refused_when_file_in_scope_has_problem() {
 #[tokio::test]
 async fn every_reason_is_listed() {
     let dir = collection(&[
-        ("sendpad.yaml", "format: 9\nname: T\n"),
+        ("sendbench.yaml", "format: 9\nname: T\n"),
         ("a.yaml", OK_REQUEST),
     ]);
     let reasons = reasons(&dir, Some("nada"), Some("prod")).await;

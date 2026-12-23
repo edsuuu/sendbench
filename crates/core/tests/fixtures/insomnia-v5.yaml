@@ -53,7 +53,7 @@ collection:
       token: "{{ _.token }}"
     headers:
       - name: X-Cliente
-        value: sendpad
+        value: sendbench
   - url: "{{ _.base }}/saude"
     name: Saúde
     meta:

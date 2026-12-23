@@ -5,14 +5,14 @@ use std::fs;
 use std::path::Path;
 use std::process::Command;
 
-use sendpad_core::curl::{CurlError, to_curl};
-use sendpad_core::execute::{Session, resolve_request};
-use sendpad_core::http::{SendOptions, build_client, send, with_checked_files};
-use sendpad_core::model::{
+use sendbench_core::curl::{CurlError, to_curl};
+use sendbench_core::execute::{Session, resolve_request};
+use sendbench_core::http::{SendOptions, build_client, send, with_checked_files};
+use sendbench_core::model::{
     ApiKeyPlace, Auth, Body, Collection, Field, Node, Part, Request, RequestNode, ResolvedRequest,
     Settings,
 };
-use sendpad_core::test_support::{echo_server, temp_dir};
+use sendbench_core::test_support::{echo_server, temp_dir};
 use serde_json::{Value, json};
 
 /// Cola o comando nos shells que a pessoa usa e devolve o que o eco recebeu.
@@ -67,7 +67,7 @@ fn url() -> String {
     format!("{}/curl", echo_server())
 }
 
-/// Envia pelo sendpad e pelo comando copiado; os dois têm de chegar iguais.
+/// Envia pelo sendbench e pelo comando copiado; os dois têm de chegar iguais.
 async fn assert_reproduces(request: Request) -> Value {
     let folder = temp_dir();
     let root = folder.path().join("colecao");

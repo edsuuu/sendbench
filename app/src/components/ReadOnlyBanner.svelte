@@ -8,12 +8,12 @@
 {#if workspace.collection?.read_only}
   <div class="banner" role="status" data-tone="warn">
     <Icon name="lock" />
-    <p>Esta coleção usa um formato mais novo ou o sendpad.yaml não pôde ser lido. Aberta só para leitura.</p>
+    <p>Esta coleção usa um formato mais novo ou o sendbench.yaml não pôde ser lido. Aberta só para leitura.</p>
   </div>
 {:else if workspace.selected?.lossy}
   <div class="banner" role="status">
     <Icon name="lock" />
-    <p>Este arquivo tem comentários ou formatação que o sendpad não mantém.</p>
+    <p>Este arquivo tem comentários ou formatação que o sendbench não mantém.</p>
     <button type="button" class="btn" disabled={workspace.busy} onclick={() => workspace.convert()}>Converter e editar</button>
   </div>
 {/if}

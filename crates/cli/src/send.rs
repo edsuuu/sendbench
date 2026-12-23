@@ -4,10 +4,10 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::Args;
-use sendpad_core::execute::{Session, execute_request};
-use sendpad_core::http::build_client;
-use sendpad_core::model::HttpResponse;
-use sendpad_core::store::{MANIFEST_FILE, load_collection};
+use sendbench_core::execute::{Session, execute_request};
+use sendbench_core::http::build_client;
+use sendbench_core::model::HttpResponse;
+use sendbench_core::store::{MANIFEST_FILE, load_collection};
 
 use crate::report::{Mask, RequestReport, warn_unprotected_secrets};
 use crate::vars::VarArgs;
@@ -66,7 +66,7 @@ async fn send(args: SendArgs) -> Result<ExitCode, Box<dyn Error>> {
     }
 }
 
-/// Sobe do arquivo até a pasta com `sendpad.yaml`.
+/// Sobe do arquivo até a pasta com `sendbench.yaml`.
 fn locate(file: &Path) -> Result<(PathBuf, String), Box<dyn Error>> {
     let file = file
         .canonicalize()

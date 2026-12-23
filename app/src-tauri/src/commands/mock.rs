@@ -1,7 +1,7 @@
 //! Ligar e desligar o mock de uma coleção aberta.
 
-use sendpad_core::mock::{MockHit, serve};
-use sendpad_core::store::load_collection;
+use sendbench_core::mock::{MockHit, serve};
+use sendbench_core::store::load_collection;
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Runtime, State};
 

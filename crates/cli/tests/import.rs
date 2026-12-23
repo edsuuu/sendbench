@@ -1,10 +1,10 @@
-//! `sendpad import`: a coleção importada roda e nada é trocado nem vazado.
+//! `sendbench import`: a coleção importada roda e nada é trocado nem vazado.
 
 use std::fs;
 use std::path::Path;
 use std::process::{Command, Output};
 
-use sendpad_core::test_support::{echo_server, temp_dir};
+use sendbench_core::test_support::{echo_server, temp_dir};
 
 const COLLECTION: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -15,10 +15,10 @@ const ENVIRONMENT: &str = concat!(
     "/../core/tests/fixtures/postman-environment.json"
 );
 
-fn sendpad(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_sendpad"))
+fn sendbench(args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_sendbench"))
         .args(args)
-        .env_remove("SENDPAD_VAR_base")
+        .env_remove("SENDBENCH_VAR_base")
         .output()
         .unwrap()
 }
@@ -29,7 +29,7 @@ fn text(bytes: &[u8]) -> String {
 
 fn import(out: &Path) -> Output {
     let out = out.to_str().unwrap();
-    sendpad(&["import", COLLECTION, ENVIRONMENT, "--out", out])
+    sendbench(&["import", COLLECTION, ENVIRONMENT, "--out", out])
 }
 
 #[test]
@@ -54,7 +54,7 @@ fn imported_postman_collection_runs() {
 
     let base = format!("base={}", echo_server());
     let out = out.to_str().unwrap();
-    let ran = sendpad(&["run", out, "--env", "local", "--var", &base]);
+    let ran = sendbench(&["run", out, "--env", "local", "--var", &base]);
     let stdout = text(&ran.stdout);
     assert_eq!(ran.status.code(), Some(0), "{stdout}{}", text(&ran.stderr));
     assert!(stdout.contains("requests: 6"), "{stdout}");
@@ -105,7 +105,7 @@ fn unreadable_file_is_refused_and_nothing_is_created() {
     let out = folder.path().join("nada");
     let out = out.to_str().unwrap();
 
-    let refused = sendpad(&["import", "nao-existe.json", "--out", out]);
+    let refused = sendbench(&["import", "nao-existe.json", "--out", out]);
 
     assert_eq!(refused.status.code(), Some(2));
     assert!(text(&refused.stderr).contains("nao-existe.json"));

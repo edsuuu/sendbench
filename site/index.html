@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sendpad: cliente de API com as requests no seu Git</title>
+<title>sendbench: cliente de API com as requests no seu Git</title>
 <meta name="description" content="App de desktop para montar, enviar e testar chamadas de API. Cada request é um arquivo YAML na pasta do projeto. Código aberto, sem conta e sem nuvem.">
-<meta property="og:title" content="sendpad">
+<meta property="og:title" content="sendbench">
 <meta property="og:description" content="App de desktop para chamadas de API, com as requests em arquivos no seu Git.">
-<meta property="og:image" content="https://edsuuu.github.io/sendpad/midia/tela-colecao.png">
+<meta property="og:image" content="https://edsuuu.github.io/sendbench/midia/tela-colecao.png">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,12 +16,12 @@
 <body>
 <!-- icones --><svg hidden><symbol id="i-chevron-down" viewBox="0 0 16 16"><path d="m4 6.25 4 4 4-4"/></symbol><symbol id="i-chevron-right" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></symbol><symbol id="i-environment" viewBox="0 0 16 16"><path d="M2.5 4.75h4M10.5 4.75h3M2.5 11.25h2M8.5 11.25h5"/><circle cx="8.5" cy="4.75" r="1.75"/><circle cx="6.5" cy="11.25" r="1.75"/></symbol><symbol id="i-fail" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol><symbol id="i-file" viewBox="0 0 16 16"><path d="M9.25 1.75h-5a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1v-8ZM9.25 1.75v3.5h3.5"/></symbol><symbol id="i-folder" viewBox="0 0 16 16"><path d="M1.75 4.25v8a1 1 0 0 0 1 1h10.5a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H8L6.25 3.25h-3.5a1 1 0 0 0-1 1Z"/></symbol><symbol id="i-pass" viewBox="0 0 16 16"><path d="m3 8.5 3.25 3.25L13 5"/></symbol><symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.75 4.5h10.5M6.25 4.5v-1.25a.5.5 0 0 1 .5-.5h2.5a.5.5 0 0 1 .5.5v1.25M4.25 4.5l.5 8a1 1 0 0 0 1 .75h4.5a1 1 0 0 0 1-.75l.5-8"/></symbol><symbol id="i-warning" viewBox="0 0 16 16"><path d="M8 2.5 14.25 13H1.75ZM8 6.5v3M8 11.25h.01"/></symbol></svg><!-- /icones -->
 <header class="top">
-  <a class="brand" href="./"><img src="icone.svg" alt="" width="28" height="28">sendpad</a>
+  <a class="brand" href="./"><img src="icone.svg" alt="" width="28" height="28">sendbench</a>
   <a href="#testes">Testes</a>
   <a href="#ci">CI</a>
   <a href="#mock">Mock</a>
   <a href="#importar">Importar</a>
-  <a href="https://github.com/edsuuu/sendpad" data-keep>GitHub</a>
+  <a href="https://github.com/edsuuu/sendbench" data-keep>GitHub</a>
 </header>
 
 <main>
@@ -29,15 +29,15 @@
     <div class="intro">
       <h1>Um bloco de requests <span>no seu Git.</span></h1>
       <div>
-        <p>sendpad é um app de desktop para montar, enviar e testar chamadas de API. Cada request é um arquivo YAML na pasta do projeto. Sem conta e sem nuvem.</p>
-        <a class="link" data-kind="primary" href="https://github.com/edsuuu/sendpad#readme">Como instalar</a>
-        <a class="link" href="https://github.com/edsuuu/sendpad">Ver o código</a>
+        <p>sendbench é um app de desktop para montar, enviar e testar chamadas de API. Cada request é um arquivo YAML na pasta do projeto. Sem conta e sem nuvem.</p>
+        <a class="link" data-kind="primary" href="https://github.com/edsuuu/sendbench#readme">Como instalar</a>
+        <a class="link" href="https://github.com/edsuuu/sendbench">Ver o código</a>
       </div>
     </div>
     <div class="stage">
       <div class="window" id="demo" data-theme="dark" role="group" aria-label="Demonstração do app"><div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="shell">
-        <div class="topbar"><span class="brand-mark">sendpad</span><div class="topbar-center"><div class="crumbs"><strong>API da loja</strong><span aria-hidden="true">/</span><span>usuarios</span><span aria-hidden="true">/</span><span>Criar usuário</span></div></div></div>
+        <div class="topbar"><span class="brand-mark">sendbench</span><div class="topbar-center"><div class="crumbs"><strong>API da loja</strong><span aria-hidden="true">/</span><span>usuarios</span><span aria-hidden="true">/</span><span>Criar usuário</span></div></div></div>
         <div class="workspace">
           <div class="sidebar" role="group" aria-label="Coleção">
             <div class="sidebar-controls"><div class="environment"><span class="select"><svg class="icon" aria-hidden="true"><use href="#i-environment"></use></svg><select aria-label="Ambiente"><option>local</option><option>homologação</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></span></div></div>
@@ -80,7 +80,7 @@
       <source src="midia/demo.mp4" type="video/mp4" onerror="this.parentElement.remove()">
     </video>
     <div class="shots" tabindex="0" role="group" aria-label="Telas do app">
-      <figure><img src="midia/tela-colecao.png" alt="Janela do sendpad com a coleção aberta" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Coleção, request e resposta lado a lado</figcaption></figure>
+      <figure><img src="midia/tela-colecao.png" alt="Janela do sendbench com a coleção aberta" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Coleção, request e resposta lado a lado</figcaption></figure>
       <figure><img src="midia/tela-resposta.png" alt="Resposta em JSON com status, tempo e tamanho" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Status, tempo, tamanho, headers e corpo</figcaption></figure>
       <figure><img src="midia/tela-testes.png" alt="Lista de testes com um resultado por linha" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Um resultado por teste, com o motivo da falha</figcaption></figure>
       <figure><img src="midia/tela-importar.png" alt="Relatório de importação" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Importação com a lista do que não foi convertido</figcaption></figure>
@@ -117,7 +117,7 @@
   </section>
 
   <section class="ci" id="ci" data-theme="dark">
-    <h2>sendpad run <span>api</span> --env <span>ci</span></h2>
+    <h2>sendbench run <span>api</span> --env <span>ci</span></h2>
     <p>As mesmas requests e os mesmos testes, no terminal. O comando roda em ordem e passa o token do login para a próxima. O segredo entra por variável de ambiente e sai mascarado do relatório.</p>
     <dl class="exits">
       <div data-tone="ok"><dt>0</dt><dd>Tudo rodou e passou.</dd></div>
@@ -139,7 +139,7 @@
     { "id": 1, "nome": "Ana" }</pre>
       </div>
       <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-      <pre class="terminal" data-theme="dark" tabindex="0" aria-label="Uso no terminal"><b>$</b> sendpad mock api --port 4010
+      <pre class="terminal" data-theme="dark" tabindex="0" aria-label="Uso no terminal"><b>$</b> sendbench mock api --port 4010
 <b>$</b> curl -X POST http://127.0.0.1:4010/usuarios
 { "id": 1, "nome": "Ana" }</pre>
     </div>
@@ -150,7 +150,7 @@
       <div class="dialog-head"><h3 style="margin:0;font-size:16px">Importar “Loja” do Postman</h3><p>4 pastas, 38 requests, 2 ambientes e 21 scripts.</p></div>
       <div class="banner" data-tone="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><p>3 itens não foram convertidos.</p></div>
       <ul class="results">
-        <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Entrar</span><span class="metric">script</span><p class="detail">pm.sendRequest não existe no sendpad</p></li>
+        <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Entrar</span><span class="metric">script</span><p class="detail">pm.sendRequest não existe no sendbench</p></li>
         <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Pagar</span><span class="metric">auth</span><p class="detail">OAuth 2 não é suportado</p></li>
         <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Enviar nota</span><span class="metric">arquivo</span><p class="detail">escolha o arquivo de novo no campo “nota”</p></li>
       </ul>
@@ -164,17 +164,17 @@
   <section class="start">
     <h2>Abra uma pasta e envie</h2>
     <div>
-      <a class="link" data-kind="primary" href="https://github.com/edsuuu/sendpad#readme">Como instalar</a>
-      <a class="link" href="https://github.com/edsuuu/sendpad/blob/main/docs/primeiras-tarefas.md">Quero contribuir</a>
+      <a class="link" data-kind="primary" href="https://github.com/edsuuu/sendbench#readme">Como instalar</a>
+      <a class="link" href="https://github.com/edsuuu/sendbench/blob/main/docs/primeiras-tarefas.md">Quero contribuir</a>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <span>Código aberto, licença Apache-2.0</span>
-  <a href="https://github.com/edsuuu/sendpad#limites-conhecidos">Limites conhecidos</a>
-  <a href="https://github.com/edsuuu/sendpad/blob/main/SECURITY.md">Segurança</a>
-  <a href="https://github.com/edsuuu/sendpad/issues">Relatar um problema</a>
+  <a href="https://github.com/edsuuu/sendbench#limites-conhecidos">Limites conhecidos</a>
+  <a href="https://github.com/edsuuu/sendbench/blob/main/SECURITY.md">Segurança</a>
+  <a href="https://github.com/edsuuu/sendbench/issues">Relatar um problema</a>
 </footer>
 <script type="module" src="demo.js"></script>
 </body>

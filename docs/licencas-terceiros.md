@@ -1,8 +1,8 @@
 # Licenças de terceiros
 
-O que vai dentro do aplicativo e do `sendpad`. Ferramentas usadas só para compilar e testar (Vite, Vitest, TypeScript, jsdom) não entram. A lista foi tirada dos arquivos de trava em 2026-12-23, para macOS; Linux e Windows puxam outras bibliotecas e não foram listados.
+O que vai dentro do aplicativo e do `sendbench`. Ferramentas usadas só para compilar e testar (Vite, Vitest, TypeScript, jsdom) não entram. A lista foi tirada dos arquivos de trava em 2026-12-23, para macOS; Linux e Windows puxam outras bibliotecas e não foram listados.
 
-O sendpad é Apache-2.0. As licenças abaixo são dos respectivos autores.
+O sendbench é Apache-2.0. As licenças abaixo são dos respectivos autores.
 
 ## Código, desenho e fonte trazidos para o repositório
 
@@ -42,7 +42,7 @@ O Svelte é dependência de desenvolvimento, mas o código de execução dele va
 
 ## Bibliotecas Rust (293)
 
-Para refazer: `cargo tree -e normal -p sendpad-app -p sendpad-cli --prefix none -f '{p}|{l}'`. O `rquickjs-sys` compila o motor [QuickJS](https://bellard.org/quickjs/) (MIT) junto.
+Para refazer: `cargo tree -e normal -p sendbench-app -p sendbench-cli --prefix none -f '{p}|{l}'`. O `rquickjs-sys` compila o motor [QuickJS](https://bellard.org/quickjs/) (MIT) junto.
 
 ### MIT OR Apache-2.0 (147)
 

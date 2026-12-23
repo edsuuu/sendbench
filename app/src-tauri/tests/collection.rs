@@ -3,11 +3,11 @@
 use std::fs;
 use std::path::Path;
 
-use sendpad_app_lib::with_commands;
-use sendpad_app_lib::workspace::Workspace;
-use sendpad_core::model::Variables;
-use sendpad_core::store::create_collection;
-use sendpad_core::test_support::temp_dir;
+use sendbench_app_lib::with_commands;
+use sendbench_app_lib::workspace::Workspace;
+use sendbench_core::model::Variables;
+use sendbench_core::store::create_collection;
+use sendbench_core::test_support::temp_dir;
 use serde_json::{Value, json};
 use tauri::ipc::{CallbackFn, InvokeBody};
 use tauri::test::{INVOKE_KEY, MockRuntime, get_ipc_response, mock_builder};
@@ -87,7 +87,7 @@ fn rejects_unknown_collection_id_and_path_outside_root() {
     let reload = screen.invoke("reload_collection", json!({ "collection_id": id + 1 }));
     assert_eq!(reload, Err(json!("a coleção não está aberta")));
 
-    for path in ["../a.yaml", "/etc/hosts.yaml", "sendpad.yaml"] {
+    for path in ["../a.yaml", "/etc/hosts.yaml", "sendbench.yaml"] {
         let refused = screen.invoke("write_node", write(id, path, "allow"));
         let message = refused.unwrap_err().as_str().unwrap().to_owned();
         assert!(message.contains("não é um caminho válido"), "{message}");

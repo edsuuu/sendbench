@@ -22,7 +22,7 @@ use crate::model::{Collection, Environment, Example, Node, Variables};
 use crate::variables::{Scope, interpolate};
 
 /// Escolhe o exemplo pelo nome. Sem ele sai o primeiro.
-pub const EXAMPLE_HEADER: &str = "x-sendpad-example";
+pub const EXAMPLE_HEADER: &str = "x-sendbench-example";
 const STOP_WAIT: Duration = Duration::from_secs(1);
 /// Descrevem a mensagem original, não a que o mock manda.
 const FRAMING: &[&str] = &[

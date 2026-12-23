@@ -16,7 +16,7 @@ use crate::model::{
     Request, RequestNode, Variables,
 };
 
-pub const MANIFEST_FILE: &str = "sendpad.yaml";
+pub const MANIFEST_FILE: &str = "sendbench.yaml";
 pub(crate) const FOLDER_FILE: &str = "folder.yaml";
 pub(crate) const ENVIRONMENTS_DIR: &str = "environments";
 pub const GITIGNORE_FILE: &str = ".gitignore";
@@ -37,11 +37,11 @@ pub enum StoreError {
     Exists(String),
     #[error("{0} não existe mais no disco")]
     Missing(String),
-    #[error("{0} tem comentários ou formatação que o sendpad não mantém")]
+    #[error("{0} tem comentários ou formatação que o sendbench não mantém")]
     WouldLoseFormatting(String),
     #[error("{0} tem erro e não pode ser regravado")]
     Unreadable(String),
-    #[error("{0} não aparece na coleção; apague a pasta fora do sendpad")]
+    #[error("{0} não aparece na coleção; apague a pasta fora do sendbench")]
     UnknownFile(String),
     #[error("a coleção usa um formato mais novo que este programa")]
     NewerFormat,
@@ -74,7 +74,7 @@ struct EnvironmentFile {
     variables: Variables,
 }
 
-/// O pouco de `sendpad.yaml` que dá para ler em qualquer versão do formato.
+/// O pouco de `sendbench.yaml` que dá para ler em qualquer versão do formato.
 #[derive(Deserialize)]
 struct ManifestHeader {
     format: u32,
@@ -85,7 +85,7 @@ struct ManifestHeader {
 /// Só escreve num caso: há `*.local.yaml` e o `.gitignore` não tem a linha dele.
 ///
 /// # Errors
-/// Falha se `root` não tem `sendpad.yaml` ou não pode ser lida.
+/// Falha se `root` não tem `sendbench.yaml` ou não pode ser lida.
 pub fn load_collection(root: &Path) -> Result<Collection, StoreError> {
     let bytes = read_manifest(root)?;
     let mut loader = Loader {
@@ -117,7 +117,7 @@ pub fn load_collection(root: &Path) -> Result<Collection, StoreError> {
 /// Só acrescenta arquivos à pasta.
 ///
 /// # Errors
-/// Recusa pasta que já tem `sendpad.yaml`.
+/// Recusa pasta que já tem `sendbench.yaml`.
 pub fn create_collection(root: &Path, name: &str) -> Result<(), StoreError> {
     if exists(&root.join(MANIFEST_FILE)) {
         return Err(StoreError::AlreadyCollection);
@@ -137,7 +137,7 @@ pub fn create_collection(root: &Path, name: &str) -> Result<(), StoreError> {
 /// Grava uma coleção importada. Os caminhos saem dos nomes; os de `collection` são ignorados.
 ///
 /// # Errors
-/// Recusa pasta com conteúdo. Se a gravação falha no meio, `sendpad.yaml` não
+/// Recusa pasta com conteúdo. Se a gravação falha no meio, `sendbench.yaml` não
 /// existe ainda e a pasta não passa por coleção pronta.
 pub fn write_collection(root: &Path, collection: &Collection) -> Result<(), StoreError> {
     let destination = "a pasta de destino";
@@ -173,7 +173,7 @@ pub fn create_node(root: &Path, parent: &str, node: &NodeContent) -> Result<Stri
     insert_node(root, parent, node)
 }
 
-/// `rel_path` é o arquivo da request, a pasta ou `sendpad.yaml`, conforme o conteúdo.
+/// `rel_path` é o arquivo da request, a pasta ou `sendbench.yaml`, conforme o conteúdo.
 ///
 /// # Errors
 /// [`StoreError::WouldLoseFormatting`] se o arquivo tem comentário ou formatação
@@ -396,7 +396,7 @@ fn parse<T: DeserializeOwned>(bytes: &[u8]) -> Result<T, serde_saphyr::Error> {
     serde_saphyr::from_slice(bytes)
 }
 
-/// YAML como o sendpad grava, com a quebra de linha do arquivo que já existe.
+/// YAML como o sendbench grava, com a quebra de linha do arquivo que já existe.
 fn render(value: &impl Serialize, current: &[u8]) -> io::Result<Vec<u8>> {
     // Cada valor de uma linha fica em uma linha, para o diff mostrar só o que mudou.
     let options = serde_saphyr::ser_options! { folded_wrap_chars: usize::MAX };
@@ -759,7 +759,7 @@ fn refuse_unknown_files(dir: &Path, rel_dir: &str) -> Result<(), StoreError> {
         if name == FINDER_FILE {
             continue;
         }
-        // Um `sendpad.yaml` aqui dentro é de outra coleção.
+        // Um `sendbench.yaml` aqui dentro é de outra coleção.
         let is_shown_file = kind.is_file() && name.ends_with(".yaml") && name != MANIFEST_FILE;
         if name.starts_with('.') || !(kind.is_dir() || is_shown_file) {
             return Err(StoreError::UnknownFile(rel_path));
@@ -951,7 +951,7 @@ mod tests {
     #[test]
     fn reads_tree_in_seq_order_and_joins_local_environment() {
         let (_dir, collection) = collection(&[
-            ("sendpad.yaml", "format: 1\nname: Demo\n"),
+            ("sendbench.yaml", "format: 1\nname: Demo\n"),
             ("environments/dev.yaml", "variables:\n  porta: 3000\n"),
             ("environments/dev.local.yaml", "variables:\n  token: abc\n"),
             ("b/x.yaml", "name: X\nseq: 2\nmethod: GET\nurl: http://a\n"),
@@ -977,7 +977,7 @@ mod tests {
     #[test]
     fn broken_file_becomes_problem_and_the_rest_opens() {
         let (_dir, collection) = collection(&[
-            ("sendpad.yaml", "format: 1\nname: Demo\n"),
+            ("sendbench.yaml", "format: 1\nname: Demo\n"),
             ("boa.yaml", REQUEST),
             ("ruim.yaml", "name: A\nmethod: [\n"),
         ]);

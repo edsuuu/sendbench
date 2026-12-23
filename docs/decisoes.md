@@ -1,4 +1,4 @@
-# sendpad: decisões
+# sendbench: decisões
 
 Tomadas no planejamento, sem aprovação prévia. Alternativas e motivos em `docs/arquitetura.md`.
 
@@ -9,7 +9,7 @@ Tomadas no planejamento, sem aprovação prévia. Alternativas e motivos em `doc
 | 2026-12-22 | chai 6.3 embutido para `expect`; `pm` e `insomnia` são apelidos de `rq` |
 | 2026-12-22 | Arquivos em YAML com serde-saphyr 3.1, chaves em inglês, um arquivo por request |
 | 2026-12-22 | Salvar sozinho em 400 ms, com `flush()` antes de enviar, rodar, trocar de request, perder o foco e fechar; reler a árvore ao focar a janela, sem `notify` |
-| 2026-12-22 | Segredos em `*.local.yaml` fora do Git, sem chaveiro do sistema; no CI, por `SENDPAD_VAR_<nome>` |
+| 2026-12-22 | Segredos em `*.local.yaml` fora do Git, sem chaveiro do sistema; no CI, por `SENDBENCH_VAR_<nome>` |
 | 2026-12-22 | Svelte 5 com Vite, sem SvelteKit; CodeMirror 6 como único editor |
 | 2026-12-22 | Exemplos do mock dentro do arquivo da request |
 | 2026-12-22 | Importar só Postman v2.1 e Insomnia v5; v4, v2.0, cURL e OpenAPI ficam fora da v1 |
@@ -21,7 +21,7 @@ Tomadas no planejamento, sem aprovação prévia. Alternativas e motivos em `doc
 | 2026-12-22 | Corpo maior que 5 MB vai inteiro para arquivo temporário (teto de 1 GiB); salvar copia esse arquivo, sem reenviar |
 | 2026-12-22 | Diálogos do sistema abertos pelo Rust (`tauri-plugin-dialog` 2.9.0); a tela só tem `core:default` e não informa caminho absoluto |
 | 2026-12-22 | Código assíncrono nos scripts não é suportado e nunca passa: teste `async` ou com `done` falha; Promise pendente é erro |
-| 2026-12-22 | `sendpad run` sai com 2, sem enviar nada, quando nem tudo pode rodar |
+| 2026-12-22 | `sendbench run` sai com 2, sem enviar nada, quando nem tudo pode rodar |
 | 2026-12-22 | Relatório do `run` sem headers e sem corpos, com query e valores secretos mascarados (4 caracteres ou mais) |
 | 2026-12-22 | Uma branch só (`main`), duas faixas de arquivos (Rust e Tela), prova por tarefa em `docs/provas/` |
 | 2026-12-22 | Modo de medida do app atrás da feature `measure`, usado para medir o editor (T1), conferir o IPC real (T8) e o critério 15 (T9) |
@@ -62,7 +62,7 @@ Dependências fora da lista da stack: `indexmap`, `base64`, `serde`, `serde_json
 | Lugar da URL | Dentro da coluna da request; sobre request e resposta | **Sobre as duas.** Com a janela em 1280 px a coluna tem cerca de 500 px, e uma URL com query não cabe. As três colunas continuam |
 | Onde fica o CSS dos componentes | Em cada `.svelte`; em `base.css`, com classe global | **`base.css`.** App, design system e página usam o mesmo arquivo, então o que se aprova no design system é o que aparece |
 | Estilo na página | Apontar para `app/`; copiar | **Copiar com `scripts/estilos.mjs`.** O GitHub Pages publica só `site/`. Um teste falha se a cópia ficar velha |
-| Primeira dobra da página | Print; janela funcionando com o diff do arquivo ao lado | **Janela funcionando.** Mostra o que só o sendpad faz: editar a request e ver a linha mudar no Git. Sem JavaScript aparece o mesmo conteúdo, parado |
+| Primeira dobra da página | Print; janela funcionando com o diff do arquivo ao lado | **Janela funcionando.** Mostra o que só o sendbench faz: editar a request e ver a linha mudar no Git. Sem JavaScript aparece o mesmo conteúdo, parado |
 
 As outras:
 
@@ -87,7 +87,7 @@ Para as próximas tarefas:
 | Gravação que falha ao sair | O app sai em 2 s; a tela pode cancelar | **`cancel_exit`.** Sem ele, disco cheio mais fechar a janela perderia a edição calado |
 | Sair pelo menu no macOS | Item padrão; item próprio | **Item próprio.** O padrão encerra o processo sem evento que dê para segurar. Sair pelo Dock continua assim e está nos limites da arquitetura |
 | Apagar pasta com arquivo que o app não mostra | Apagar tudo; recusar | **Recusar** e dizer qual arquivo. A pessoa não tem como saber que a imagem ou o link estavam ali |
-| `sendpad.yaml` ilegível (conflito do Git) | Tratar como formato 1; só leitura | **Só leitura.** Sem ler o `format` não dá para saber se é seguro gravar |
+| `sendbench.yaml` ilegível (conflito do Git) | Tratar como formato 1; só leitura | **Só leitura.** Sem ler o `format` não dá para saber se é seguro gravar |
 
 As outras:
 
@@ -130,10 +130,10 @@ O plano foi reprovado com 14 pontos. Todos procedem. Em dois (2 e 13) uma parte 
 | 1. Enviar usa a versão antiga da request | Aceito | `flush()` em um ponto só (`Backend.invoke`), mais troca de request, foco, fechar e sair; gravação que falha bloqueia o envio. Testes na T6 |
 | 2. Salvar resposta grande não funciona | Aceito, menos a permissão `dialog:allow-save` | Corpo inteiro em arquivo temporário, `save_response`, teto de 1 GiB, teste de 50 MB na T4 |
 | 3. Teste assíncrono aparece como aprovado | Aceito | Regra em `rq.test`, `ScriptError` para Promise pendente ou rejeitada, avisos no importador. Testes na T5 e na T7 |
-| 4. `sendpad run` sai com 0 sem rodar tudo | Aceito | `RunRefused` no núcleo e saída 2; critério 8 reescrito. Testes na T5 |
+| 4. `sendbench run` sai com 0 sem rodar tudo | Aceito | `RunRefused` no núcleo e saída 2; critério 8 reescrito. Testes na T5 |
 | 5. Salvamento automático apaga comentários e campos | Aceito, na variante com confirmação | `lossy`, `WouldLoseFormatting`, `deny_unknown_fields`, `format` mais novo só para leitura, sem regravar quando nada mudou; critério 3 reescrito. Testes na T2 e na T6 |
 | 6. Criar ou importar sobrescreve arquivos | Aceito | Criação exclusiva, importar só em pasta vazia, `ensure_gitignore`. Testes na T2 e na T7 |
-| 7. Segredo vaza no relatório do CI | Aceito | Relatório sem headers nem corpos, máscaras, `SENDPAD_VAR_<nome>`. Testes na T5 |
+| 7. Segredo vaza no relatório do CI | Aceito | Relatório sem headers nem corpos, máscaras, `SENDBENCH_VAR_<nome>`. Testes na T5 |
 | 8. Tarefas paralelas colidem no Git | Aceito | Branch única, T1 cria o repositório, prova em `docs/provas/T<n>.md`, T8 depois de tudo, duas faixas de arquivos |
 | 9. Relatório de importação incompleto | Aceito | `headers.add` e `upsert`, `response.to.be.ok`, `SUPPORTED_API` comparada pelo importador. Testes na T5 e na T7 |
 | 10. cURL pode ler arquivo local | Aceito | `--data-raw`, `--form-string`, `--globoff`, `--url`, aspas simples, recusa de nome de header inválido. Casos na T4 |
@@ -153,9 +153,9 @@ O plano foi reprovado com 14 pontos. Todos procedem. Em dois (2 e 13) uma parte 
 ### Decisões que a correção acrescentou
 
 - **`vez pesado 3` na compilação e `vez tela 1` só ao abrir a janela** (ponto 14). `tauri build --bundles app` não abre janela; pôr a compilação na fila da tela seguraria a única vaga de tela dos 15 times por minutos.
-- **Portas de teste de 4130 a 4139.** `test_support::listener` lê `SENDPAD_TEST_PORTS`; sem a variável usa porta 0. O padrão do produto para o mock continua 4010; nesta máquina todo uso leva `--port`.
+- **Portas de teste de 4130 a 4139.** `test_support::listener` lê `SENDBENCH_TEST_PORTS`; sem a variável usa porta 0. O padrão do produto para o mock continua 4010; nesta máquina todo uso leva `--port`.
 - **Máscara só para valores com 4 caracteres ou mais.** Mascarar `1` ou `a` estraga o relatório sem proteger nada. Fica no README.
-- **`sendpad send` mascara `Set-Cookie`**, com `--show-secrets` para ver. O critério 1 foi ajustado.
+- **`sendbench send` mascara `Set-Cookie`**, com `--show-secrets` para ver. O critério 1 foi ajustado.
 - **Comandos IPC escritos pelas tarefas de back-end**, com o formato conferido dos dois lados por `ipc_contract.rs` e pelas fixtures.
 
 ### Numeração das tarefas
@@ -220,7 +220,7 @@ As outras:
 - **Segredo que cita outra variável é mascarado também resolvido.** `chave: "{{prefixo}}-segredo"` sai como `live-segredo`, e só o texto cru estava na lista. O valor é guardado no momento do envio, dentro da `Session`: resolver só na hora do relatório deixaria passar o valor antigo quando o script "depois" troca `prefixo`. Em volta de `{{$timestamp}}` e das outras dinâmicas, que mudam a cada uso, são mascarados os trechos fixos.
 - **O relatório procura os segredos na URL inteira, antes de esconder a query.** Um webhook guardado como URL completa (`https://…/TOKEN?wait=true`) vai do caminho até a query: com `wait=***` já trocado, a máscara não o achava e o token aparecia. O segredo entra também como a URL sai no envio (host em minúsculas, sem a porta padrão, caminho codificado) e sem o fragmento, porque a query da request entra antes dele. O endereço some por inteiro: sai `GET ***`.
 - **O chai entra sem alteração** (`crates/core/vendor/chai.js`, igual ao do pacote 6.3.0) e é embrulhado em uma função na hora de rodar. Nada dele fica no escopo global.
-- **`sendpad send` mostra testes, logs e erro na saída de erro** e sai com 1 se um teste falha. Sem isso, um script que falha passaria sem aviso.
+- **`sendbench send` mostra testes, logs e erro na saída de erro** e sai com 1 se um teste falha. Sem isso, um script que falha passaria sem aviso.
 - **Pasta que não é coleção também dá saída 2**: nada foi enviado.
 - **Rodar no app não guarda corpo grande em arquivo.** Ninguém salva resposta de execução.
 
@@ -268,7 +268,7 @@ A tela ainda não edita: auth e scripts de pasta ou coleção, variáveis da col
 | Variáveis nos exemplos | Servir com o `*.local.yaml`; sem ele | **Sem ele.** O CORS é aberto, então qualquer página no navegador lê o mock. Variável sem valor sai escrita `{{x}}` |
 | Coleção que o mock serve | Reler a cada pedido; a do momento de ligar | **A do momento de ligar.** Exemplo novo pede religar |
 | Religar com porta ocupada | Manter o anterior; desligar antes | **Desligar antes**, para religar na mesma porta funcionar. Se o novo falha, nenhum fica ligado |
-| Rota do mock | Todas as requests; só as com exemplo | **Só as com exemplo.** `:x` e `{{x}}` aceitam qualquer valor, o trecho escrito por extenso ganha, e `X-Sendpad-Example` escolhe o exemplo pelo nome |
+| Rota do mock | Todas as requests; só as com exemplo | **Só as com exemplo.** `:x` e `{{x}}` aceitam qualquer valor, o trecho escrito por extenso ganha, e `X-Sendbench-Example` escolhe o exemplo pelo nome |
 | Vários arquivos na importação | Um por vez; coleção e ambientes juntos | **Juntos.** O Postman exporta o ambiente separado |
 | `:id` no caminho | Manter `:id`; trocar pelo valor | **Trocar pelo valor**, porque o envio não tem parâmetro de caminho. Sem valor, vira `{{id}}` com aviso |
 | Autenticação que não converte, ou desligada | Herdar; sem autenticação | **Sem autenticação.** Herdar mandaria a credencial de cima para outro servidor |
@@ -323,14 +323,14 @@ Dependências novas na T8: nenhuma. Das tarefas anteriores que ainda não estava
 - **Barra de foco do editor num `::after`.** A sombra interna ficava embaixo da coluna dos números de linha, que tem fundo próprio.
 - **Relatório JUnit não entra.** O README citava um formato que não existe. Nenhum critério pede; o exemplo usa `json`.
 
-## Nome novo: sendpad
+## Nome novo: sendbench
 
 O dono pediu outro nome no produto, no design e no repositório. O nome vai sempre em minúsculas, inclusive em título e começo de frase.
 
 | Decisão | Opções | Escolha e motivo |
 |---|---|---|
-| Coleção criada com o nome antigo | Ler os dois nomes de arquivo; só o novo | **Só o novo, `sendpad.yaml`.** Nunca houve pacote para baixar. Quem compilou antes renomeia o arquivo da raiz, as variáveis para `SENDPAD_VAR_*` e o cabeçalho para `X-Sendpad-Example` |
-| Preferências e recentes do app | Migrar; começar de novo | **Começar de novo.** O identificador mudou para `io.github.edsuuu.sendpad`, então tema, larguras e lista de recentes voltam ao padrão. As coleções não são afetadas |
+| Coleção criada com o nome antigo | Ler os dois nomes de arquivo; só o novo | **Só o novo, `sendbench.yaml`.** Nunca houve pacote para baixar. Quem compilou antes renomeia o arquivo da raiz, as variáveis para `SENDBENCH_VAR_*` e o cabeçalho para `X-Sendbench-Example` |
+| Preferências e recentes do app | Migrar; começar de novo | **Começar de novo.** O identificador mudou para `io.github.edsuuu.sendbench`, então tema, larguras e lista de recentes voltam ao padrão. As coleções não são afetadas |
 | Objeto `rq` dos scripts | Trocar; manter | **Manter.** É abreviação de "request", não do nome do produto. Trocar quebraria os scripts já escritos |
 | Símbolo | Letra; bloco de folhas | **Bloco de folhas.** O canto da folha de cima se solta e vira a seta de enviar. Nas cores do tema: `#1D1838`, `#695EB8` e `#A896FF` |
 | Assinatura | Fonte do sistema; Recursive Mono | **Recursive Mono 700**, que já vai no app e na página |

@@ -1,11 +1,11 @@
-//! Relatórios do `sendpad run`: texto e JSON, sem headers, sem corpos e sem segredos.
+//! Relatórios do `sendbench run`: texto e JSON, sem headers, sem corpos e sem segredos.
 
 use std::cmp::Reverse;
 use std::collections::HashSet;
 
-use sendpad_core::execute::RunSummary;
-use sendpad_core::model::{Collection, Execution, Field, TestResult};
-use sendpad_core::store::GITIGNORE_FILE;
+use sendbench_core::execute::RunSummary;
+use sendbench_core::model::{Collection, Execution, Field, TestResult};
+use sendbench_core::store::GITIGNORE_FILE;
 use serde::Serialize;
 use url::{Position, Url};
 

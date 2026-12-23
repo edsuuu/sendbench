@@ -3,8 +3,8 @@
 use std::ops::ControlFlow;
 use std::path::PathBuf;
 
-use sendpad_core::execute::{self, RunRefused, RunSummary};
-use sendpad_core::model::{Execution, TestResult};
+use sendbench_core::execute::{self, RunRefused, RunSummary};
+use sendbench_core::model::{Execution, TestResult};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Runtime, State};
 

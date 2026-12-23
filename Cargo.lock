@@ -3157,10 +3157,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "sendpad-app"
+name = "sendbench-app"
 version = "0.1.0"
 dependencies = [
- "sendpad-core",
+ "sendbench-core",
  "serde",
  "serde_json",
  "tauri",
@@ -3171,12 +3171,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "sendpad-cli"
+name = "sendbench-cli"
 version = "0.1.0"
 dependencies = [
  "clap",
  "indexmap 2.15.0",
- "sendpad-core",
+ "sendbench-core",
  "serde",
  "serde_json",
  "tempfile",
@@ -3185,7 +3185,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "sendpad-core"
+name = "sendbench-core"
 version = "0.1.0"
 dependencies = [
  "axum",
@@ -3197,7 +3197,7 @@ dependencies = [
  "reqwest",
  "rquickjs",
  "rustls",
- "sendpad-core",
+ "sendbench-core",
  "serde",
  "serde-saphyr",
  "serde_json",

@@ -1,6 +1,6 @@
 [package]
-name = "sendpad-cli"
-description = "Linha de comando do sendpad"
+name = "sendbench-cli"
+description = "Linha de comando do sendbench"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,18 +8,18 @@ license.workspace = true
 repository.workspace = true
 
 [[bin]]
-name = "sendpad"
+name = "sendbench"
 path = "src/main.rs"
 
 [dependencies]
 clap.workspace = true
 indexmap.workspace = true
-sendpad-core.workspace = true
+sendbench-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true
 url.workspace = true
 
 [dev-dependencies]
-sendpad-core = { workspace = true, features = ["test-support"] }
+sendbench-core = { workspace = true, features = ["test-support"] }
 tempfile.workspace = true
