@@ -1,0 +1,4 @@
+name: Linha única
+seq: 1
+method: GET
+url: "{{base}}/bytes?size=5242880&lines=1"

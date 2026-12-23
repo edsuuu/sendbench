@@ -1,0 +1,6 @@
+{
+  "collection_id": 0,
+  "method": "GET",
+  "path": "/usuarios",
+  "status": 200
+}

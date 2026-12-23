@@ -1,0 +1,32 @@
+[package]
+name = "requisita-app"
+description = "App desktop do Requisita"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+# O sufixo evita a colisão de nomes com o binário no Windows (rust-lang/cargo#8519).
+name = "requisita_app_lib"
+
+[features]
+# Modo de medida: abre uma coleção sem diálogo, mede a tela e imprime JSON.
+measure = []
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+requisita-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+requisita-core = { workspace = true, features = ["test-support"] }
+tauri = { workspace = true, features = ["test"] }

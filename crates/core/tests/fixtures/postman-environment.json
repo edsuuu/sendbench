@@ -1,0 +1,11 @@
+{
+  "id": "00000000-0000-4000-8000-000000000002",
+  "name": "Local",
+  "values": [
+    { "key": "base", "value": "http://127.0.0.1:4010", "type": "default", "enabled": true },
+    { "key": "token", "value": "token-de-teste", "type": "secret", "enabled": true },
+    { "key": "senha", "value": "senha-de-teste", "type": "secret", "enabled": true },
+    { "key": "antiga", "value": "x", "type": "default", "enabled": false }
+  ],
+  "_postman_variable_scope": "environment"
+}

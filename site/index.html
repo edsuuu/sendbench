@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requisita: cliente de API com as requests no seu Git</title>
+<meta name="description" content="App de desktop para montar, enviar e testar chamadas de API. Cada request é um arquivo YAML na pasta do projeto. Código aberto, sem conta e sem nuvem.">
+<meta property="og:title" content="Requisita">
+<meta property="og:description" content="App de desktop para chamadas de API, com as requests em arquivos no seu Git.">
+<meta property="og:image" content="https://edsuuu.github.io/requisita/midia/tela-colecao.png">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- icones --><svg hidden><symbol id="i-chevron-down" viewBox="0 0 16 16"><path d="m4 6.25 4 4 4-4"/></symbol><symbol id="i-environment" viewBox="0 0 16 16"><path d="M2.5 4.75h4M10.5 4.75h3M2.5 11.25h2M8.5 11.25h5"/><circle cx="8.5" cy="4.75" r="1.75"/><circle cx="6.5" cy="11.25" r="1.75"/></symbol><symbol id="i-fail" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol><symbol id="i-file" viewBox="0 0 16 16"><path d="M9.25 1.75h-5a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1v-8ZM9.25 1.75v3.5h3.5"/></symbol><symbol id="i-folder" viewBox="0 0 16 16"><path d="M1.75 4.25v8a1 1 0 0 0 1 1h10.5a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H8L6.25 3.25h-3.5a1 1 0 0 0-1 1Z"/></symbol><symbol id="i-pass" viewBox="0 0 16 16"><path d="m3 8.5 3.25 3.25L13 5"/></symbol><symbol id="i-request" viewBox="0 0 16 16"><path d="M3.25 13.5v-6a2.5 2.5 0 0 1 2.5-2.5h7M10 2.25 12.75 5 10 7.75"/></symbol><symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.75 4.5h10.5M6.25 4.5v-1.25a.5.5 0 0 1 .5-.5h2.5a.5.5 0 0 1 .5.5v1.25M4.25 4.5l.5 8a1 1 0 0 0 1 .75h4.5a1 1 0 0 0 1-.75l.5-8"/></symbol><symbol id="i-warning" viewBox="0 0 16 16"><path d="M8 2.5 14.25 13H1.75ZM8 6.5v3M8 11.25h.01"/></symbol></svg><!-- /icones -->
+<header class="top">
+  <a class="brand" href="./"><img src="icone.svg" alt="" width="28" height="28">Requisita</a>
+  <a href="#testes">Testes</a>
+  <a href="#ci">CI</a>
+  <a href="#mock">Mock</a>
+  <a href="#importar">Importar</a>
+  <a href="https://github.com/edsuuu/requisita" data-keep>GitHub</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="intro">
+      <h1>Suas requests, <span>no seu Git.</span></h1>
+      <div>
+        <p>Requisita é um app de desktop para montar, enviar e testar chamadas de API. Cada request é um arquivo YAML na pasta do projeto. Sem conta e sem nuvem.</p>
+        <a class="link" data-kind="primary" href="https://github.com/edsuuu/requisita#readme">Como instalar</a>
+        <a class="link" href="https://github.com/edsuuu/requisita">Ver o código</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="window" id="demo" data-theme="dark" role="group" aria-label="Demonstração do app"><div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="shell">
+        <div class="topbar"><span class="brand-mark">Requisita</span><div class="topbar-center"><div class="crumbs"><strong>API da loja</strong><span aria-hidden="true">/</span><span>usuarios</span><span aria-hidden="true">/</span><span>Criar usuário</span></div></div></div>
+        <div class="workspace">
+          <div class="sidebar" role="group" aria-label="Coleção">
+            <div class="sidebar-controls"><div class="environment"><span class="select"><svg class="icon" aria-hidden="true"><use href="#i-environment"></use></svg><select aria-label="Ambiente"><option>local</option><option>homologação</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></span></div></div>
+            <ul class="tree"><li><span class="tree-row" data-folder=""><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg><span class="tree-name">usuarios</span></span><ul><li><button type="button" class="tree-row" style="--depth:1" data-open="0"><span class="method" data-method="GET">GET</span><span class="tree-name">Listar usuários</span></button></li><li><button type="button" class="tree-row" style="--depth:1" data-open="1" aria-current="true"><span class="method" data-method="POST">POST</span><span class="tree-name">Criar usuário</span></button></li><li><button type="button" class="tree-row" style="--depth:1" data-open="2"><span class="method" data-method="GET">GET</span><span class="tree-name">Ver usuário</span></button></li></ul></li></ul>
+          </div>
+          <div class="demo-rule"></div>
+          <div class="main">
+            <div class="panes">
+              <section class="pane" aria-label="Request"><form class="pane-head url-head"><div class="url-bar"><span class="select"><select class="method" data-method="POST" aria-label="Método"><option>GET</option><option selected="">POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></span><span class="var-input"><span class="var-view" aria-hidden="true"><span class="var">{{base}}</span>/usuarios</span><input data-url="" aria-label="URL" value="{{base}}/usuarios" placeholder="Cole uma URL" spellcheck="false" autocomplete="off"></span><button class="btn" data-kind="primary">Enviar</button></div></form><div class="tabs" role="tablist" aria-label="Request"><button type="button" role="tab" id="request-Corpo" aria-controls="request-panel" data-pane="request" data-tab="Corpo" aria-selected="false" tabindex="-1">Corpo</button><button type="button" role="tab" id="request-Headers" aria-controls="request-panel" data-pane="request" data-tab="Headers" aria-selected="true" tabindex="0">Headers <span class="count">2</span></button><button type="button" role="tab" id="request-Testes" aria-controls="request-panel" data-pane="request" data-tab="Testes" aria-selected="false" tabindex="-1">Testes <span class="count">1</span></button></div><div class="pane-body" role="tabpanel" id="request-panel" aria-labelledby="request-Headers"><table class="kv"><thead><tr><th class="kv-check"><span class="visually-hidden">Enviar</span></th><th class="kv-name" scope="col">Nome</th><th scope="col">Valor</th><th class="kv-action"><span class="visually-hidden">Apagar</span></th></tr></thead><tbody><tr data-index="0">
+      <td class="kv-check"><input type="checkbox" checked="" aria-label="Enviar Content-Type"></td>
+      <td><input data-field="name" value="Content-Type" placeholder="Novo header" aria-label="Nome do header 1" spellcheck="false" autocomplete="off"></td>
+      <td><input data-field="value" value="application/json" aria-label="Valor do header 1" spellcheck="false" autocomplete="off"></td>
+      <td class="kv-action"><button type="button" class="btn" data-kind="icon" data-remove="" aria-label="Apagar Content-Type"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button></td></tr><tr data-index="1">
+      <td class="kv-check"><input type="checkbox" checked="" aria-label="Enviar X-Loja"></td>
+      <td><input data-field="name" value="X-Loja" placeholder="Novo header" aria-label="Nome do header 2" spellcheck="false" autocomplete="off"></td>
+      <td><input data-field="value" value="centro" aria-label="Valor do header 2" spellcheck="false" autocomplete="off"></td>
+      <td class="kv-action"><button type="button" class="btn" data-kind="icon" data-remove="" aria-label="Apagar X-Loja"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button></td></tr><tr data-index="2">
+      <td class="kv-check"></td>
+      <td><input data-field="name" value="" placeholder="Novo header" aria-label="Nome do header 3" spellcheck="false" autocomplete="off"></td>
+      <td><input data-field="value" value="" aria-label="Valor do header 3" spellcheck="false" autocomplete="off"></td>
+      <td class="kv-action"></td></tr></tbody></table></div></section>
+              <div class="demo-rule"></div>
+              <section class="pane" aria-label="Resposta" data-response=""><div class="pane-head"><p class="response-summary" role="status"><strong class="status" data-family="2">201 Created</strong><span class="metric">12 ms</span><span class="metric">21 B</span></p></div>
+      <div class="tabs" role="tablist" aria-label="Resposta"><button type="button" role="tab" id="response-Corpo" aria-controls="response-panel" data-pane="response" data-tab="Corpo" aria-selected="true" tabindex="0">Corpo</button><button type="button" role="tab" id="response-Headers" aria-controls="response-panel" data-pane="response" data-tab="Headers" aria-selected="false" tabindex="-1">Headers <span class="count">1</span></button><button type="button" role="tab" id="response-Testes" aria-controls="response-panel" data-pane="response" data-tab="Testes" aria-selected="false" tabindex="-1">Testes <span class="count">1 de 1</span></button></div>
+      <div class="pane-body" role="tabpanel" id="response-panel" aria-labelledby="response-Corpo"><pre class="code" tabindex="0" aria-label="Corpo da resposta"><span>{</span><span>  <i class="syn-key">"id"</i>: <i class="syn-value">1</i>,</span><span>  <i class="syn-key">"nome"</i>: <i class="syn-string">"Ana"</i></span><span>}</span></pre></div></section>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="sheet" id="sheet" data-theme="light" role="group" aria-label="Arquivo da request">
+        <div class="sheet-head"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><span data-path="">usuarios/criar.yaml</span><span data-summary="">+1 -1</span></div>
+        <ol class="diff" tabindex="0" aria-label="Mudanças no arquivo"><li data-mark=" " data-line=" - name: Content-Type"> - name: Content-Type</li><li data-mark=" " data-line="   value: application/json">   value: application/json</li><li data-mark=" " data-line=" - name: X-Loja"> - name: X-Loja</li><li data-mark="-" data-line="-  value: matriz">-  value: matriz</li><li data-mark="+" data-line="+  value: centro">+  value: centro</li><li data-mark=" " data-line=" body:"> body:</li><li data-mark=" " data-line="   type: raw">   type: raw</li><li data-mark=" " data-line="   content_type: application/json">   content_type: application/json</li></ol>
+      </div>
+      <p>Edite a request na janela e veja o que muda no arquivo. Aqui nada sai do navegador: a resposta é o exemplo salvo na própria request.</p>
+    </div>
+  </section>
+
+  <section class="recorded" aria-label="O app em uso">
+    <video controls preload="metadata" playsinline poster="midia/tela-colecao.png" aria-label="Vídeo do app: abrir a coleção de exemplo, enviar, ver os testes, importar e ligar o mock">
+      <source src="midia/demo.mp4" type="video/mp4" onerror="this.parentElement.remove()">
+    </video>
+    <div class="shots" tabindex="0" role="group" aria-label="Telas do app">
+      <figure><img src="midia/tela-colecao.png" alt="Janela do Requisita com a coleção aberta" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Coleção, request e resposta lado a lado</figcaption></figure>
+      <figure><img src="midia/tela-resposta.png" alt="Resposta em JSON com status, tempo e tamanho" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Status, tempo, tamanho, headers e corpo</figcaption></figure>
+      <figure><img src="midia/tela-testes.png" alt="Lista de testes com um resultado por linha" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Um resultado por teste, com o motivo da falha</figcaption></figure>
+      <figure><img src="midia/tela-importar.png" alt="Relatório de importação" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Importação com a lista do que não foi convertido</figcaption></figure>
+      <figure><img src="midia/tela-mock.png" alt="Painel do mock com os acessos recebidos" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Mock ligado, com cada acesso</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="tests" id="testes">
+    <h2>O teste fica junto da request</h2>
+    <p>Escreva em JavaScript com <code>rq.test</code> e <code>rq.expect</code>. Os nomes <code>pm</code> e <code>insomnia</code> também funcionam. O script roda isolado: sem rede, sem arquivos, até 5 segundos e 32 MB.</p>
+    <div class="sheet" data-theme="light">
+      <div class="sheet-head"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>fluxo/perfil.yaml</span></div>
+      <pre tabindex="0" aria-label="Trecho do arquivo"><i class="syn-key">method</i>: GET
+<i class="syn-key">url</i>: <i class="syn-string">"{{base}}/perfil"</i>
+<i class="syn-key">auth</i>:
+  <i class="syn-key">type</i>: bearer
+  <i class="syn-key">token</i>: <i class="syn-string">"{{token}}"</i>
+<i class="syn-key">after</i>: |
+  rq.test(<i class="syn-string">'respondeu 200'</i>, () =&gt; {
+    rq.response.to.have.status(<i class="syn-value">200</i>);
+  });
+  rq.test(<i class="syn-string">'traz o nome'</i>, () =&gt; {
+    const { nome } = rq.response.json();
+    rq.expect(nome).to.equal(<i class="syn-string">'Ana'</i>);
+  });</pre>
+    </div>
+    <div class="window" data-theme="dark">
+      <div class="pane-head"><p class="response-summary"><strong class="status" data-family="2">200 OK</strong><span class="metric">9 ms</span></p><span class="spacer"></span><span class="count" data-tone="err">1 de 2</span></div>
+      <ul class="results">
+        <li data-result="pass"><svg class="icon" aria-hidden="true"><use href="#i-pass"/></svg><span>respondeu 200</span><span class="metric">passou</span></li>
+        <li data-result="fail"><svg class="icon" aria-hidden="true"><use href="#i-fail"/></svg><span>traz o nome</span><span class="metric">falhou</span><p class="detail">expected 'Davi' to equal 'Ana'</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ci" id="ci" data-theme="dark">
+    <h2>requisita run <span>api</span> --env <span>ci</span></h2>
+    <p>As mesmas requests e os mesmos testes, no terminal. O comando roda em ordem e passa o token do login para a próxima. O segredo entra por variável de ambiente e sai mascarado do relatório.</p>
+    <dl class="exits">
+      <div data-tone="ok"><dt>0</dt><dd>Tudo rodou e passou.</dd></div>
+      <div data-tone="err"><dt>1</dt><dd>Um teste falhou ou uma request deu erro.</dd></div>
+      <div data-tone="warn"><dt>2</dt><dd>A coleção tem um problema. Nada foi enviado e a lista de motivos aparece.</dd></div>
+    </dl>
+  </section>
+
+  <section class="mock" id="mock">
+    <h2>O exemplo salvo vira servidor</h2>
+    <p>Quem faz o front trabalha antes de o back ficar pronto. O mock responde com os exemplos da coleção e só atende no seu computador.</p>
+    <div class="turn">
+      <div class="sheet" data-theme="light">
+        <div class="sheet-head"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>usuarios/criar.yaml</span></div>
+        <pre tabindex="0" aria-label="Exemplo salvo no arquivo"><i class="syn-key">examples</i>:
+- <i class="syn-key">name</i>: criado
+  <i class="syn-key">status</i>: <i class="syn-value">201</i>
+  <i class="syn-key">body</i>: |
+    { "id": 1, "nome": "Ana" }</pre>
+      </div>
+      <svg class="icon" aria-hidden="true"><use href="#i-request"/></svg>
+      <pre class="terminal" data-theme="dark" tabindex="0" aria-label="Uso no terminal"><b>$</b> requisita mock api --port 4010
+<b>$</b> curl -X POST http://127.0.0.1:4010/usuarios
+{ "id": 1, "nome": "Ana" }</pre>
+    </div>
+  </section>
+
+  <section class="move" id="importar">
+    <div class="window" data-theme="dark">
+      <div class="dialog-head"><h3 style="margin:0;font-size:16px">Importar “Loja” do Postman</h3><p>4 pastas, 38 requests, 2 ambientes e 21 scripts.</p></div>
+      <div class="banner" data-tone="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><p>3 itens não foram convertidos.</p></div>
+      <ul class="results">
+        <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Entrar</span><span class="metric">script</span><p class="detail">pm.sendRequest não existe no Requisita</p></li>
+        <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Pagar</span><span class="metric">auth</span><p class="detail">OAuth 2 não é suportado</p></li>
+        <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Enviar nota</span><span class="metric">arquivo</span><p class="detail">escolha o arquivo de novo no campo “nota”</p></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Traga do Postman ou do Insomnia</h2>
+      <p>Abre coleção e ambiente do Postman v2.1 e coleção do Insomnia v5. Pastas, corpo, autenticação, scripts e exemplos vêm junto. O que não dá para converter aparece em uma lista, com o nome da request.</p>
+    </div>
+  </section>
+
+  <section class="start">
+    <h2>Abra uma pasta e envie</h2>
+    <div>
+      <a class="link" data-kind="primary" href="https://github.com/edsuuu/requisita#readme">Como instalar</a>
+      <a class="link" href="https://github.com/edsuuu/requisita/blob/main/docs/primeiras-tarefas.md">Quero contribuir</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Código aberto, licença Apache-2.0</span>
+  <a href="https://github.com/edsuuu/requisita#limites-conhecidos">Limites conhecidos</a>
+  <a href="https://github.com/edsuuu/requisita/blob/main/SECURITY.md">Segurança</a>
+  <a href="https://github.com/edsuuu/requisita/issues">Relatar um problema</a>
+</footer>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

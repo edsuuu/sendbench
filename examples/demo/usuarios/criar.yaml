@@ -1,0 +1,19 @@
+name: Criar usuário
+seq: 2
+method: POST
+url: "{{base}}/usuarios"
+body:
+  type: raw
+  content_type: application/json
+  text: |
+    { "nome": "Ana" }
+after: |
+  rq.test('criou', () => rq.response.to.have.status(201));
+examples:
+- name: criado
+  status: 201
+  headers:
+  - name: Content-Type
+    value: application/json
+  body: |
+    { "id": 3, "nome": "Ana" }

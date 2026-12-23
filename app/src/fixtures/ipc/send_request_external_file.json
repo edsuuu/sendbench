@@ -1,0 +1,19 @@
+{
+  "path": "eco/get.yaml",
+  "name": "Eco",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:4010/eco?origem=demo",
+    "headers": [
+      {
+        "name": "Accept",
+        "value": "application/json"
+      }
+    ]
+  },
+  "response": null,
+  "tests": [],
+  "logs": [],
+  "error": "o arquivo /fora/foto.png está fora da coleção",
+  "external_file": "/fora/foto.png"
+}

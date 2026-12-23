@@ -1,0 +1,50 @@
+<script lang="ts" module>
+  export interface TabItem {
+    id: string;
+    label: string;
+    count?: string | number;
+    tone?: 'ok' | 'err';
+  }
+</script>
+
+<script lang="ts">
+  import { tick } from 'svelte';
+
+  interface Props {
+    id: string;
+    label: string;
+    items: TabItem[];
+    selected: string;
+    onselect: (id: string) => void;
+  }
+
+  let { id, label, items, selected, onselect }: Props = $props();
+  let list: HTMLDivElement;
+
+  async function onkeydown(event: KeyboardEvent): Promise<void> {
+    const position = items.findIndex((item) => item.id === selected);
+    const targets: Record<string, number> = { ArrowLeft: position - 1, ArrowRight: (position + 1) % items.length, Home: 0, End: -1 };
+    const target = targets[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    onselect(items.at(target)!.id);
+    await tick();
+    list.querySelector<HTMLElement>('[aria-selected="true"]')?.focus();
+  }
+</script>
+
+<div class="tabs" role="tablist" aria-label={label} tabindex="-1" bind:this={list} {onkeydown}>
+  {#each items as item (item.id)}
+    <button
+      type="button"
+      role="tab"
+      id="{id}-tab-{item.id}"
+      aria-controls="{id}-panel"
+      aria-selected={item.id === selected}
+      tabindex={item.id === selected ? 0 : -1}
+      onclick={() => onselect(item.id)}
+    >
+      {item.label}{#if item.count}<span class="count" data-tone={item.tone}>{item.count}</span>{/if}
+    </button>
+  {/each}
+</div>

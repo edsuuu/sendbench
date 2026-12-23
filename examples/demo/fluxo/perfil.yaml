@@ -1,0 +1,17 @@
+name: Perfil
+seq: 2
+method: GET
+url: "{{base}}/perfil"
+auth:
+  type: bearer
+  token: "{{token}}"
+after: |
+  rq.test('é o perfil da Ana', () => rq.expect(rq.response.json().nome).to.equal('Ana'));
+examples:
+- name: ana
+  status: 200
+  headers:
+  - name: Content-Type
+    value: application/json
+  body: |
+    { "id": 1, "nome": "Ana" }

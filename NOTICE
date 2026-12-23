@@ -1,0 +1,22 @@
+Requisita
+Copyright 2026 edsuuu e colaboradores
+
+Este produto inclui a fonte Recursive, de The Recursive Project Authors
+(https://github.com/arrowtype/recursive), sob a SIL Open Font License 1.1.
+Os arquivos foram reduzidos: só o alfabeto latino e os eixos usados.
+A licença está em app/src/fonts/OFL.txt e site/fonts/OFL.txt.
+
+A aparência do aplicativo é portada do Insomnia (https://github.com/Kong/insomnia),
+Copyright Kong Inc., sob a Apache License 2.0 (a mesma do arquivo LICENSE).
+Foram trazidos e alterados:
+
+- as cores dos temas "default" e "studio-light" (packages/insomnia/src/plugins/themes),
+  em app/src/styles/tokens.css, ajustadas onde o contraste não chegava a AA;
+- medidas, densidade e desenho de barra superior, barra lateral, barra de URL, abas,
+  etiquetas de variável, estado da resposta e rodapé (packages/insomnia/src/ui e
+  src/ui/css), reescritos em CSS e Svelte em app/src/styles/base.css,
+  app/src/App.svelte e app/src/components;
+- a abreviação dos métodos HTTP (method-tag.tsx), em app/src/lib/MethodName.ts.
+
+site/styles é cópia de app/src/styles. O nome, o logotipo e as marcas do Insomnia
+não são usados. O Requisita não tem ligação com a Kong.

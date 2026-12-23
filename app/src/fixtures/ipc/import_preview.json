@@ -1,0 +1,24 @@
+{
+  "import_id": 1,
+  "report": {
+    "source": "postman",
+    "name": "Loja",
+    "folders": 1,
+    "requests": 3,
+    "environments": [
+      "local"
+    ],
+    "examples": 2,
+    "scripts": 2,
+    "warnings": [
+      {
+        "item": "Usuários / Criar",
+        "message": "a autenticação oauth2 não é importada"
+      },
+      {
+        "item": "Local",
+        "message": "a variável desligada \"antiga\" não foi importada"
+      }
+    ]
+  }
+}

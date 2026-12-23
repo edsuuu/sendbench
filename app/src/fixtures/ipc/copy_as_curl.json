@@ -1,0 +1,8 @@
+[
+  {
+    "command": "curl --globoff \\\n  --url 'http://127.0.0.1:4010/eco'"
+  },
+  {
+    "external_file": "/fora/foto.png"
+  }
+]

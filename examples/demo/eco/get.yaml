@@ -1,0 +1,18 @@
+name: Eco
+seq: 1
+method: GET
+url: "{{base}}/eco"
+query:
+- name: origem
+  value: demo
+headers:
+- name: Accept
+  value: application/json
+examples:
+- name: eco
+  status: 200
+  headers:
+  - name: Content-Type
+    value: application/json
+  body: |
+    { "origem": "demo" }

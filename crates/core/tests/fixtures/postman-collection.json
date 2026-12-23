@@ -1,0 +1,134 @@
+{
+  "info": {
+    "_postman_id": "00000000-0000-4000-8000-000000000001",
+    "name": "Loja de exemplo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base", "value": "http://127.0.0.1:4010" },
+    { "key": "pagina", "value": 2 }
+  ],
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": ["pm.test('respondeu 200', function () {", "  pm.response.to.have.status(200);", "});"], "packages": {}
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Usuários",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-Desligado", "value": "1", "disabled": true }
+            ],
+            "url": {
+              "raw": "{{base}}/usuarios?pagina={{pagina}}&busca=ana%20maria",
+              "host": ["{{base}}"],
+              "path": ["usuarios"],
+              "query": [
+                { "key": "pagina", "value": "{{pagina}}" },
+                { "key": "busca", "value": "ana%20maria" },
+                { "key": "ordem", "value": "nome", "disabled": true }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "lista cheia",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "[{\"id\":1}]"
+            }
+          ]
+        },
+        {
+          "name": "Criar",
+          "event": [
+            { "listen": "prerequest", "script": { "exec": ["pm.variables.set('nome', 'Ana');"], "packages": {} } },
+            {
+              "listen": "test",
+              "script": {
+                "exec": "pm.test('mandou o nome', () => pm.expect(JSON.parse(pm.response.json().body).nome).to.equal('Ana'));", "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"nome\": \"{{nome}}\", \"id\": \"{{$guid}}\" }",
+              "options": { "raw": { "language": "json" } }
+            }
+          },
+          "response": [{ "name": "criado", "code": 201, "header": [], "body": "{\"id\":1}" }]
+        },
+        {
+          "name": "Ver um",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base}}/usuarios/:id",
+              "host": ["{{base}}"],
+              "path": ["usuarios", ":id"],
+              "variable": [{ "key": "id", "value": "7" }]
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "ana" },
+                { "key": "password", "value": "{{senha}}" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Entrar",
+      "request": {
+        "method": "POST",
+        "auth": { "type": "noauth" },
+        "url": "{{base}}/login",
+        "body": { "mode": "urlencoded", "urlencoded": [{ "key": "usuario", "value": "ana" }] }
+      }
+    },
+    {
+      "name": "Perfil",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/perfil",
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            { "key": "key", "value": "chave" },
+            { "key": "value", "value": "{{token}}" },
+            { "key": "in", "value": "query" }
+          ]
+        },
+        "body": { "mode": "formdata", "formdata": [{ "key": "nome", "value": "Ana", "type": "text", "contentType": "" }] }
+      }
+    },
+    {
+      "name": "Buscar",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/graphql",
+        "body": {
+          "mode": "graphql",
+          "graphql": { "query": "query { usuarios { id } }", "variables": "{ \"limite\": {{pagina}} }" }
+        }
+      }
+    }
+  ]
+}

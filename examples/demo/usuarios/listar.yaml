@@ -1,0 +1,21 @@
+name: Listar usuários
+seq: 1
+method: GET
+url: "{{base}}/usuarios"
+after: |
+  rq.test('veio uma lista', () => rq.expect(rq.response.json()).to.be.an('array').and.not.be.empty);
+examples:
+- name: dois
+  status: 200
+  headers:
+  - name: Content-Type
+    value: application/json
+  body: |
+    [{ "id": 1, "nome": "Ana" }, { "id": 2, "nome": "Bia" }]
+- name: vazia
+  status: 200
+  headers:
+  - name: Content-Type
+    value: application/json
+  body: |
+    []

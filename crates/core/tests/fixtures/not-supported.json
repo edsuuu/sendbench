@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "Sobras",
+    "description": "Texto que o Requisita não guarda.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "desligada", "value": "1", "disabled": true }],
+  "item": [
+    {
+      "name": "Conta",
+      "auth": { "type": "oauth2", "oauth2": [{ "key": "accessToken", "value": "{{acesso}}" }] },
+      "item": [
+        {
+          "name": "Foto",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/foto?quando={{$randomFirstName}}",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "legenda", "value": "eu", "type": "text" },
+                { "key": "arquivo", "type": "file", "src": "/home/fulano/foto.png" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Binário",
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/binario",
+            "body": { "mode": "file", "file": { "src": "/home/fulano/dados.bin" } }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Api velha",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.sendRequest('http://exemplo', function () {});",
+              "pm.globals.set('a', 1);",
+              "pm.iterationData.get('a');",
+              "pm.variables.replaceIn('{{a}}');",
+              "postman.setEnvironmentVariable('a', 'b');"
+            ]
+          }
+        }
+      ],
+      "request": { "method": "GET", "url": "{{base}}/velha" }
+    },
+    {
+      "name": "Comentada",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Guarda o token para as outras.",
+              "pm.globals.set('token', 1);",
+              "// Busca o usuario.",
+              "require('moment')();"
+            ],
+            "packages": { "@time/biblioteca": { "id": "1" } }
+          }
+        }
+      ],
+      "request": { "method": "GET", "url": "{{base}}/comentada" }
+    },
+    {
+      "name": "Assíncrono",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('com done', function (done) { done(); });",
+              "pm.test('async', async () => { await Promise.resolve(); });",
+              "fetch().then(() => {});",
+              "const moment = require('moment');",
+              "setTimeout(() => {}, 10);"
+            ]
+          }
+        }
+      ],
+      "request": { "method": "GET", "url": "{{base}}/assincrono" }
+    },
+    {
+      "name": "Suportado",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": { "exec": ["pm.request.headers.upsert({ key: 'X-A', value: '1' });"] }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('ok', () => pm.response.to.be.ok);",
+              "pm.test('código', function () { pm.expect(pm.response.code).to.equal(200); });",
+              "const lista = pm.response.json();"
+            ]
+          }
+        }
+      ],
+      "request": { "method": "GET", "url": "{{base}}/suportado" }
+    }
+  ]
+}

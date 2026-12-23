@@ -1,0 +1,64 @@
+{
+  "collection_id": 0,
+  "collection": {
+    "manifest": {
+      "format": 1,
+      "name": "Demo"
+    },
+    "lossy": false,
+    "read_only": false,
+    "children": [
+      {
+        "kind": "folder",
+        "path": "eco",
+        "lossy": false,
+        "folder": {
+          "name": "eco"
+        },
+        "children": [
+          {
+            "kind": "request",
+            "path": "eco/get.yaml",
+            "lossy": false,
+            "request": {
+              "name": "Eco",
+              "seq": 1,
+              "method": "GET",
+              "url": "{{base}}/eco",
+              "query": [
+                {
+                  "name": "origem",
+                  "value": "demo"
+                }
+              ],
+              "headers": [
+                {
+                  "name": "Accept",
+                  "value": "application/json"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "environments": [
+      {
+        "name": "local",
+        "variables": {
+          "base": "http://127.0.0.1:4010"
+        },
+        "local_variables": {},
+        "lossy": false,
+        "local_lossy": false
+      }
+    ],
+    "problems": [
+      {
+        "path": "eco/quebrada.yaml",
+        "line": 3,
+        "message": "unexpected end of flow sequence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+name: Login
+seq: 1
+method: POST
+url: "{{base}}/login"
+body:
+  type: raw
+  content_type: application/json
+  text: |
+    { "usuario": "ana" }
+after: |
+  const { token } = rq.response.json();
+  rq.test('trouxe o token', () => rq.expect(token).to.be.a('string').and.not.be.empty);
+  rq.collectionVariables.set('token', token);
+examples:
+- name: entrou
+  status: 200
+  headers:
+  - name: Content-Type
+    value: application/json
+  body: |
+    { "token": "token-de-exemplo" }

@@ -1,0 +1,11 @@
+[
+  {
+    "refused": [
+      "usuarios/quebrada.yaml, linha 3: unexpected end of flow sequence",
+      "o ambiente \"prod\" não existe"
+    ]
+  },
+  {
+    "failed": "envio cancelado"
+  }
+]

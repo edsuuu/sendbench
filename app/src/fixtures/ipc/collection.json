@@ -1,0 +1,146 @@
+{
+  "manifest": {
+    "format": 1,
+    "name": "Usuários",
+    "variables": {
+      "versao": "v1"
+    },
+    "auth": {
+      "type": "bearer",
+      "token": "{{token}}"
+    },
+    "settings": {
+      "timeout_ms": 30000,
+      "max_redirects": 10,
+      "verify_tls": false,
+      "max_response_bytes": 1073741824
+    }
+  },
+  "lossy": false,
+  "read_only": false,
+  "children": [
+    {
+      "kind": "request",
+      "path": "entrar.yaml",
+      "lossy": true,
+      "request": {
+        "name": "Entrar",
+        "method": "POST",
+        "url": "{{base}}/entrar",
+        "auth": {
+          "type": "none"
+        },
+        "body": {
+          "type": "form",
+          "fields": [
+            {
+              "name": "usuario",
+              "value": "ana"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "folder",
+      "path": "usuarios",
+      "lossy": false,
+      "folder": {
+        "name": "Usuários",
+        "seq": 1,
+        "auth": {
+          "type": "basic",
+          "username": "ana",
+          "password": "{{senha}}"
+        }
+      },
+      "children": [
+        {
+          "kind": "request",
+          "path": "usuarios/criar-usuario.yaml",
+          "lossy": false,
+          "request": {
+            "name": "Criar usuário",
+            "seq": 1,
+            "method": "POST",
+            "url": "{{base}}/usuarios",
+            "headers": [
+              {
+                "name": "X-Teste",
+                "value": "1",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "type": "raw",
+              "content_type": "application/json",
+              "text": "{ \"nome\": \"Ana\" }\n"
+            },
+            "before": "rq.variables.set('id', 1);\n",
+            "after": "rq.test('criou', () => rq.expect(rq.response.status).to.equal(201));\n",
+            "examples": [
+              {
+                "name": "criado",
+                "status": 201,
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{ \"id\": 1 }\n"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "request",
+          "path": "usuarios/enviar-foto.yaml",
+          "lossy": false,
+          "request": {
+            "name": "Enviar foto",
+            "seq": 2,
+            "method": "PUT",
+            "url": "{{base}}/usuarios/1/foto",
+            "auth": {
+              "type": "api_key",
+              "name": "X-Chave",
+              "value": "{{chave}}",
+              "place": "header"
+            },
+            "body": {
+              "type": "multipart",
+              "parts": [
+                {
+                  "type": "text",
+                  "name": "legenda",
+                  "value": "perfil"
+                },
+                {
+                  "type": "file",
+                  "name": "foto",
+                  "path": "fotos/ana.png",
+                  "content_type": "image/png"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "name": "local",
+      "variables": {
+        "base": "http://127.0.0.1:4010"
+      },
+      "local_variables": {
+        "token": "exemplo"
+      },
+      "lossy": true,
+      "local_lossy": false
+    }
+  ],
+  "problems": []
+}

@@ -1,0 +1,4 @@
+name: Fluxo
+seq: 2
+after: |
+  rq.test('respondeu 200', () => rq.response.to.have.status(200));

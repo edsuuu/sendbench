@@ -1,0 +1,44 @@
+name: Problema
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Falha de segurança não entra aqui. Use Security, "Report a vulnerability".
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu
+      description: E o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passo a passo
+      description: Se der, cole o YAML da request. Troque token, senha e endereço interno antes.
+      placeholder: |
+        1. Abrir a coleção
+        2. Enviar a request
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Onde
+      options: [App, Comando requisita, Os dois]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Versão e sistema
+      placeholder: Requisita 0.1.0, macOS 15
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Mensagem de erro
+      render: text

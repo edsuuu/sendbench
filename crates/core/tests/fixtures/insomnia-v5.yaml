@@ -1,0 +1,85 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Biblioteca de exemplo
+meta:
+  id: wrk_exemplo
+  created: 1700000000000
+  modified: 1700000000000
+collection:
+  - name: Livros
+    meta:
+      id: fld_exemplo
+      sortKey: -2
+    children:
+      - url: "{{ _.base }}/livros/:id"
+        name: Ver livro
+        meta:
+          id: req_ver
+          sortKey: -1
+        method: GET
+        pathParameters:
+          - name: id
+            value: "{{ _.livro }}"
+        parameters:
+          - name: campos
+            value: titulo
+          - name: oculto
+            value: "no"
+            disabled: true
+        headers:
+          - name: Accept
+            value: application/json
+      - url: "{{ _.base }}/livros"
+        name: Criar livro
+        meta:
+          id: req_criar
+          sortKey: -2
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            { "titulo": "{{ _.titulo }}", "capa": "{{ _['cor da capa'] }}" }
+        scripts:
+          preRequest: insomnia.environment.set('titulo', 'Dom Casmurro');
+          afterResponse: |-
+            insomnia.test('respondeu', () => insomnia.expect(insomnia.response.code).to.equal(200));
+        authentication:
+          type: apikey
+          key: X-Chave
+          value: "{{ _.chave }}"
+          addTo: header
+    authentication:
+      type: bearer
+      token: "{{ _.token }}"
+    headers:
+      - name: X-Cliente
+        value: requisita
+  - url: "{{ _.base }}/saude"
+    name: Saúde
+    meta:
+      id: req_saude
+      sortKey: -3
+    method: GET
+environments:
+  name: Base Environment
+  meta:
+    id: env_base
+  data:
+    base: http://127.0.0.1:4010
+    livro: 1
+    assinatura: assinatura-de-teste
+    servidor:
+      regiao: sul
+  confidentialKeys:
+    - assinatura
+  subEnvironments:
+    - name: Local
+      meta:
+        id: env_local
+      data:
+        token: token-de-teste
+        chave: chave-de-teste
+        cor da capa: azul
+      confidentialKeys:
+        - token
+        - chave

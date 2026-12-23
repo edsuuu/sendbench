@@ -1,0 +1,43 @@
+{
+  "arguments": {
+    "collection_id": 0,
+    "node": {
+      "request": {
+        "after": "rq.test('criou', () => rq.expect(rq.response.status).to.equal(201));\n",
+        "before": "rq.variables.set('id', 1);\n",
+        "body": {
+          "content_type": "application/json",
+          "text": "{ \"nome\": \"Ana\" }\n",
+          "type": "raw"
+        },
+        "examples": [
+          {
+            "body": "{ \"id\": 1 }\n",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "name": "criado",
+            "status": 201
+          }
+        ],
+        "headers": [
+          {
+            "disabled": true,
+            "name": "X-Teste",
+            "value": "1"
+          }
+        ],
+        "method": "POST",
+        "name": "Criar usuário",
+        "seq": 1,
+        "url": "{{base}}/usuarios"
+      }
+    },
+    "reformat": "refuse",
+    "rel_path": "usuarios/criar-usuario.yaml"
+  },
+  "result": "saved"
+}

@@ -1,0 +1,35 @@
+{
+  "path": "eco/get.yaml",
+  "name": "Eco",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:4010/eco?origem=demo",
+    "headers": [
+      {
+        "name": "Accept",
+        "value": "application/json"
+      }
+    ]
+  },
+  "response": {
+    "status": 200,
+    "status_text": "OK",
+    "headers": [
+      {
+        "name": "content-type",
+        "value": "application/json"
+      }
+    ],
+    "body": {
+      "text": "{\"method\":\"GET\",\"path\":\"/eco\"}"
+    },
+    "truncated": false,
+    "body_file": null,
+    "elapsed_ms": 12,
+    "size_bytes": 30
+  },
+  "tests": [],
+  "logs": [],
+  "error": null,
+  "external_file": null
+}

@@ -1,0 +1,33 @@
+{
+  "manifest": {
+    "format": 2,
+    "name": "Do futuro"
+  },
+  "lossy": false,
+  "read_only": true,
+  "children": [
+    {
+      "kind": "request",
+      "path": "eco.yaml",
+      "lossy": false,
+      "request": {
+        "name": "Eco",
+        "method": "GET",
+        "url": "{{base}}/eco"
+      }
+    }
+  ],
+  "environments": [],
+  "problems": [
+    {
+      "path": "quebrada.yaml",
+      "line": 3,
+      "message": "unexpected end of flow sequence"
+    },
+    {
+      "path": "sem-permissao.yaml",
+      "line": null,
+      "message": "Permission denied (os error 13)"
+    }
+  ]
+}

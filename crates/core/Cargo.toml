@@ -1,0 +1,31 @@
+[package]
+name = "requisita-core"
+description = "Núcleo do Requisita: coleções em arquivos, envio, scripts, mock e importação"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+test-support = ["axum/json", "axum/query"]
+
+[dependencies]
+axum = { workspace = true, features = ["http1", "tokio"] }
+base64.workspace = true
+form_urlencoded.workspace = true
+indexmap.workspace = true
+mime_guess.workspace = true
+percent-encoding.workspace = true
+reqwest.workspace = true
+rquickjs.workspace = true
+rustls.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+requisita-core = { path = ".", features = ["test-support"] }

@@ -1,0 +1,66 @@
+{
+  "events": [
+    {
+      "collection_id": 0,
+      "elapsed_ms": 12,
+      "error": null,
+      "external_file": null,
+      "logs": [],
+      "name": "Eco",
+      "passed": true,
+      "path": "eco/get.yaml",
+      "status": 200,
+      "tests": [
+        {
+          "message": null,
+          "name": "status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "collection_id": 0,
+      "elapsed_ms": 12,
+      "error": null,
+      "external_file": null,
+      "logs": [
+        "criando ana"
+      ],
+      "name": "Criar usuário",
+      "passed": false,
+      "path": "usuarios/criar-usuario.yaml",
+      "status": 200,
+      "tests": [
+        {
+          "message": null,
+          "name": "respondeu",
+          "passed": true
+        },
+        {
+          "message": "status: expected 200 to equal 201",
+          "name": "criou",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "collection_id": 0,
+      "elapsed_ms": null,
+      "error": "o arquivo /fora/foto.png está fora da coleção",
+      "external_file": "/fora/foto.png",
+      "logs": [],
+      "name": "Enviar foto",
+      "passed": false,
+      "path": "usuarios/enviar-foto.yaml",
+      "status": null,
+      "tests": []
+    }
+  ],
+  "result": {
+    "executed": 3,
+    "failed": 2,
+    "requests": 3,
+    "tests": 3,
+    "tests_failed": 1
+  }
+}

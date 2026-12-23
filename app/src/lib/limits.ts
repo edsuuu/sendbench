@@ -1,0 +1,2 @@
+export const DISPLAY_LIMIT_BYTES = 5 * 1024 * 1024;
+export const HIGHLIGHT_LIMIT_BYTES = 256 * 1024;
