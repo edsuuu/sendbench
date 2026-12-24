@@ -546,6 +546,24 @@ test('failed_test_is_shown_with_message', async () => {
   ]);
 });
 
+test('no_environment_stays_chosen_after_the_collection_reloads', async () => {
+  screen = await Screen.withRequest();
+  const select = screen.get<HTMLSelectElement>('[aria-label="Ambiente"]');
+  select.selectedIndex = select.options.length - 1;
+  select.dispatchEvent(new Event('change', { bubbles: true }));
+  flushSync();
+  const reloads = screen.sent('reload_collection').length;
+  screen.press('e', { ctrlKey: true });
+  await vi.waitFor(() => screen.get('dialog [aria-label="variável 1: valor"]'));
+  expect(screen.sent('reload_collection').length).toBeGreaterThan(reloads);
+  screen.click('Concluir');
+  await vi.waitFor(() => expect(document.querySelector('dialog')).toBeNull());
+  screen.click('Enviar');
+  await vi.waitFor(() => expect(screen.pane('Resposta')).toContain('Falta o valor de base'));
+  expect(select.selectedOptions[0]!.textContent).toBe('Sem ambiente');
+  expect(screen.commands()).not.toContain('send_request');
+});
+
 test('environment_edit_goes_to_the_right_file_and_blocks_close_when_invalid', async () => {
   screen = await Screen.withRequest();
   screen.press('e', { ctrlKey: true });

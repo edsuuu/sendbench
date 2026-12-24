@@ -172,9 +172,8 @@ export class WorkspaceState {
     this.collection = collection;
     const problemAt = (path?: string) => collection.problems.find((problem) => problem.path === path) ?? null;
     this.problem = problemAt(this.problem?.path);
-    if (!collection.environments.some(({ name }) => name === this.environment)) {
-      this.environment = collection.environments[0]?.name ?? null;
-    }
+    // Trocar sozinho para outro ambiente mandaria o próximo request ao servidor errado.
+    if (!collection.environments.some(({ name }) => name === this.environment)) this.environment = null;
     const edited = this.environmentDraft;
     if (edited && !edited.dirty) this.#joinEnvironment(edited, collection.environments.find(({ name }) => name === edited.path));
     if (this.removed) {
@@ -433,7 +432,8 @@ export class WorkspaceState {
   async editEnvironments(): Promise<void> {
     await this.#attempt(async () => {
       await this.reload();
-      if (this.environment) this.#editEnvironment(this.environment);
+      const name = this.environment ?? this.collection!.environments[0]?.name;
+      if (name) this.#editEnvironment(name);
     });
   }
 
