@@ -68,7 +68,7 @@ textarea {
 
 .topbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
   gap: var(--space-3);
   align-items: center;
   min-height: var(--topbar);
@@ -110,6 +110,10 @@ textarea {
 .crumbs > span:not(.unsaved) {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.crumbs > span[aria-hidden] {
+  flex: none;
 }
 
 .btn.collection-button {
@@ -266,6 +270,7 @@ textarea {
 }
 
 .pane-body {
+  position: relative;
   flex: 1;
   min-height: 0;
   overflow: auto;
@@ -567,12 +572,20 @@ input[type='radio'] {
 
 /* A caixa nativa perde a cor quando a janela perde o foco */
 input[type='checkbox'] {
+  position: relative;
   display: inline-grid;
   place-content: center;
   border: 1px solid var(--line-strong);
   border-radius: 3px;
   background: var(--bg-1);
   appearance: none;
+}
+
+/* A caixa tem 14 px; a área de clique, 24 */
+input[type='checkbox']::after {
+  position: absolute;
+  inset: -6px;
+  content: '';
 }
 
 input[type='checkbox']:checked {
@@ -882,7 +895,7 @@ input[type='checkbox']:disabled {
 }
 
 .tree-row .field {
-  height: 22px;
+  height: 24px;
   padding: 0 var(--space-1);
 }
 
@@ -972,13 +985,13 @@ input[type='checkbox']:disabled {
 .url-bar .select > select {
   display: block;
   width: calc(var(--chars, 6) * 1.15ch + 28px);
-  height: 22px;
+  height: 24px;
   padding: 0 18px 0 7px;
   border: 0;
   border-radius: var(--radius-1);
   background: var(--pill);
   color: #ffffff;
-  font: 590 12px / 22px var(--font-ui);
+  font: 590 12px / 24px var(--font-ui);
   text-transform: uppercase;
 }
 
@@ -1004,7 +1017,7 @@ input[type='checkbox']:disabled {
 }
 
 .url-bar .btn.send-more {
-  width: 22px;
+  width: 28px;
   padding: 0;
   border-left: 1px solid rgb(255 255 255 / 0.25);
 }
@@ -1651,6 +1664,14 @@ input[type='checkbox']:disabled {
 }
 
 @container pane (max-width: 420px) {
+  .kv:has(.kv-extra) .kv-name {
+    width: 28%;
+  }
+
+  .kv .kv-extra {
+    width: 88px;
+  }
+
   .response-summary {
     gap: 5px;
   }
@@ -1947,6 +1968,7 @@ kbd {
 }
 
 .panel-body {
+  position: relative;
   flex: 1;
   min-height: 0;
   overflow: auto;
@@ -2042,7 +2064,7 @@ kbd {
 }
 
 .report-warnings {
-  max-height: 260px;
+  max-height: min(260px, calc(100vh - 360px));
   overflow: auto;
   border: 1px solid var(--bg-3);
   border-radius: var(--radius-2);
@@ -2145,6 +2167,14 @@ kbd {
 .dialog > .tabs,
 .dialog > [role='tabpanel']:not(.dialog-body) {
   padding-inline: 24px;
+}
+
+.dialog > .tabs[data-hidden]::before {
+  left: -24px;
+}
+
+.dialog > .tabs[data-hidden]::after {
+  right: -24px;
 }
 
 .dialog > .banner {
