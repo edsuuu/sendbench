@@ -46,8 +46,11 @@ export class Inspector {
       await image.decode().catch(() => {});
       if (!image.naturalWidth) this.problems.add(`broken image: ${image.getAttribute('src')}`);
     }
-    scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    await this.paint();
+    // A página pode ainda estar rolando até o último clique; medir assim deslocaria todos os textos.
+    do {
+      scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      await this.paint();
+    } while (scrollY > 0);
   }
 
   paint(): Promise<unknown> {
@@ -187,7 +190,7 @@ export class Inspector {
 
   checkCover(): void {
     const { clientHeight, scrollHeight } = document.documentElement;
-    let pending = [...this.lines, ...this.controls].filter(({ owner }) => getComputedStyle(owner).pointerEvents !== 'none');
+    let pending = [...this.lines, ...this.controls].filter(({ owner, text }) => text || getComputedStyle(owner).pointerEvents !== 'none');
     for (let isEnd = false, offset = 0; !isEnd; offset += clientHeight * 0.8) {
       scrollTo({ top: offset, behavior: 'instant' });
       const moved = scrollY;
@@ -204,7 +207,21 @@ export class Inspector {
     scrollTo({ top: 0, behavior: 'instant' });
   }
 
+  // Texto que o ponteiro atravessa, como o do campo com variável: o que vale é nada pintado ficar por cima.
+  checkPaint(owner: HTMLElement, x: number, y: number): void {
+    owner.style.pointerEvents = 'auto';
+    const stack = document.elementsFromPoint(x, y);
+    owner.style.pointerEvents = '';
+    // Fora da pilha o texto nem é pintado: o WebKit tira dela o que as reticências cortaram.
+    const above = stack.slice(0, Math.max(stack.indexOf(owner), 0)).find((each) => this.rgba(getComputedStyle(each).backgroundColor)[3] > 0.5);
+    if (above) this.problems.add(`covered: ${this.name(owner)} by ${this.name(above)}`);
+  }
+
   checkPoint({ owner, text, isWhole }: Piece, x: number, y: number): void {
+    if (getComputedStyle(owner).pointerEvents === 'none') {
+      this.checkPaint(owner as HTMLElement, x, y);
+      return;
+    }
     const target = owner.closest('label') ?? owner;
     const hits = (left: number, top: number) => target.contains(document.elementFromPoint(left, top));
     if (!hits(x, y)) {

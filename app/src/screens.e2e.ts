@@ -7,11 +7,11 @@ import sendRequest from './fixtures/ipc/send_request.json' with { type: 'json' }
 import type { Collection, RequestData, RequestNode } from './lib/ipc';
 import { Inspector } from './testing/Inspector';
 
-type Answer = { value: unknown } | { error: unknown } | { waits: true };
+type Answer = { value: unknown; emits?: [event: string, payloads: unknown[]] } | { error: unknown } | { waits: true };
 
 interface Ipc {
   answers: Record<string, Answer>;
-  emit: (event: string, payload: unknown) => void;
+  emit: (event: string, payloads: unknown[]) => void;
 }
 
 const SITE = 'http://127.0.0.1:4730/sendbench/';
@@ -107,11 +107,13 @@ function installIpc(initial: Ipc['answers']): void {
   const listeners = new Map<string, number[]>();
   const ipc: Ipc = {
     answers: initial,
-    emit: (event, payload) => listeners.get(event)?.forEach((id) => callbacks.get(id)?.({ event, id, payload })),
+    emit: (event, payloads) => payloads.forEach((payload) => listeners.get(event)?.forEach((id) => callbacks.get(id)?.({ event, id, payload }))),
   };
   Object.assign(window, {
     ipc,
-    __TAURI_EVENT_PLUGIN_INTERNALS__: { unregisterListener: () => {} },
+    __TAURI_EVENT_PLUGIN_INTERNALS__: {
+      unregisterListener: (event: string, id: number) => listeners.set(event, listeners.get(event)!.filter((each) => each !== id)),
+    },
     __TAURI_INTERNALS__: {
       transformCallback: (callback: (message: unknown) => void) => callbacks.set(callbacks.size + 1, callback).size,
       invoke: (command: string, args: { event: string; handler: number }) => {
@@ -121,7 +123,9 @@ function installIpc(initial: Ipc['answers']): void {
         }
         const answer = ipc.answers[command] ?? { value: null };
         if ('waits' in answer) return new Promise(() => {});
-        return 'error' in answer ? Promise.reject(answer.error) : Promise.resolve(structuredClone(answer.value));
+        if ('error' in answer) return Promise.reject(answer.error);
+        if (answer.emits) ipc.emit(...answer.emits);
+        return Promise.resolve(structuredClone(answer.value));
       },
     },
   });
@@ -150,12 +154,32 @@ class Visit {
     await this.page.screenshot({ path: `${screenshots}/${name.replaceAll(' ', '-')}-${this.page.viewportSize()!.width}-${theme}.png`, fullPage: true });
   }
 
+  async checkCells(name: string, row: string): Promise<void> {
+    for (const column of ['nome', 'valor']) {
+      await this.page.getByLabel(`${row}: ${column}`, { exact: true }).hover();
+      await this.check(`${name} pointer on ${row} ${column}`);
+    }
+  }
+
+  // Confere o painel do começo ao fim: a conferência só vê o que está dentro da rolagem.
+  async checkPanel(name: string): Promise<void> {
+    const body = this.page.locator('.panel-body');
+    for (let part = 1, isEnd = false; !isEnd; part += 1) {
+      await this.check(part === 1 ? name : `${name} part ${part}`);
+      isEnd = await body.evaluate((element) => {
+        const { scrollTop, clientHeight } = element;
+        element.scrollBy({ top: clientHeight * 0.8, behavior: 'instant' });
+        return element.scrollTop === scrollTop;
+      });
+    }
+  }
+
   answer(command: string, answer: Answer): Promise<void> {
     return this.page.evaluate(([name, value]) => void ((window as unknown as { ipc: Ipc }).ipc.answers[name] = value), [command, answer] as const);
   }
 
   emit(event: string, payloads: unknown[]): Promise<void> {
-    return this.page.evaluate(([name, items]) => items.forEach((item) => (window as unknown as { ipc: Ipc }).ipc.emit(name, item)), [event, payloads] as const);
+    return this.page.evaluate(([name, items]) => (window as unknown as { ipc: Ipc }).ipc.emit(name, items), [event, payloads] as const);
   }
 
   click(name: string | RegExp, role: 'button' | 'tab' | 'menuitem' | 'treeitem' | 'menuitemradio' = 'button'): Promise<void> {
@@ -290,6 +314,8 @@ async function walkRequest(visit: Visit): Promise<void> {
   for (const name of ['Parâmetros', 'Corpo', 'Auth', 'Headers', 'Scripts', 'Exemplos']) {
     await tabs.getByRole('tab', { name }).click();
     await visit.check(`app request ${name}`);
+    if (name === 'Parâmetros') for (const row of ['parâmetro 1', 'parâmetro 2', 'parâmetro 3']) await visit.checkCells('app', row);
+    if (name === 'Headers') await visit.checkCells('app', 'header 2');
   }
   await visit.click(/Enviar formulário/, 'treeitem');
   await tabs.getByRole('tab', { name: 'Corpo' }).click();
@@ -349,6 +375,7 @@ async function walkResponse(visit: Visit): Promise<void> {
   await filter.fill('$.itens[?(');
   await filter.press('Enter');
   await visit.check('app filter error');
+  expect.soft(await filter.evaluate((field) => field.scrollWidth - field.clientWidth), 'the refused filter is whole beside its error').toBeLessThanOrEqual(0);
   await visit.click('Limpar filtro da resposta');
 
   const others = {
@@ -401,7 +428,9 @@ async function walkMenus(visit: Visit): Promise<void> {
 
   await visit.click('Editar ambientes');
   await expect(page.getByRole('dialog').getByRole('table')).toBeVisible();
+  await expect.soft(page.getByRole('dialog').getByRole('tab', { selected: true })).toBeFocused();
   await visit.check('app environments');
+  for (const row of ['variável 4', 'variável 12']) await visit.checkCells('app environments', row);
   await page.getByRole('dialog').getByRole('tab', { name: 'produção' }).click();
   await visit.check('app environment read only');
   await visit.click('Concluir');
@@ -436,9 +465,10 @@ async function walkPanels(visit: Visit): Promise<void> {
   await visit.check('app running');
   await visit.click('Cancelar execução');
   await visit.check('app run cancelled');
-  await visit.answer('run_collection', { value: runProgress.result });
+  await visit.answer('run_collection', { value: runProgress.result, emits: ['run-progress', [runProgress.events[0], failed, runProgress.events[2]]] });
   await visit.click('Rodar');
-  await visit.check('app run result');
+  await expect(page.locator('.run-item')).toHaveCount(3);
+  await visit.checkPanel('app run result');
   await visit.answer('run_collection', { error: runRefused[0] });
   await visit.click('Rodar');
   await visit.check('app run refused');
@@ -452,7 +482,8 @@ async function walkPanels(visit: Visit): Promise<void> {
   await visit.click('Ligar mock');
   await visit.check('app mock no hits');
   await visit.emit('mock-hit', many(30, (index) => ({ collection_id: 0, method: index % 2 ? 'GET' : 'OPTIONS', path: `/pedidos/${LONG.replaceAll(' ', '-')}/${index}`, status: index % 2 ? 200 : 404 })));
-  await visit.check('app mock hits');
+  await expect(page.locator('.hits').last().getByRole('listitem')).toHaveCount(30);
+  await visit.checkPanel('app mock hits');
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {
@@ -528,6 +559,7 @@ const DEFECTS: Record<string, string> = {
   'cut text': 'h1 { height: 0.5em; overflow: hidden }',
   'overlapping text': '.ci h2 { margin-bottom: -2em; line-height: 1 } .ci > p { margin-top: 0 }',
   'broken word': '.start h2 { width: 2ch; overflow-wrap: anywhere }',
+  'covered: span.var "{{base}}" by input': '.var-input > input { background: #fff }',
   covered: 'main::after { position: fixed; inset: 0; content: "" }',
   'target under 24 px': '.foot a { display: inline-block; height: 12px; overflow: visible; line-height: 12px; padding: 0 }',
   contrast: '.intro p { color: #888 } body { background: #999 }',
