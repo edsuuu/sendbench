@@ -145,15 +145,24 @@ Conferido em 2026-12-23, no macOS, com o Playwright 1.66.1.
 | App: 900, 1024, 1440 e 1920 px, dois temas, com e sem movimento | 16 | 16 | 16 |
 | Página sem JavaScript, nas seis larguras, dois temas | 2 | 2 | 2 |
 | Teclado: página em 375 px, app em 900 px | 2 | 2 | 2 |
-| Prova: onze estragos na página, todos acusados | 1 | 1 | 1 |
+| Prova: doze estragos na página, todos acusados | 1 | 1 | 1 |
 | Total | 45 | 45 | 45 |
 
 - **Prova numa cópia.** Com o parágrafo da abertura sobre o título e a etiqueta da gaveta estreita, o caso de 375 px falhou com `overlapping text`, `covered` e `cut text`.
 - **Fonte mais larga.** Com Verdana no lugar da fonte do sistema, passaram sete casos no Chromium: a página de 320 a 1440 px e o app em 900 e 1440 px, no tema claro.
 - **Prints olhados.** Página em 320, 375, 768 e 1440 px nos dois temas. App em 900 px, todos os estados no tema escuro e uma parte no claro; em 1440 px, uma parte em cada tema.
 
+Conferido de novo em 2026-12-24, depois da revisão: `npm run check` sem erro, Vitest 127, `npm run build` e Playwright 135, saída 0. O Rust não mudou e não foi rodado de novo.
+
+- **Reprova antes, aprova depois.** Contra a versão anterior, o caso do app em 900 px falhou nos três navegadores com `covered: div.var-view "pagina" by input "parâmetro 1: nome"`. Falhou também no filtro recusado, que não cabia no campo, e, no Chromium e no WebKit, no foco inicial de **Ambientes**.
+- **Resultado da coleção e acessos do mock** são conferidos do começo ao fim da rolagem, com as linhas na tela.
+- **Defeito do próprio teste.** Uma rodada mediu a página ainda rolando e acusou todos os textos. Com 30 px de rolagem forçada na hora da medida, foram 169 acusações falsas antes da correção e nenhuma depois.
+
 Defeitos achados e corrigidos:
 
+- Em **Parâmetros**, **Headers** e **Ambientes**, o nome e o valor sumiam debaixo do ponteiro.
+- Em coluna estreita, o erro do filtro JSONPath escondia a posição que ele apontava.
+- No WebKit, abrir **Ambientes** marcava a faixa de abas inteira com o foco.
 - No celular a página escondia os links do topo e a lista de requests da demonstração.
 - A marca da régua cobria a última linha da resposta.
 - O código quebrava linha fora do recuo em 320 px, e o título quebrava em três linhas em 1440 px.

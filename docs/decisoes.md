@@ -373,11 +373,15 @@ O dono pediu tudo responsivo e testado no Playwright, inclusive a página do Git
 | Lugar do teste | Pasta nova na raiz; ao lado dos testes da tela | **`app/src/screens.e2e.ts`**, junto dos outros. A página é servida pelo mesmo `vite preview`, no caminho `/sendbench/`, como no GitHub Pages |
 | App no navegador | Só a janela do Tauri; `app/dist` com IPC simulado | **IPC simulado**, com as respostas de `app/src/fixtures/ipc`. A janela é o mesmo HTML. O WebKit do Playwright é o mais perto dela no Mac e no Linux |
 | Larguras do app | 320 em diante; 900 em diante | **900, 1024, 1440 e 1920 px.** A janela não fica menor que 900 x 560 |
-| Comparação | Imagem de referência; regras | **Regras**, em `app/src/testing/Inspector.ts`. A fonte muda entre macOS e Linux e a imagem reprovaria sem defeito. A prova de que as regras reprovam é um teste que estraga a página de onze jeitos |
+| Comparação | Imagem de referência; regras | **Regras**, em `app/src/testing/Inspector.ts`. A fonte muda entre macOS e Linux e a imagem reprovaria sem defeito. A prova de que as regras reprovam é um teste que estraga a página de doze jeitos |
 | `scripts/pagina.mjs` | Manter; apagar | **Apagar.** O teste novo faz o mesmo em três navegadores e roda no CI |
 | Lista de requests no celular | Continuar escondida; mostrar | **Mostrar**, só com os nomes. Escondida, não havia como trocar de request na demonstração |
 | Links do topo no celular | Botão de menu; segunda linha | **Segunda linha.** São cinco links curtos e cabem em 320 px |
 | Mensagem de erro de rede | Repetir o texto da biblioteca; escrever com o endereço | **Escrever com o endereço**: "conexão recusada: nada atende em 127.0.0.1:4010". Só servidor e porta, porque a URL pode ter segredo. Em TLS e em falha sem classe continua o texto da biblioteca, em inglês: é a única pista |
+| Texto que o ponteiro atravessa | Ignorar; conferir | **Conferir o que está pintado por cima.** O campo com variável é transparente e mostra o texto de trás. Com fundo no campo, o texto sumia debaixo do ponteiro e a conferência antiga não via |
+| Fundo da célula sob o ponteiro | No campo; na célula | **Na célula.** Fica atrás do texto |
+| Foco ao abrir **Ambientes** | A faixa de abas, que o WebKit escolhia sozinho; a aba | **A aba do ambiente em uso.** O contorno roxo na faixa inteira parecia defeito |
+| Erro do filtro JSONPath em coluna estreita | Encurtar a frase; outra linha | **Outra linha** quando a coluna tem até 560 px. O filtro inteiro e a posição do erro ficam à vista |
 
 Exceções da conferência, com o motivo:
 
