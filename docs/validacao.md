@@ -132,3 +132,38 @@ Conferido em 2026-12-23. As medidas estão em `docs/evidencias/design/medidas.md
 - No Chrome sem janela, com IPC simulado, nos dois temas: as mesmas telas mais ambientes, busca, erro e envio em andamento. Em 900 px não há rolagem lateral.
 - Defeitos achados e corrigidos: o aviso do mock sem acesso ficava fora da vista, e a caixa marcada perdia o fundo quando a janela não estava em foco.
 - Não testado: a janela do app em foco, com teclado e ponteiro de verdade; leitor de tela; Linux e Windows. O Insomnia não foi aberto: a comparação usa o código dele.
+
+## Teste de tela no Playwright
+
+Conferido em 2026-12-23, no macOS, com o Playwright 1.66.1.
+
+- `bash scripts/ci.sh`: saída 0; Vitest 127, Playwright 135, Rust 217.
+
+| Casos por navegador | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| Página: 320, 375, 768, 1024, 1440 e 1920 px, dois temas, com e sem movimento | 24 | 24 | 24 |
+| App: 900, 1024, 1440 e 1920 px, dois temas, com e sem movimento | 16 | 16 | 16 |
+| Página sem JavaScript, nas seis larguras, dois temas | 2 | 2 | 2 |
+| Teclado: página em 375 px, app em 900 px | 2 | 2 | 2 |
+| Prova: onze estragos na página, todos acusados | 1 | 1 | 1 |
+| Total | 45 | 45 | 45 |
+
+- **Prova numa cópia.** Com o parágrafo da abertura sobre o título e a etiqueta da gaveta estreita, o caso de 375 px falhou com `overlapping text`, `covered` e `cut text`.
+- **Fonte mais larga.** Com Verdana no lugar da fonte do sistema, passaram sete casos no Chromium: a página de 320 a 1440 px e o app em 900 e 1440 px, no tema claro.
+- **Prints olhados.** Página em 320, 375, 768 e 1440 px nos dois temas. App em 900 px, todos os estados no tema escuro e uma parte no claro; em 1440 px, uma parte em cada tema.
+
+Defeitos achados e corrigidos:
+
+- No celular a página escondia os links do topo e a lista de requests da demonstração.
+- A marca da régua cobria a última linha da resposta.
+- O código quebrava linha fora do recuo em 320 px, e o título quebrava em três linhas em 1440 px.
+- Caixa de marcar, seletor de método e seta do **Enviar** tinham menos de 24 px de área de clique.
+- Em 900 px, um nome de request longo passava por cima da marca do app.
+- Em 900 px, a coluna **Valor** do corpo Multipart mostrava uma letra, e os botões do relatório de importação encostavam na borda.
+- Uma lista de testes comprida fazia a janela inteira rolar.
+
+Não testado:
+
+- O teste no Linux do CI: nada foi enviado ao GitHub.
+- A janela do app em execução com estas mudanças, leitor de tela e celular de verdade.
+- `site/midia/` não foi gravado de novo. A diferença visível é a seta ao lado de **Enviar**, 6 px mais larga.
