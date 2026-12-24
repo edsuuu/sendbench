@@ -1,5 +1,5 @@
 // Copia os estilos do app para a página e atualiza os ícones embutidos nos dois HTML.
-// Rode depois de mexer em app/src/styles ou app/src/icons: node scripts/estilos.mjs
+// Rode depois de mexer em app/src/styles ou app/src/icons: node scripts/sync-styles.mjs
 import { copyFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
