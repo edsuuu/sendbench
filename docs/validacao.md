@@ -66,13 +66,13 @@ Esperado: campo vazio. Obtido: "Primeira". Quem digita sem olhar cria "PrimeiraS
 
 ## Mídia do site
 
-Sete prints de 2560 x 1536 e `demo.mp4` (36 s, 1920 x 1152, sem som) em `site/midia/`, gravados em 2026-12-23. É o app em execução, com o mock dele na porta 4622 e dados fictícios. Os prints e todos os quadros diferentes do vídeo foram abertos e olhados.
+Sete prints de 2560 x 1536 e `demo.mp4` (39 s, 1920 x 1152, sem som) em `site/midia/`, gravados em 2026-12-23. É o app em execução, com o mock dele na porta 4622 e dados fictícios. Os prints e todos os quadros diferentes do vídeo foram abertos e olhados.
 
 Como gravar de novo:
 
 1. Copie o repositório para uma pasta temporária e acrescente na cópia um módulo que lê comandos da entrada padrão: rodar JavaScript na janela, mudar o tamanho dela e gravar a imagem de `WKWebView.takeSnapshot`.
-2. Rode com um `HOME` temporário, com a coleção `examples/demo` numa pasta `projetos/loja-api` e só ela na lista de recentes. Assim nenhum caminho pessoal aparece.
-3. Com a janela em 1280 x 800, siga a ordem: abrir a coleção, ligar o mock, enviar **Listar pedidos**, filtrar, dobrar, ver a linha do tempo, completar uma variável em **Criar pedido**, enviar, abrir o histórico, rodar a coleção, ver os acessos do mock e importar do Postman. A janela não está na frente, então o roteiro zera as durações do CSS e troca o `requestAnimationFrame` por um temporizador. Por isso o vídeo não mostra transições.
+2. Rode com um `HOME` temporário, com a coleção `examples/demo` numa pasta `projetos/loja-api` e só ela na lista de recentes. Na cópia, `local.yaml` aponta para a porta do mock. Assim nenhum caminho pessoal aparece.
+3. Com a janela em 1280 x 800, siga a ordem: abrir a coleção, ligar o mock, enviar **Listar pedidos**, filtrar, dobrar, ver a linha do tempo, completar uma variável em **Criar pedido**, enviar, abrir o histórico, rodar a coleção, ver os acessos do mock e importar do Postman. A janela não está na frente, então o roteiro desliga transições e animações do CSS, inclusive as de `::backdrop`, com `insertRule` numa folha que já existe, porque a CSP recusa `<style>` novo. Também troca o `requestAnimationFrame` por um temporizador. Por isso o vídeo não mostra transições.
 4. Corte os 64 px vazios do pé de cada imagem e junte os quadros com `ffmpeg` em H.264, 15 quadros por segundo.
 
 No Chrome sem janela, em 1440, 768 e 375 px, as sete imagens carregam, o vídeo toca, não há erro nem rolagem horizontal.
@@ -90,6 +90,15 @@ No Chrome sem janela, em 1440, 768 e 375 px, as sete imagens carregam, o vídeo 
 - `git clone` pela URL do README: o repositório não está publicado.
 - A porta 4010 do README: o time só usa de 4130 a 4139, então o mock rodou com `--port 4130`.
 - `tauri dev`, o pacote `.app`, Linux, Windows e leitor de tela.
+
+## Revisão da troca de nome
+
+Conferido em 2026-12-23, no app em execução, com o mock na porta 4622:
+
+- Em 1280 px as seis abas de **Listar pedidos** ocupam 452 px e há 488. Cabem também em 1366 e 1440 px. Em 1200, 1024 e 900 px a fila rola, com esmaecido e seta.
+- Enviar **Listar pedidos**, pôr `{{naoexiste}}` na URL e enviar de novo mostra "Falta o valor de naoexiste", com o botão **Histórico** ao lado. Tirada a variável, o 200 OK volta sem novo envio. Capturas: `app-recusa-escuro.webp` e `app-recusa-corrigida-escuro.webp`.
+
+As outras capturas `app-*` de request, filtro, histórico, dobra, linha do tempo, variáveis, busca, ambientes, erro e envio são do Chrome sem janela, com respostas simuladas.
 
 ## Depois da validação
 
