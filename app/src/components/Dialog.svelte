@@ -16,7 +16,7 @@
 
   onMount(() => {
     dialog.showModal();
-    dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+    dialog.querySelector<HTMLElement>('[data-autofocus], [role="tab"][aria-selected="true"]')?.focus();
   });
 
   const close = () => dialog.close();

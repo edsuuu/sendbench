@@ -1229,7 +1229,8 @@ input[type='checkbox']:disabled {
   user-select: text;
 }
 
-.kv input:not([type]):hover {
+/* O fundo fica na célula: no campo, cobriria o .var-view, que mostra o texto por baixo dele. */
+.kv td:not(.kv-check, .kv-extra, .kv-action):hover {
   background: var(--bg-2);
 }
 
@@ -1426,6 +1427,25 @@ input[type='checkbox']:disabled {
 
 .filter-result[data-tone='err'] {
   color: var(--err);
+}
+
+/* Em coluna estreita o erro desce uma linha: ao lado dele não caberia a posição que ele aponta. */
+@container pane (max-width: 560px) {
+  .editor-bar:has(> .filter-result[data-tone='err']) {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .editor-bar:has(> .filter-result[data-tone='err']) > input {
+    height: calc(var(--head) - 1px);
+  }
+
+  .filter-result[data-tone='err'] {
+    flex-basis: 100%;
+    order: 1;
+    padding: 0 4px 6px;
+    white-space: normal;
+  }
 }
 
 /* Dobra de blocos e lista de variáveis */
