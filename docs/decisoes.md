@@ -61,12 +61,12 @@ Dependências fora da lista da stack: `indexmap`, `base64`, `serde`, `serde_json
 | Fonte de código e de título (o código mudou depois; ver "Tela igual à do Insomnia") | JetBrains Mono mais uma fonte de título; Recursive para os dois | **Recursive.** Uma família só, com o eixo que vai de proporcional a mono. No app entra a versão mono (37 KB); na página, a variável (79 KB) |
 | Lugar da URL | Dentro da coluna da request; sobre request e resposta | **Sobre as duas.** Com a janela em 1280 px a coluna tem cerca de 500 px, e uma URL com query não cabe. As três colunas continuam |
 | Onde fica o CSS dos componentes | Em cada `.svelte`; em `base.css`, com classe global | **`base.css`.** App, design system e página usam o mesmo arquivo, então o que se aprova no design system é o que aparece |
-| Estilo na página | Apontar para `app/`; copiar | **Copiar com `scripts/estilos.mjs`.** O GitHub Pages publica só `site/`. Um teste falha se a cópia ficar velha |
+| Estilo na página | Apontar para `app/`; copiar | **Copiar com `scripts/sync-styles.mjs`.** O GitHub Pages publica só `site/`. Um teste falha se a cópia ficar velha |
 | Primeira dobra da página | Print; janela funcionando com o diff do arquivo ao lado | **Janela funcionando.** Mostra o que só o sendbench faz: editar a request e ver a linha mudar no Git. Sem JavaScript aparece o mesmo conteúdo, parado |
 
 As outras:
 
-- **O papel do diff tem altura fixa e rola por dentro** acima de 860 px. Deixar crescer para baixo empurraria o resto da página a cada tecla. Em tela menor ele já está no fluxo e cresce. `scripts/pagina.mjs` mede a sobreposição e fica fora do CI, porque depende do Chrome.
+- **O papel do diff tem altura fixa e rola por dentro** acima de 860 px. Deixar crescer para baixo empurraria o resto da página a cada tecla. Em tela menor ele já está no fluxo e cresce. O teste de tela mede a sobreposição.
 - **Vídeo e prints ainda não existem.** A página já aponta para `site/midia/` e tira da tela o que não carregar. Depois da T9 não precisa mudar o HTML.
 - **`pages.yml` entrou nesta tarefa.** Não estava na lista de arquivos, mas o GitHub Pages não publica a pasta `site/` sem um workflow.
 - **`app/vite.config.ts` tem uma linha nova**, para o Vitest entregar o texto dos CSS ao teste `tokens`.
@@ -337,7 +337,7 @@ O dono pediu outro nome no produto, no design e no repositório. O nome vai semp
 | Primeira dobra | Papel solto com o diff; bancada | **Bancada.** A janela fica apoiada no tampo, que tem uma régua em milissegundos. Ao enviar, uma marca corre até o tempo da resposta. O arquivo fica na gaveta, com a linha que mudou; trocar de request abre outra gaveta. Com `prefers-reduced-motion` nada se move |
 
 - **Título da página em 84 px, não em 112 px.** Assim ele fica em duas linhas, e a janela e a régua aparecem inteiras em 1440 x 900.
-- **As capturas das tarefas antigas saíram de `docs/evidencias/design/`.** Mostravam a marca anterior. As de agora têm o mesmo papel e nomes `pagina-*`, `dobra-*`, `design-system-*` e `app-*`.
+- **As capturas das tarefas antigas saíram de `docs/evidencias/design/`.** Mostravam a marca anterior. As de agora têm o mesmo papel e nomes `site-*`, `design-system-*` e `app-*`.
 - **O módulo que grava a mídia continua fora do repositório.** Ele lê comandos e fotografa o conteúdo da janela com `WKWebView.takeSnapshot`. O passo a passo está em `docs/validacao.md`.
 
 ## Tela igual à do Insomnia
@@ -363,3 +363,25 @@ O dono pediu a tela igual à do Insomnia e o que faltava nela. A referência é 
 
 - **Coleção de exemplo maior.** Entraram as pastas `produtos` e `pedidos`, com resposta de tamanho real. Filtro, dobra e histórico não dizem nada em cima de dois itens.
 - **Só entra controle que funciona.** Conta, organização, nuvem e Git ficaram fora, e com eles os botões deles.
+
+## Teste de tela no Playwright
+
+O dono pediu tudo responsivo e testado no Playwright, inclusive a página do GitHub.
+
+| Decisão | Opções | Escolha e motivo |
+|---|---|---|
+| Lugar do teste | Pasta nova na raiz; ao lado dos testes da tela | **`app/src/screens.e2e.ts`**, junto dos outros. A página é servida pelo mesmo `vite preview`, no caminho `/sendbench/`, como no GitHub Pages |
+| App no navegador | Só a janela do Tauri; `app/dist` com IPC simulado | **IPC simulado**, com as respostas de `app/src/fixtures/ipc`. A janela é o mesmo HTML. O WebKit do Playwright é o mais perto dela no Mac e no Linux |
+| Larguras do app | 320 em diante; 900 em diante | **900, 1024, 1440 e 1920 px.** A janela não fica menor que 900 x 560 |
+| Comparação | Imagem de referência; regras | **Regras**, em `app/src/testing/Inspector.ts`. A fonte muda entre macOS e Linux e a imagem reprovaria sem defeito. A prova de que as regras reprovam é um teste que estraga a página de onze jeitos |
+| `scripts/pagina.mjs` | Manter; apagar | **Apagar.** O teste novo faz o mesmo em três navegadores e roda no CI |
+| Lista de requests no celular | Continuar escondida; mostrar | **Mostrar**, só com os nomes. Escondida, não havia como trocar de request na demonstração |
+| Links do topo no celular | Botão de menu; segunda linha | **Segunda linha.** São cinco links curtos e cabem em 320 px |
+| Mensagem de erro de rede | Repetir o texto da biblioteca; escrever com o endereço | **Escrever com o endereço**: "conexão recusada: nada atende em 127.0.0.1:4010". Só servidor e porta, porque a URL pode ter segredo. Em TLS e em falha sem classe continua o texto da biblioteca, em inglês: é a única pista |
+
+Exceções da conferência, com o motivo:
+
+- **Divisor entre colunas com 9 px.** Mais largo, roubaria o clique dos vizinhos. As setas do teclado fazem o mesmo.
+- **Campo com variável em edição.** O texto rola com o cursor, então pode ficar cortado enquanto o foco está nele. Fora da edição, vale a regra.
+- **Reticências.** Valem se a caixa mostra ao menos 24 px de texto.
+- **Marca do foco no editor e no vídeo.** O editor marca com o cursor e a linha ativa. Nos controles do vídeo quem marca é o navegador.

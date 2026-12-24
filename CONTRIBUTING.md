@@ -30,7 +30,7 @@ App e CLI chamam as mesmas funções do núcleo. Regra nova entra no núcleo. O 
 bash scripts/ci.sh
 ```
 
-É o mesmo comando do CI: confere tipos, testes da tela, formatação, clippy e testes em Rust. Ele troca `target/debug/sendbench-app` por um binário sem a tela embutida; para abrir o app depois, repita `npm --prefix app run tauri build -- --debug --no-bundle`.
+É o mesmo comando do CI: confere tipos, testes da tela, a tela nos três navegadores, formatação, clippy e testes em Rust. Na primeira vez baixa os navegadores do Playwright. Ele troca `target/debug/sendbench-app` por um binário sem a tela embutida; para abrir o app depois, repita `npm --prefix app run tauri build -- --debug --no-bundle`.
 
 - Mudou comportamento? Escreva um teste que falha sem a mudança.
 - Mudou a tela? Olhe nos dois temas e use só o teclado uma vez.
@@ -44,12 +44,21 @@ Cor, espaço e tamanho ficam em `app/src/styles/tokens.css`. Componente fica em 
 A página usa uma cópia desses arquivos. Depois de mudar estilo ou ícone, rode:
 
 ```sh
-node scripts/estilos.mjs
+node scripts/sync-styles.mjs
 ```
 
 O teste `tokens` falha se a cópia ficar velha ou se um texto perder o contraste de 4,5:1.
 
-Mexeu na demonstração da página? Rode `node scripts/pagina.mjs`. Ele edita a request no Chrome sem janela e falha se o papel do diff cobrir a janela. Se o Chrome estiver em outro lugar, informe o caminho em `CHROME`.
+Mexeu na tela do app ou na página? Rode o teste de tela, que abre as duas no Chromium, no Firefox e no WebKit:
+
+```sh
+cd app
+npx playwright install
+npm run build
+npm run test:screens
+```
+
+Para um caso só, use `npx playwright test --project=chromium -g "site 375 px, dark"`. Com `SCREENSHOTS=/uma/pasta` na frente, ele grava um print de cada tela. O erro diz o problema e o elemento, como em `cut text: span.plate "pedidos/criar.yaml"`.
 
 ## Licença
 

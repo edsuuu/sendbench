@@ -322,7 +322,7 @@ Design do Insomnia, pedido do dono (`docs/objetivo.md`), com as cores dos temas 
 
 ### Tokens
 
-Valores em `app/src/styles/tokens.css`. Componentes, como classes globais, em `app/src/styles/base.css`. O teste `tokens` confere o contraste (4,5:1 para texto). `design/design-system.html` carrega os dois arquivos e mostra cada componente; `site/` guarda uma cópia, atualizada por `node scripts/estilos.mjs`.
+Valores em `app/src/styles/tokens.css`. Componentes, como classes globais, em `app/src/styles/base.css`. O teste `tokens` confere o contraste (4,5:1 para texto). `design/design-system.html` carrega os dois arquivos e mostra cada componente; `site/` guarda uma cópia, atualizada por `node scripts/sync-styles.mjs`.
 
 ## Protótipos (rodados em 2026-12-22, macOS 27.2 ARM64, rustc 1.97.1)
 

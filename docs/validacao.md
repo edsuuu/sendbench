@@ -60,7 +60,7 @@ Esperado: campo vazio. Obtido: "Primeira". Quem digita sem olhar cria "PrimeiraS
 
 ### Já conhecidos
 
-- Erro de rede repete a causa: duas vezes em DNS, três em TLS, no terminal e na janela.
+- Corrigido: erro de rede repetia a causa e mostrava texto técnico em inglês. Agora diz o endereço, como em "conexão recusada: nada atende em 127.0.0.1:4010".
 - Erro de script pode apontar a linha errada: script de uma linha com `insomnia.sendRequest` falha com "(linha 28)".
 - O menu do macOS está meio em inglês ("File", "Hide sendbench-app", "Close Window") e meio em português ("Encerrar sendbench").
 
