@@ -54,42 +54,45 @@ pub enum HttpError {
 }
 
 impl From<reqwest::Error> for HttpError {
-    /// Junta a cadeia de causas; a URL sai porque pode ter segredo na query.
+    /// Diz o endereço e nunca a URL, que pode ter segredo na query. O texto em inglês da
+    /// biblioteca só entra em TLS e em falha de rede, onde é a única pista.
     fn from(error: reqwest::Error) -> Self {
+        let address = error.url().map_or_else(String::new, |url| {
+            let port = url.port_or_known_default().unwrap_or_default();
+            format!("{}:{port}", url.host_str().unwrap_or_default())
+        });
         let error = error.without_url();
-        let mut message = error.to_string();
+        let mut cause = error.to_string();
         let mut is_dns = false;
         let mut is_tls = false;
         let mut is_refused = false;
         let mut source = error.source();
-        while let Some(cause) = source {
-            let text = cause.to_string();
-            message = format!("{message}: {text}");
-            is_dns |= text == "dns error";
-            is_tls |= cause.is::<rustls::Error>();
-            source = cause.source();
+        while let Some(current) = source {
+            cause = current.to_string();
+            is_dns |= cause == "dns error";
+            is_tls |= current.is::<rustls::Error>();
+            source = current.source();
             // O `source` de um `io::Error` pula o erro que ele embrulha.
-            if let Some(io) = cause.downcast_ref::<io::Error>() {
+            if let Some(io) = current.downcast_ref::<io::Error>() {
                 is_refused |= io.kind() == io::ErrorKind::ConnectionRefused;
                 if let Some(inner) = io.get_ref() {
                     source = Some(inner);
                 }
             }
         }
-        let kind = if error.is_timeout() {
-            Self::Timeout
+        if error.is_timeout() {
+            Self::Timeout(format!("{address} não respondeu"))
         } else if error.is_redirect() {
-            Self::TooManyRedirects
+            Self::TooManyRedirects(format!("parei em {address}"))
         } else if is_dns {
-            Self::Dns
+            Self::Dns(address)
         } else if is_tls {
-            Self::Tls
+            Self::Tls(cause)
         } else if is_refused {
-            Self::ConnectionRefused
+            Self::ConnectionRefused(format!("nada atende em {address}"))
         } else {
-            Self::Network
-        };
-        kind(message)
+            Self::Network(cause)
+        }
     }
 }
 

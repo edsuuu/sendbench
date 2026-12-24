@@ -331,16 +331,22 @@ async fn refused_dns_tls_timeout_are_classified() {
     // O eco sobe antes para a porta solta abaixo não virar a dele.
     let echo = echo_server();
     let free = listener().local_addr().unwrap();
+    let refused = format!("conexão recusada: nada atende em {free}");
     let cases = [
-        (format!("http://{free}/"), "conexão recusada"),
-        ("http://nao-existe.invalid/".to_owned(), "DNS"),
-        (echo.replacen("http:", "https:", 1), "TLS"),
+        (format!("http://{free}/?token=segredo"), refused.as_str()),
+        (
+            "http://nao-existe.invalid/".to_owned(),
+            "não consegui resolver o nome do servidor (DNS): nao-existe.invalid:80",
+        ),
+        (echo.replacen("http:", "https:", 1), "falha de TLS: "),
     ];
-    for (url, cause) in cases {
+    for (url, message) in cases {
         let mut case = Case::new(Request { url, ..get("") });
         let execution = case.send().await;
         let error = error_of(&execution);
-        assert!(error.contains(cause), "esperava {cause}: {error}");
+        assert!(error.starts_with(message), "esperava {message}: {error}");
+        assert!(!error.contains("error sending request"), "{error}");
+        assert!(!error.contains("os error"), "{error}");
     }
 
     let settings = Settings {
@@ -349,7 +355,9 @@ async fn refused_dns_tls_timeout_are_classified() {
     };
     let mut case = Case::with_settings(get("/slow?ms=2000"), settings);
     let execution = case.send().await;
-    assert!(error_of(&execution).contains("tempo esgotado"));
+    let error = error_of(&execution);
+    assert!(error.starts_with("tempo esgotado: 127.0.0.1:"), "{error}");
+    assert!(error.ends_with(" não respondeu"), "{error}");
 }
 
 #[tokio::test]
