@@ -505,11 +505,17 @@ async function walkKeyboard(page: Page, expected: string[]): Promise<void> {
   const problems = new Set<string>();
   for (let step = 0; step < 100; step += 1) {
     await page.keyboard.press(test.info().project.metadata.tabKey ?? 'Tab');
-    const { name, isVisible, isMarked } = await page.evaluate(() => {
+    const { name, isVisible, isMarked } = await page.evaluate(async () => {
       const element = document.activeElement as HTMLElement;
       const chain = [element, element.parentElement!, element.parentElement!.parentElement ?? element];
       const look = () => chain.map((each) => Object.values((({ outline, boxShadow, borderColor }) => ({ outline, boxShadow, borderColor }))(getComputedStyle(each))).join()).join();
-      const { left, top, right, bottom } = element.getBoundingClientRect();
+      const isOnScreen = () => {
+        const { left, top, right, bottom } = element.getBoundingClientRect();
+        return right > 0 && bottom > 0 && left < innerWidth && top < innerHeight;
+      };
+      // O WebKit do Linux rola até o foco alguns quadros depois do Tab.
+      for (const start = performance.now(); !isOnScreen() && performance.now() - start < 1000; ) await new Promise(requestAnimationFrame);
+      const isVisible = isOnScreen();
       const focused = look();
       // Tirar e devolver o foco do vídeo voltaria ao primeiro controle dele a cada Tab.
       const isNative = element.matches('[contenteditable=true], video');
@@ -519,7 +525,7 @@ async function walkKeyboard(page: Page, expected: string[]): Promise<void> {
       if (!isNative) element.focus({ preventScroll: true });
       return {
         name: element === document.body ? '' : (element.getAttribute('aria-label') ?? element.innerText.trim()).split('\n')[0]!,
-        isVisible: right > 0 && bottom > 0 && left < innerWidth && top < innerHeight,
+        isVisible,
         isMarked,
       };
     });
