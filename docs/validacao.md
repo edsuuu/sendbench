@@ -192,7 +192,7 @@ Conferido em 2026-12-25, no macOS, com o Playwright 1.66.1, na branch `work/desi
 - **O que cada caso da página percorre.** As seis requests do começo ao fim da rolagem, as abas da resposta, envio sem resposta, variável sem valor, conexão recusada, 404 com corpo e header compridos, **Testes** com uma falha e **Mock** desligado, ligado e com acesso. De 1000 px para cima, também os headers da request com token comprido.
 - **Larguras.** 320, 375, 768, 1024, 1440 e 1920 px, nos dois temas, com e sem movimento. Sem JavaScript, as mesmas seis.
 - **Depois da rodada do app,** a conferência mudou a medida de trechos de até 16 px. Foram repetidos no app 900 e 1440 px no tema claro e o teclado, nos três navegadores: 15 casos, todos passaram.
-- **Firefox:** uma rodada acusou que o seletor de tema não tinha nome próprio. Ele ganhou o rótulo **Tema**, e só o caso do teclado e a prova dos estragos foram repetidos nele.
+- **Última rodada da página:** os 29 casos nos três navegadores, depois da última mudança de estilo.
 
 Defeitos achados e corrigidos:
 
@@ -200,7 +200,7 @@ Defeitos achados e corrigidos:
 - Aberta por um endereço com `#`, a página no celular começava com o status escondido.
 - O nome do método **DELETE** encostava na seta do seletor.
 - Os links no meio do texto tinham 20 px de altura de clique. Agora têm 25.
-- No celular, a marca do alto não tinha nome para leitor de tela.
+- No celular, a marca do alto não tinha nome para leitor de tela, e o seletor de tema também não.
 
 Não testado:
 
