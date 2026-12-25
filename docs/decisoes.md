@@ -411,7 +411,7 @@ O dono viu projetos com o mesmo desenho e só a cor trocada: título grande, par
 
 - **Prova em cinza.** A primeira dobra em 1440 x 900, reduzida e sem cor, foi posta ao lado do quadro dos projetos parecidos. Não repete nenhum: não há título de abertura, botão no canto nem janela solta.
 - **A conferência de tela mede a letra em trecho de até 16 px.** O WebKit conta o espaço no fim da linha quebrada, e o meio do trecho caía no vazio.
-- **Só o texto que pode terminar em espaço é medido pela ponta.** Nos outros vale o meio. No Linux, com letra mais larga, a rolagem das abas deixava 11 px de **Auth** na borda, e a ponta caía nos 4 px que o divisor avança. O nome estava à vista e a aba, clicável: o erro era da medida, e a tela não mudou.
+- **Só o texto que pode terminar em espaço é medido pela ponta.** Nos outros vale o meio. No Linux, com letra mais larga, a rolagem das abas deixava 11 px de **Auth** na borda, e a ponta caía nos 4 px que o divisor avança. Esse pedaço do nome já fica sob o esmaecido da borda, e a aba recebe o clique logo depois dos 4 px: o erro era da medida, e a tela não mudou.
 
 Depois da revisão:
 
