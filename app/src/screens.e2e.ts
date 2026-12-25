@@ -162,15 +162,17 @@ class Visit {
   }
 
   // Confere o painel do começo ao fim: a conferência só vê o que está dentro da rolagem.
-  async checkPanel(name: string): Promise<void> {
-    const body = this.page.locator('.panel-body');
+  async checkPanel(name: string, panels = '.panel-body'): Promise<void> {
     for (let part = 1, isEnd = false; !isEnd; part += 1) {
       await this.check(part === 1 ? name : `${name} part ${part}`);
-      isEnd = await body.evaluate((element) => {
-        const { scrollTop, clientHeight } = element;
-        element.scrollBy({ top: clientHeight * 0.8, behavior: 'instant' });
-        return element.scrollTop === scrollTop;
-      });
+      const moved = await this.page.locator(panels).evaluateAll((elements) =>
+        elements.map((element) => {
+          const { scrollTop, clientHeight } = element;
+          element.scrollBy({ top: clientHeight * 0.8, behavior: 'instant' });
+          return element.scrollTop !== scrollTop;
+        }),
+      );
+      isEnd = !moved.includes(true);
     }
   }
 
@@ -212,53 +214,86 @@ for (const [area, sizes] of [['site', SITE_SIZES], ['app', APP_SIZES]] as const)
 
 async function walkSite(visit: Visit): Promise<void> {
   const { page } = visit;
-  // O envio de mentira dura 700 ms, pouco para medir a tela: aqui ele não termina.
-  await page.addInitScript(() => {
-    const later = window.setTimeout;
-    window.setTimeout = ((action: () => void, delay: number) => (delay === 700 ? 0 : later(action, delay))) as typeof later;
-  });
+  const { width } = page.viewportSize()!;
+  const section = page.locator('.exchange:not([hidden])');
+  const summary = section.locator('.response-summary');
+  const url = section.getByLabel('URL');
+  const tab = (pane: string, name: string) => section.getByRole('tablist', { name: pane }).getByRole('tab', { name }).click();
+  const open = (id: string) => (width < 700 ? page.getByLabel('Request aberta').selectOption(id) : page.locator(`.tree a[href="#${id}"]`).click());
+  await page.addInitScript(() => localStorage.setItem('sendbench.tema', 'system'));
   await page.goto(SITE);
-  await visit.check('site');
-  for (const name of ['Testes', 'CI', 'Mock', 'Importar', 'GitHub']) await expect(page.locator('.top').getByRole('link', { name, exact: true })).toBeVisible();
 
-  const request = page.getByRole('tablist', { name: 'Request' });
-  const response = page.getByRole('tablist', { name: 'Resposta' });
-  for (const name of [/Corpo/, /Testes/]) {
-    await request.getByRole('tab', { name }).click();
-    await visit.check(`site request ${name.source}`);
+  for (const id of ['o-que-e', 'testes', 'ci', 'mock', 'importar', 'instalar']) {
+    if (id !== 'o-que-e') await open(id);
+    await expect(section).toHaveId(id);
+    await expect(summary).toContainText('200 OK');
+    await expect(section.getByRole('heading', { level: 1 })).toBeVisible();
+    await visit.checkPanel(`site ${id}`, '.exchange:not([hidden]) .pane-body');
   }
-  for (const name of [/Headers/, /Testes/]) {
-    await response.getByRole('tab', { name }).click();
-    await visit.check(`site response ${name.source}`);
+  for (const name of ['Headers', 'Testes', ...(width < 1000 ? ['Arquivo'] : [])]) {
+    await tab('Resposta', name);
+    await visit.check(`site response ${name}`);
   }
-  await response.getByRole('tab', { name: 'Corpo' }).click();
+  await tab('Resposta', 'Corpo');
 
-  await visit.click(/Listar pedidos/);
-  await request.getByRole('tab', { name: /Corpo/ }).click();
-  await visit.check('site no body');
+  await page.route('**/devagar', () => {});
+  await url.fill('{{site}}/devagar');
   await visit.click('Enviar');
+  await expect(summary).toHaveText('Enviando');
   await visit.check('site sending');
 
-  await visit.click(/Criar pedido/);
-  await request.getByRole('tab', { name: /Headers/ }).click();
-  await page.getByLabel('Método').selectOption('DELETE');
-  await page.getByLabel('URL').fill(`{{base}}/pedidos/{{naoexiste}}/{{outra_variavel_sem_valor}}?assinatura=${TOKEN}`);
-  for (const index of many(6, (item) => item + 3)) {
-    await page.getByLabel(`Nome do header ${index}`, { exact: true }).fill(`X-Assinatura-Do-Pedido-Da-Loja-${index}`);
-    await page.getByLabel(`Valor do header ${index}`, { exact: true }).fill(`${TOKEN}${index}`);
+  if (width >= 1000) {
+    await expect(section.getByText('+1 -1')).toBeVisible();
+    await tab('Request', 'Testes');
+    await visit.check('site request tests');
+    await tab('Request', 'Headers');
+    for (const index of many(6, (item) => item + 2)) {
+      await page.getByLabel(`Nome do header ${index}`, { exact: true }).fill(`X-Assinatura-Do-Pedido-Da-Loja-${index}`);
+      await page.getByLabel(`Valor do header ${index}`, { exact: true }).fill(`${TOKEN}${index}`);
+    }
+    await visit.check('site request headers');
   }
-  // A gaveta acompanha a edição: a última linha escrita fica à vista.
-  const isWritten = await page.locator('#sheet [data-fresh]').last().evaluate((line) => {
-    const [row, box] = [line.getBoundingClientRect(), line.parentElement!.getBoundingClientRect()];
-    return row.bottom <= box.bottom + 1 && row.bottom > box.top;
-  });
-  expect(isWritten).toBe(true);
-  await visit.click('Enviar');
-  await visit.check('site long text');
 
-  const shots = page.getByRole('group', { name: 'Telas do app' });
-  await shots.evaluate((element) => element.scrollTo({ left: element.scrollWidth, behavior: 'instant' }));
-  await visit.check('site last shot');
+  await url.fill(`{{site}}/pedidos/{{naoexiste}}/{{outra_variavel_sem_valor}}?assinatura=${TOKEN}`);
+  await visit.click('Enviar');
+  await expect(summary).toHaveText('Não enviada');
+  await visit.check('site missing value');
+
+  await page.route('**/recusada', (route) => route.abort('connectionrefused'));
+  await url.fill('{{site}}/recusada');
+  await visit.click('Enviar');
+  await expect(section.getByRole('alert')).toContainText('não respondeu. Confira a conexão');
+  visit.errors.length = 0;
+  await visit.check('site connection refused');
+
+  await page.route('**/longa', (route) => route.fulfill({ status: 404, json: { erro: LONG, assinatura: TOKEN, html: '<img src=x onerror=alert(1)>' }, headers: { 'x-assinatura': TOKEN } }));
+  await url.fill('{{site}}/longa');
+  await section.getByLabel('Método').selectOption('DELETE');
+  await visit.click('Enviar');
+  await expect(summary).toContainText('404');
+  visit.errors.length = 0;
+  for (const name of ['Corpo', 'Headers', 'Testes']) {
+    await tab('Resposta', name);
+    await visit.check(`site not found ${name}`);
+  }
+
+  await visit.click('Testes');
+  await visit.check('site run empty');
+  await visit.click('Rodar');
+  await expect(page.getByText('6 de 6 requests, 1 com falha. 10 de 12 testes passaram.')).toBeVisible();
+  visit.errors.length = 0;
+  await visit.checkPanel('site run result');
+
+  await visit.click('Mock');
+  await visit.check('site mock off');
+  await visit.click('Ligar mock');
+  await open('ci');
+  await visit.click('Enviar');
+  await expect(summary).toContainText('200 OK');
+  await visit.check('site mocked answer');
+  await visit.click('Mock');
+  await expect(page.locator('.hits').last()).toContainText('/ci');
+  await visit.checkPanel('site mock hits');
 }
 
 async function walkApp(visit: Visit): Promise<void> {
@@ -489,8 +524,9 @@ async function walkPanels(visit: Visit): Promise<void> {
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`site without JavaScript, ${colorScheme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-    await page.route('**/demo.js', (route) => route.fulfill({ contentType: 'text/javascript', body: '' }));
+    await page.route('**/client.js', (route) => route.fulfill({ contentType: 'text/javascript', body: '' }));
     await page.goto(SITE);
+    await page.evaluate(() => delete document.documentElement.dataset.theme);
     const visit = new Visit(page, true);
     for (const [width, height] of SITE_SIZES) {
       await page.setViewportSize({ width, height });
@@ -537,12 +573,18 @@ async function walkKeyboard(page: Page, expected: string[]): Promise<void> {
   expect([...problems, ...expected.filter((name) => !seen.has(name)).map((name) => `never focused: ${name}`)]).toEqual([]);
 }
 
-test('keyboard reaches the site', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto(SITE);
-  await walkKeyboard(page, ['Testes', 'GitHub', 'Como instalar', 'Método', 'URL', 'Enviar', 'Relatar um problema']);
-});
+for (const [width, expected] of [
+  [375, ['Request aberta', 'Corpo', 'Tema escuro']],
+  [1440, ['Ambiente', 'GET', 'Arquivo', 'Código no GitHub']],
+] as const) {
+  test(`keyboard reaches the site, ${width} px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto(SITE);
+    await expect(page.locator('.exchange:not([hidden]) .response-summary')).toContainText('200 OK');
+    await walkKeyboard(page, ['sendbench', 'TESTES', 'Método', 'URL', 'Enviar', 'Como instalar', 'Relatar um problema', ...expected]);
+  });
+}
 
 test('keyboard reaches the app', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -560,16 +602,16 @@ test('keyboard reaches the app', async ({ page }) => {
 
 // Prova de que a conferência reprova: cada estrago é posto na página boa e precisa aparecer com o nome certo.
 const DEFECTS: Record<string, string> = {
-  'sideways scroll': 'body { overflow-x: visible } .terminal { width: 120vw }',
-  'off screen': '.foot { translate: 60vw }',
+  'sideways scroll': '.answer figure { width: 120vw }',
+  'off screen': '.statusbar { translate: 60vw }',
   'cut text': 'h1 { height: 0.5em; overflow: hidden }',
-  'overlapping text': '.ci h2 { margin-bottom: -2em; line-height: 1 } .ci > p { margin-top: 0 }',
-  'broken word': '.start h2 { width: 2ch; overflow-wrap: anywhere }',
-  'covered: span.var "{{base}}" by input': '.var-input > input { background: #fff }',
+  'overlapping text': '.answer h2 { margin-bottom: -2em; line-height: 1 } .answer h2 + p { margin-top: 0 }',
+  'broken word': '.answer h2 { width: 2ch; overflow-wrap: anywhere }',
+  'covered: span.var "{{site}}" by input': '.var-input > input { background: #fff }',
   covered: 'main::after { position: fixed; inset: 0; content: "" }',
-  'target under 24 px': '.foot a { display: inline-block; height: 12px; overflow: visible; line-height: 12px; padding: 0 }',
-  contrast: '.intro p { color: #888 } body { background: #999 }',
-  'squeezed scroll area': '.drawer > .diff { flex: none; height: 20px }',
+  'target under 24 px': '.statusbar a { display: inline-block; height: 12px; overflow: visible; line-height: 12px; padding: 0 }',
+  contrast: '.answer { background: #999 } .answer p { color: #888 }',
+  'squeezed scroll area': '.answer > p { height: 20px; overflow: auto }',
   'motion under prefers-reduced-motion': '@keyframes blink { to { opacity: 0.9 } } h1 { animation: blink 9s infinite }',
 };
 test('inspector fails a broken page', async ({ page }) => {
@@ -582,6 +624,6 @@ test('inspector fails a broken page', async ({ page }) => {
     expect.soft((await inspect()).join('\n'), problem).toContain(problem);
   }
   await page.goto(SITE);
-  await page.locator('.shots').evaluate((element) => element.insertAdjacentHTML('beforeend', '<img src="missing.png" alt="">'));
+  await page.locator('.exchange:not([hidden]) .answer').evaluate((element) => element.insertAdjacentHTML('beforeend', '<img src="missing.png" alt="">'));
   expect((await inspect()).join('\n')).toContain('broken image: missing.png');
 });
