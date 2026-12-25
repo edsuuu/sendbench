@@ -8,6 +8,17 @@ Ainda não há pacote pronto para baixar: é preciso compilar.
 
 O comando foi testado no macOS. A janela do aplicativo só foi conferida num build de teste, também no macOS. Nos seletores do sistema (**Abrir pasta**, **Escolher arquivo**, **Salvar resposta**), abrir e cancelar foi testado, mas confirmar a escolha não. Também falta testar a cópia para a área de transferência do sistema. O detalhe está em [docs/validacao.md](docs/validacao.md).
 
+## Página do projeto
+
+A página é o próprio cliente, aberto numa coleção que fala do sendbench. Ela fica em `site/` e a coleção em `site/collection`, que o comando também roda.
+
+![Página em 1440 px: lista de requests, arquivo YAML e resposta 200 com o texto da seção](docs/evidencias/design/site-1440-dark.webp)
+
+<p>
+<img src="docs/evidencias/design/site-375-dark.webp" width="260" alt="Página no celular, no tema escuro: seletor de request, URL e resposta">
+<img src="docs/evidencias/design/site-375-light.webp" width="260" alt="A mesma tela no tema claro">
+</p>
+
 ## Instalar
 
 Você precisa de:

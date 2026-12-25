@@ -196,7 +196,9 @@ export class Inspector {
       const moved = scrollY;
       isEnd = moved + 1 < offset || moved + clientHeight >= scrollHeight - 1;
       pending = pending.filter((piece) => {
-        const x = (piece.left + piece.right) / 2;
+        // Em trecho de uma letra, o meio pode cair no espaço do fim da linha, que o WebKit mede e não acerta.
+        const isShort = piece.text && piece.right - piece.left < 16;
+        const x = isShort ? piece.left + 3 : (piece.left + piece.right) / 2;
         const y = (piece.top + piece.bottom) / 2 - moved;
         if ((y < 13 && moved > 0) || (y > clientHeight - 13 && !isEnd)) return true;
         this.checkPoint(piece, x, y);

@@ -8,6 +8,12 @@ There are no prebuilt packages yet.
 
 The command has been tested on macOS. The app window has only been checked in a test build, also on macOS. The system pickers (open folder, choose file, save response) and copying to the clipboard have not been tested. Details, in Portuguese, are in [docs/validacao.md](docs/validacao.md).
 
+## Project page
+
+The page is the client itself, open on a collection about sendbench. It lives in `site/`, and the command can run its collection, `site/collection`.
+
+![Page at 1440 px: request list, YAML file and a 200 response with the section text](docs/evidencias/design/site-1440-dark.webp)
+
 ## Build
 
 You need macOS 13 or later with the Xcode command line tools, Rust 1.95 or later and Node 24.

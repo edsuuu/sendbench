@@ -20,7 +20,7 @@ npm --prefix app run tauri dev
 | `app/src-tauri` | A casca do app: comandos finos que chamam o núcleo |
 | `app/src` | A tela em Svelte |
 | `design` | O design system, em HTML. Abra `design/design-system.html` no navegador |
-| `site` | A página do projeto, HTML e CSS sem compilar |
+| `site` | A página do projeto, sem compilar. O texto dela fica em `site/collection`, uma coleção do sendbench |
 
 App e CLI chamam as mesmas funções do núcleo. Regra nova entra no núcleo. O desenho completo está em [docs/arquitetura.md](docs/arquitetura.md).
 
@@ -41,13 +41,13 @@ bash scripts/ci.sh
 
 Cor, espaço e tamanho ficam em `app/src/styles/tokens.css`. Componente fica em `app/src/styles/base.css`. Componente novo aparece primeiro em `design/design-system.html`, com os estados dele.
 
-A página usa uma cópia desses arquivos. Depois de mudar estilo ou ícone, rode:
+A página usa uma cópia desses arquivos. O texto de cada seção fica no exemplo da request, em `site/collection/page`. Depois de mudar estilo, ícone ou texto, rode:
 
 ```sh
 node scripts/sync-styles.mjs
 ```
 
-O teste `tokens` falha se a cópia ficar velha ou se um texto perder o contraste de 4,5:1.
+O comando também gera `site/<rota>.html` e as requests dentro de `site/index.html`; não edite esses trechos à mão. O teste `tokens` falha se a cópia ficar velha ou se um texto perder o contraste de 4,5:1.
 
 Mexeu na tela do app ou na página? Rode o teste de tela, que abre as duas no Chromium, no Firefox e no WebKit:
 
@@ -58,7 +58,7 @@ npm run build
 npm run test:screens
 ```
 
-Para um caso só, use `npx playwright test --project=chromium -g "site 375 px, dark"`. Com `SCREENSHOTS=/uma/pasta` na frente, ele grava um print de cada tela. O erro diz o problema e o elemento, como em `cut text: span.plate "pedidos/criar.yaml"`.
+Para um caso só, use `npx playwright test --project=chromium -g "site 375 px, dark"`. Com `SCREENSHOTS=/uma/pasta` na frente, ele grava um print de cada tela. O erro diz o problema e o elemento, como em `cut text: span.tree-name "Criar pedido"`.
 
 ## Licença
 

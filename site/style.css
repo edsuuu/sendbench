@@ -106,7 +106,7 @@
   border-bottom: 0;
 }
 
-.client .url-bar > .select > .method {
+.client .url-bar span.method {
   width: auto;
   padding: 0 8px;
   border: 0;
@@ -140,10 +140,6 @@
 
 .code > [data-mark='+']::before {
   color: var(--ok);
-}
-
-.client .url-bar select.method {
-  width: calc(var(--chars, 6) * 1.2ch + 34px);
 }
 
 /* Régua do tempo da resposta */

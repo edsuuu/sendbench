@@ -268,7 +268,11 @@ async function walkSite(visit: Visit): Promise<void> {
 
   await page.route('**/longa', (route) => route.fulfill({ status: 404, json: { erro: LONG, assinatura: TOKEN, html: '<img src=x onerror=alert(1)>' }, headers: { 'x-assinatura': TOKEN } }));
   await url.fill('{{site}}/longa');
-  await section.getByLabel('Método').selectOption('DELETE');
+  const method = section.getByLabel('Método');
+  const methodWidth = () => method.evaluate((select) => select.getBoundingClientRect().width);
+  const shortWidth = await methodWidth();
+  await method.selectOption('DELETE');
+  expect.soft(await methodWidth(), 'the method grows with its name, clear of the arrow').toBeGreaterThan(shortWidth + 12);
   await visit.click('Enviar');
   await expect(summary).toContainText('404');
   visit.errors.length = 0;
@@ -574,7 +578,7 @@ async function walkKeyboard(page: Page, expected: string[]): Promise<void> {
 }
 
 for (const [width, expected] of [
-  [375, ['Request aberta', 'Corpo', 'Tema escuro']],
+  [375, ['Request aberta', 'Corpo', 'Tema']],
   [1440, ['Ambiente', 'GET', 'Arquivo', 'Código no GitHub']],
 ] as const) {
   test(`keyboard reaches the site, ${width} px`, async ({ page }) => {
