@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,179 +12,483 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="module" src="client.js" blocking="render"></script>
 </head>
 <body>
-<!-- icones --><svg hidden><symbol id="i-caret-down" viewBox="0 0 16 16"><path fill="currentColor" d="M4.5 6.5h7L8 10.25Z"/></symbol><symbol id="i-chevron-right" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></symbol><symbol id="i-environment" viewBox="0 0 16 16"><path d="M2.5 4.75h4M10.5 4.75h3M2.5 11.25h2M8.5 11.25h5"/><circle cx="8.5" cy="4.75" r="1.75"/><circle cx="6.5" cy="11.25" r="1.75"/></symbol><symbol id="i-fail" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol><symbol id="i-file" viewBox="0 0 16 16"><path d="M9.25 1.75h-5a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1v-8ZM9.25 1.75v3.5h3.5"/></symbol><symbol id="i-folder-open" viewBox="0 0 16 16"><path d="M1.75 12V3.75a1 1 0 0 1 1-1h3L7.5 4.5h4.75a1 1 0 0 1 1 1v.5"/><path fill="currentColor" d="M1.75 13.25 4 7.75h11l-2.25 5.5Z"/></symbol><symbol id="i-pass" viewBox="0 0 16 16"><path d="m3 8.5 3.25 3.25L13 5"/></symbol><symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.75 4.5h10.5M6.25 4.5v-1.25a.5.5 0 0 1 .5-.5h2.5a.5.5 0 0 1 .5.5v1.25M4.25 4.5l.5 8a1 1 0 0 0 1 .75h4.5a1 1 0 0 0 1-.75l.5-8"/></symbol><symbol id="i-warning" viewBox="0 0 16 16"><path d="M8 2.5 14.25 13H1.75ZM8 6.5v3M8 11.25h.01"/></symbol></svg><!-- /icones -->
-<header class="top">
-  <a class="brand" href="./"><img src="icone.svg" alt="" width="28" height="28">sendbench</a>
-  <a href="#testes">Testes</a>
-  <a href="#ci">CI</a>
-  <a href="#mock">Mock</a>
-  <a href="#importar">Importar</a>
-  <a href="https://github.com/edsuuu/sendbench">GitHub</a>
-</header>
+<!-- icones --><svg hidden><symbol id="i-caret-down" viewBox="0 0 16 16"><path fill="currentColor" d="M4.5 6.5h7L8 10.25Z"/></symbol><symbol id="i-environment" viewBox="0 0 16 16"><path d="M2.5 4.75h4M10.5 4.75h3M2.5 11.25h2M8.5 11.25h5"/><circle cx="8.5" cy="4.75" r="1.75"/><circle cx="6.5" cy="11.25" r="1.75"/></symbol><symbol id="i-fail" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol><symbol id="i-folder-open" viewBox="0 0 16 16"><path d="M1.75 12V3.75a1 1 0 0 1 1-1h3L7.5 4.5h4.75a1 1 0 0 1 1 1v.5"/><path fill="currentColor" d="M1.75 13.25 4 7.75h11l-2.25 5.5Z"/></symbol><symbol id="i-gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M8 1.75v2M8 12.25v2M1.75 8h2M12.25 8h2M3.6 3.6 5 5M11 11l1.4 1.4M12.4 3.6 11 5M5 11l-1.4 1.4"/></symbol><symbol id="i-mock" viewBox="0 0 16 16"><rect x="2.25" y="2.75" width="11.5" height="4.25" rx="1"/><rect x="2.25" y="9" width="11.5" height="4.25" rx="1"/><path d="M4.75 4.875h.01M4.75 11.125h.01"/></symbol><symbol id="i-pass" viewBox="0 0 16 16"><path d="m3 8.5 3.25 3.25L13 5"/></symbol><symbol id="i-play" viewBox="0 0 16 16"><path d="M4.75 3v10l8-5Z"/></symbol><symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.75 4.5h10.5M6.25 4.5v-1.25a.5.5 0 0 1 .5-.5h2.5a.5.5 0 0 1 .5.5v1.25M4.25 4.5l.5 8a1 1 0 0 0 1 .75h4.5a1 1 0 0 0 1-.75l.5-8"/></symbol><symbol id="i-warning" viewBox="0 0 16 16"><path d="M8 2.5 14.25 13H1.75ZM8 6.5v3M8 11.25h.01"/></symbol></svg><!-- /icones -->
+<div class="client shell">
+  <header class="topbar">
+    <a class="brand-mark" href="./" aria-label="sendbench"><img src="icone.svg" alt="" width="24" height="24"><span>sendbench</span></a>
+    <div class="topbar-center">
+      <p class="crumbs"><strong>API do sendbench</strong><span aria-hidden="true">/</span><span>Página</span><span data-script hidden aria-hidden="true">/</span><span data-crumb data-script hidden></span></p>
+      <div class="modes" data-script hidden role="group" aria-label="Modo"><button type="button" data-mode="requests" aria-pressed="true">Requisições</button><button type="button" data-mode="tests" aria-pressed="false">Testes</button><button type="button" data-mode="mock" aria-pressed="false">Mock</button></div>
+    </div>
+    <a class="btn source" data-kind="quiet" href="https://github.com/edsuuu/sendbench">Código no GitHub</a>
+  </header>
+  <div class="workspace">
+    <nav class="sidebar" aria-label="Coleção">
+      <div class="environment" data-script hidden><span class="select"><svg class="icon" aria-hidden="true"><use href="#i-environment"/></svg><select aria-label="Ambiente"><option>pages</option><option>local</option></select><svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></span></div>
+      <div class="picker" data-script hidden><span class="select"><select aria-label="Request aberta"></select><svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></span></div>
+      <ul class="tree"><li><span class="tree-row" data-folder><svg class="icon" aria-hidden="true"><use href="#i-folder-open"/></svg><span class="tree-name">Página</span></span><ul><!-- tree --><li><a class="tree-row" style="--depth:1" href="#o-que-e"><span class="method" data-method="GET">GET</span><span class="tree-name">O que é</span></a></li><li><a class="tree-row" style="--depth:1" href="#testes"><span class="method" data-method="GET">GET</span><span class="tree-name">Testes</span></a></li><li><a class="tree-row" style="--depth:1" href="#ci"><span class="method" data-method="GET">GET</span><span class="tree-name">CI</span></a></li><li><a class="tree-row" style="--depth:1" href="#mock"><span class="method" data-method="GET">GET</span><span class="tree-name">Mock</span></a></li><li><a class="tree-row" style="--depth:1" href="#importar"><span class="method" data-method="GET">GET</span><span class="tree-name">Importar</span></a></li><li><a class="tree-row" style="--depth:1" href="#instalar"><span class="method" data-method="GET">GET</span><span class="tree-name">Instalar</span></a></li><!-- /tree --></ul></li></ul>
+    </nav>
+    <div class="rule"></div>
+    <main class="main">
+<!-- collection -->
+<section class="panes exchange" id="o-que-e" aria-label="O que é">
+<div class="pane request" role="group" aria-label="Request">
+<form class="pane-head url-head" action="o-que-e"><div class="url-bar"><span class="select"><span class="method" data-method="GET">GET</span></span><span class="var-input"><span class="var-view"><span class="var">{{site}}</span>/o-que-e</span></span><button class="btn" data-kind="primary">Enviar</button></div></form>
+<div class="pane-body"><pre class="code" data-file tabindex="0" aria-label="Arquivo da request"><span><i class="syn-key">name</i>: O que é
+</span><span><i class="syn-key">seq</i>: 1
+</span><span><i class="syn-key">method</i>: GET
+</span><span><i class="syn-key">url</i>: <i class="syn-string">&quot;{{site}}/o-que-e&quot;</i>
+</span><span><i class="syn-key">headers</i>:
+</span><span>- <i class="syn-key">name</i>: Accept
+</span><span>  <i class="syn-key">value</i>: text/html
+</span><span><i class="syn-key">after</i>: |
+</span><span>  rq.test('respondeu 200', () =&gt; rq.response.to.have.status(200));
+</span><span>  rq.test('diz onde ficam as requests', () =&gt; rq.expect(rq.response.text()).to.include('dentro do Git'));
+</span><span><i class="syn-key">examples</i>:
+</span><span>- <i class="syn-key">name</i>: página
+</span><span>  <i class="syn-key">status</i>: 200
+</span><span>  <i class="syn-key">headers</i>:
+</span><span>  - <i class="syn-key">name</i>: Content-Type
+</span><span>    <i class="syn-key">value</i>: text/html; charset=utf-8
+</span><span>  <i class="syn-key">body</i>: |
+</span><span>    &lt;!doctype html&gt;
+</span><span>    &lt;<i class="syn-key">html</i> lang=<i class="syn-string">&quot;pt-BR&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> charset=<i class="syn-string">&quot;utf-8&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;viewport&quot;</i> content=<i class="syn-string">&quot;width=device-width, initial-scale=1&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;robots&quot;</i> content=<i class="syn-string">&quot;noindex&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">title</i>&gt;O que é o sendbench&lt;/<i class="syn-key">title</i>&gt;
+</span><span>    &lt;<i class="syn-key">link</i> rel=<i class="syn-string">&quot;stylesheet&quot;</i> href=<i class="syn-string">&quot;style.css&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">main</i> class=<i class="syn-string">&quot;answer&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">h1</i>&gt;Sua bancada de requests, dentro do Git.&lt;/<i class="syn-key">h1</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;sendbench é um app de desktop para montar, enviar e testar chamadas de API. Cada request é um arquivo YAML na pasta do projeto. Sem conta e sem nuvem.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;Esta página também é uma coleção. Cada item da lista é um arquivo, e o texto que você está lendo é a resposta dele. Mude a request e envie de novo.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i> class=<i class="syn-string">&quot;actions&quot;</i>&gt;
+</span><span>      &lt;<i class="syn-key">a</i> class=<i class="syn-string">&quot;btn&quot;</i> data-kind=<i class="syn-string">&quot;primary&quot;</i> href=<i class="syn-string">&quot;./#instalar&quot;</i>&gt;Como instalar&lt;/<i class="syn-key">a</i>&gt;
+</span><span>      &lt;<i class="syn-key">a</i> class=<i class="syn-string">&quot;btn&quot;</i> href=<i class="syn-string">&quot;https://github.com/edsuuu/sendbench&quot;</i>&gt;Ver o código&lt;/<i class="syn-key">a</i>&gt;
+</span><span>    &lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">figure</i>&gt;
+</span><span>      &lt;<i class="syn-key">video</i> controls preload=<i class="syn-string">&quot;metadata&quot;</i> playsinline width=<i class="syn-string">&quot;1920&quot;</i> height=<i class="syn-string">&quot;1152&quot;</i> poster=<i class="syn-string">&quot;midia/tela-colecao.png&quot;</i> aria-label=<i class="syn-string">&quot;Vídeo do app: ligar o mock, enviar, filtrar a resposta, completar uma variável, ver o histórico, rodar os testes e importar&quot;</i>&gt;
+</span><span>        &lt;<i class="syn-key">source</i> src=<i class="syn-string">&quot;midia/demo.mp4&quot;</i> type=<i class="syn-string">&quot;video/mp4&quot;</i>&gt;
+</span><span>      &lt;/<i class="syn-key">video</i>&gt;
+</span><span>      &lt;<i class="syn-key">figcaption</i>&gt;O app em uso, com a coleção de exemplo. São 39 segundos, sem som.&lt;/<i class="syn-key">figcaption</i>&gt;
+</span><span>    &lt;/<i class="syn-key">figure</i>&gt;
+</span><span>    &lt;<i class="syn-key">h2</i>&gt;Variáveis e funções&lt;/<i class="syn-key">h2</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;Digite &lt;<i class="syn-key">code</i>&gt;{{&lt;/<i class="syn-key">code</i>&gt; em qualquer campo para escolher uma variável do ambiente ou uma função.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">figure</i>&gt;
+</span><span>      &lt;<i class="syn-key">a</i> href=<i class="syn-string">&quot;midia/tela-variaveis.png&quot;</i>&gt;&lt;<i class="syn-key">img</i> src=<i class="syn-string">&quot;midia/tela-variaveis.png&quot;</i> width=<i class="syn-string">&quot;2560&quot;</i> height=<i class="syn-string">&quot;1536&quot;</i> loading=<i class="syn-string">&quot;lazy&quot;</i> alt=<i class="syn-string">&quot;Lista de variáveis e funções aberta no corpo da request&quot;</i>&gt;&lt;/<i class="syn-key">a</i>&gt;
+</span><span>    &lt;/<i class="syn-key">figure</i>&gt;
+</span><span>    &lt;<i class="syn-key">h2</i>&gt;Resposta inteira à vista&lt;/<i class="syn-key">h2</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;Status, tempo, tamanho, headers e corpo. O filtro embaixo da resposta aceita JSONPath.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">figure</i>&gt;
+</span><span>      &lt;<i class="syn-key">a</i> href=<i class="syn-string">&quot;midia/tela-filtro.png&quot;</i>&gt;&lt;<i class="syn-key">img</i> src=<i class="syn-string">&quot;midia/tela-filtro.png&quot;</i> width=<i class="syn-string">&quot;2560&quot;</i> height=<i class="syn-string">&quot;1536&quot;</i> loading=<i class="syn-string">&quot;lazy&quot;</i> alt=<i class="syn-string">&quot;Resposta filtrada por JSONPath, com dois nomes encontrados&quot;</i>&gt;&lt;/<i class="syn-key">a</i>&gt;
+</span><span>    &lt;/<i class="syn-key">figure</i>&gt;
+</span><span>    &lt;/<i class="syn-key">main</i>&gt;
+</span></pre></div>
+</div>
+<div class="rule"></div>
+<div class="pane response" role="group" aria-label="Resposta">
+<div class="pane-head"><p class="response-summary" role="status"><span class="status">Exemplo salvo no arquivo</span></p></div>
+<div class="pane-body"><article class="answer"><h1>Sua bancada de requests, dentro do Git.</h1>
+<p>sendbench é um app de desktop para montar, enviar e testar chamadas de API. Cada request é um arquivo YAML na pasta do projeto. Sem conta e sem nuvem.</p>
+<p>Esta página também é uma coleção. Cada item da lista é um arquivo, e o texto que você está lendo é a resposta dele. Mude a request e envie de novo.</p>
+<p class="actions">
+  <a class="btn" data-kind="primary" href="./#instalar">Como instalar</a>
+  <a class="btn" href="https://github.com/edsuuu/sendbench">Ver o código</a>
+</p>
+<figure>
+  <video controls preload="metadata" playsinline width="1920" height="1152" poster="midia/tela-colecao.png" aria-label="Vídeo do app: ligar o mock, enviar, filtrar a resposta, completar uma variável, ver o histórico, rodar os testes e importar">
+    <source src="midia/demo.mp4" type="video/mp4">
+  </video>
+  <figcaption>O app em uso, com a coleção de exemplo. São 39 segundos, sem som.</figcaption>
+</figure>
+<h2>Variáveis e funções</h2>
+<p>Digite <code>{{</code> em qualquer campo para escolher uma variável do ambiente ou uma função.</p>
+<figure>
+  <a href="midia/tela-variaveis.png"><img src="midia/tela-variaveis.png" width="2560" height="1536" loading="lazy" alt="Lista de variáveis e funções aberta no corpo da request"></a>
+</figure>
+<h2>Resposta inteira à vista</h2>
+<p>Status, tempo, tamanho, headers e corpo. O filtro embaixo da resposta aceita JSONPath.</p>
+<figure>
+  <a href="midia/tela-filtro.png"><img src="midia/tela-filtro.png" width="2560" height="1536" loading="lazy" alt="Resposta filtrada por JSONPath, com dois nomes encontrados"></a>
+</figure>
+</article></div>
+</div>
+</section>
+<section class="panes exchange" id="testes" aria-label="Testes">
+<div class="pane request" role="group" aria-label="Request">
+<form class="pane-head url-head" action="testes"><div class="url-bar"><span class="select"><span class="method" data-method="GET">GET</span></span><span class="var-input"><span class="var-view"><span class="var">{{site}}</span>/testes</span></span><button class="btn" data-kind="primary">Enviar</button></div></form>
+<div class="pane-body"><pre class="code" data-file tabindex="0" aria-label="Arquivo da request"><span><i class="syn-key">name</i>: Testes
+</span><span><i class="syn-key">seq</i>: 2
+</span><span><i class="syn-key">method</i>: GET
+</span><span><i class="syn-key">url</i>: <i class="syn-string">&quot;{{site}}/testes&quot;</i>
+</span><span><i class="syn-key">headers</i>:
+</span><span>- <i class="syn-key">name</i>: Accept
+</span><span>  <i class="syn-key">value</i>: text/html
+</span><span><i class="syn-key">after</i>: |
+</span><span>  rq.test('respondeu 200', () =&gt; rq.response.to.have.status(200));
+</span><span>  rq.test('mostra o que falhou', () =&gt; rq.expect(rq.response.text()).to.include('to equal'));
+</span><span><i class="syn-key">examples</i>:
+</span><span>- <i class="syn-key">name</i>: página
+</span><span>  <i class="syn-key">status</i>: 200
+</span><span>  <i class="syn-key">headers</i>:
+</span><span>  - <i class="syn-key">name</i>: Content-Type
+</span><span>    <i class="syn-key">value</i>: text/html; charset=utf-8
+</span><span>  <i class="syn-key">body</i>: |
+</span><span>    &lt;!doctype html&gt;
+</span><span>    &lt;<i class="syn-key">html</i> lang=<i class="syn-string">&quot;pt-BR&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> charset=<i class="syn-string">&quot;utf-8&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;viewport&quot;</i> content=<i class="syn-string">&quot;width=device-width, initial-scale=1&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;robots&quot;</i> content=<i class="syn-string">&quot;noindex&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">title</i>&gt;Testes no sendbench&lt;/<i class="syn-key">title</i>&gt;
+</span><span>    &lt;<i class="syn-key">link</i> rel=<i class="syn-string">&quot;stylesheet&quot;</i> href=<i class="syn-string">&quot;style.css&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">main</i> class=<i class="syn-string">&quot;answer&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">h1</i>&gt;O teste fica junto da request&lt;/<i class="syn-key">h1</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;Escreva em JavaScript com &lt;<i class="syn-key">code</i>&gt;rq.test&lt;/<i class="syn-key">code</i>&gt; e &lt;<i class="syn-key">code</i>&gt;rq.expect&lt;/<i class="syn-key">code</i>&gt;. Os nomes &lt;<i class="syn-key">code</i>&gt;pm&lt;/<i class="syn-key">code</i>&gt; e &lt;<i class="syn-key">code</i>&gt;insomnia&lt;/<i class="syn-key">code</i>&gt; também funcionam. O script roda isolado: sem rede, sem arquivos, até 5&amp;nbsp;segundos e 32&amp;nbsp;MB.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">pre</i> tabindex=<i class="syn-string">&quot;0&quot;</i> aria-label=<i class="syn-string">&quot;Trecho do arquivo da request Perfil&quot;</i>&gt;name: Perfil
+</span><span>    <i class="syn-key">method</i>: GET
+</span><span>    <i class="syn-key">url</i>: <i class="syn-string">&quot;{{base}}/perfil&quot;</i>
+</span><span>    <i class="syn-key">auth</i>:
+</span><span>      <i class="syn-key">type</i>: bearer
+</span><span>      <i class="syn-key">token</i>: <i class="syn-string">&quot;{{token}}&quot;</i>
+</span><span>    <i class="syn-key">after</i>: |
+</span><span>      rq.test('é o perfil da Ana', () =&amp;gt;
+</span><span>        rq.expect(rq.response.json().nome).to.equal('Ana'));&lt;/<i class="syn-key">pre</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;Se a API devolver outro nome, o teste diz o que veio e o que era esperado.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">ul</i> class=<i class="syn-string">&quot;results&quot;</i>&gt;
+</span><span>      &lt;<i class="syn-key">li</i> data-result=<i class="syn-string">&quot;pass&quot;</i>&gt;&lt;<i class="syn-key">svg</i> class=<i class="syn-string">&quot;icon&quot;</i> aria-hidden=<i class="syn-string">&quot;true&quot;</i>&gt;&lt;<i class="syn-key">use</i> href=<i class="syn-string">&quot;#i-pass&quot;</i>/&gt;&lt;/<i class="syn-key">svg</i>&gt;&lt;<i class="syn-key">span</i>&gt;respondeu 200&lt;/<i class="syn-key">span</i>&gt;&lt;<i class="syn-key">span</i> class=<i class="syn-string">&quot;metric&quot;</i>&gt;passou&lt;/<i class="syn-key">span</i>&gt;&lt;/<i class="syn-key">li</i>&gt;
+</span><span>      &lt;<i class="syn-key">li</i> data-result=<i class="syn-string">&quot;fail&quot;</i>&gt;&lt;<i class="syn-key">svg</i> class=<i class="syn-string">&quot;icon&quot;</i> aria-hidden=<i class="syn-string">&quot;true&quot;</i>&gt;&lt;<i class="syn-key">use</i> href=<i class="syn-string">&quot;#i-fail&quot;</i>/&gt;&lt;/<i class="syn-key">svg</i>&gt;&lt;<i class="syn-key">span</i>&gt;é o perfil da Ana&lt;/<i class="syn-key">span</i>&gt;&lt;<i class="syn-key">span</i> class=<i class="syn-string">&quot;metric&quot;</i>&gt;falhou&lt;/<i class="syn-key">span</i>&gt;&lt;<i class="syn-key">p</i> class=<i class="syn-string">&quot;detail&quot;</i>&gt;expected 'Davi' to equal 'Ana'&lt;/<i class="syn-key">p</i>&gt;&lt;/<i class="syn-key">li</i>&gt;
+</span><span>    &lt;/<i class="syn-key">ul</i>&gt;
+</span><span>    &lt;<i class="syn-key">h2</i>&gt;A coleção inteira de uma vez&lt;/<i class="syn-key">h2</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;As requests rodam em ordem e o resultado sai por teste. Para rodar os testes desta página, abra Testes no alto.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">figure</i>&gt;
+</span><span>      &lt;<i class="syn-key">a</i> href=<i class="syn-string">&quot;midia/tela-testes.png&quot;</i>&gt;&lt;<i class="syn-key">img</i> src=<i class="syn-string">&quot;midia/tela-testes.png&quot;</i> width=<i class="syn-string">&quot;2560&quot;</i> height=<i class="syn-string">&quot;1536&quot;</i> loading=<i class="syn-string">&quot;lazy&quot;</i> alt=<i class="syn-string">&quot;Lista de testes com um resultado por linha: 14 de 14 passaram&quot;</i>&gt;&lt;/<i class="syn-key">a</i>&gt;
+</span><span>    &lt;/<i class="syn-key">figure</i>&gt;
+</span><span>    &lt;/<i class="syn-key">main</i>&gt;
+</span></pre></div>
+</div>
+<div class="rule"></div>
+<div class="pane response" role="group" aria-label="Resposta">
+<div class="pane-head"><p class="response-summary" role="status"><span class="status">Exemplo salvo no arquivo</span></p></div>
+<div class="pane-body"><article class="answer"><h1>O teste fica junto da request</h1>
+<p>Escreva em JavaScript com <code>rq.test</code> e <code>rq.expect</code>. Os nomes <code>pm</code> e <code>insomnia</code> também funcionam. O script roda isolado: sem rede, sem arquivos, até 5&nbsp;segundos e 32&nbsp;MB.</p>
+<pre tabindex="0" aria-label="Trecho do arquivo da request Perfil">name: Perfil
+method: GET
+url: "{{base}}/perfil"
+auth:
+  type: bearer
+  token: "{{token}}"
+after: |
+  rq.test('é o perfil da Ana', () =&gt;
+    rq.expect(rq.response.json().nome).to.equal('Ana'));</pre>
+<p>Se a API devolver outro nome, o teste diz o que veio e o que era esperado.</p>
+<ul class="results">
+  <li data-result="pass"><svg class="icon" aria-hidden="true"><use href="#i-pass"/></svg><span>respondeu 200</span><span class="metric">passou</span></li>
+  <li data-result="fail"><svg class="icon" aria-hidden="true"><use href="#i-fail"/></svg><span>é o perfil da Ana</span><span class="metric">falhou</span><p class="detail">expected 'Davi' to equal 'Ana'</p></li>
+</ul>
+<h2>A coleção inteira de uma vez</h2>
+<p>As requests rodam em ordem e o resultado sai por teste. Para rodar os testes desta página, abra Testes no alto.</p>
+<figure>
+  <a href="midia/tela-testes.png"><img src="midia/tela-testes.png" width="2560" height="1536" loading="lazy" alt="Lista de testes com um resultado por linha: 14 de 14 passaram"></a>
+</figure>
+</article></div>
+</div>
+</section>
+<section class="panes exchange" id="ci" aria-label="CI">
+<div class="pane request" role="group" aria-label="Request">
+<form class="pane-head url-head" action="ci"><div class="url-bar"><span class="select"><span class="method" data-method="GET">GET</span></span><span class="var-input"><span class="var-view"><span class="var">{{site}}</span>/ci</span></span><button class="btn" data-kind="primary">Enviar</button></div></form>
+<div class="pane-body"><pre class="code" data-file tabindex="0" aria-label="Arquivo da request"><span><i class="syn-key">name</i>: CI
+</span><span><i class="syn-key">seq</i>: 3
+</span><span><i class="syn-key">method</i>: GET
+</span><span><i class="syn-key">url</i>: <i class="syn-string">&quot;{{site}}/ci&quot;</i>
+</span><span><i class="syn-key">headers</i>:
+</span><span>- <i class="syn-key">name</i>: Accept
+</span><span>  <i class="syn-key">value</i>: text/html
+</span><span><i class="syn-key">after</i>: |
+</span><span>  rq.test('respondeu 200', () =&gt; rq.response.to.have.status(200));
+</span><span>  rq.test('traz o comando', () =&gt; rq.expect(rq.response.text()).to.include('sendbench run'));
+</span><span><i class="syn-key">examples</i>:
+</span><span>- <i class="syn-key">name</i>: página
+</span><span>  <i class="syn-key">status</i>: 200
+</span><span>  <i class="syn-key">headers</i>:
+</span><span>  - <i class="syn-key">name</i>: Content-Type
+</span><span>    <i class="syn-key">value</i>: text/html; charset=utf-8
+</span><span>  <i class="syn-key">body</i>: |
+</span><span>    &lt;!doctype html&gt;
+</span><span>    &lt;<i class="syn-key">html</i> lang=<i class="syn-string">&quot;pt-BR&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> charset=<i class="syn-string">&quot;utf-8&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;viewport&quot;</i> content=<i class="syn-string">&quot;width=device-width, initial-scale=1&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;robots&quot;</i> content=<i class="syn-string">&quot;noindex&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">title</i>&gt;sendbench no CI&lt;/<i class="syn-key">title</i>&gt;
+</span><span>    &lt;<i class="syn-key">link</i> rel=<i class="syn-string">&quot;stylesheet&quot;</i> href=<i class="syn-string">&quot;style.css&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">main</i> class=<i class="syn-string">&quot;answer&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">h1</i>&gt;As mesmas requests, no terminal&lt;/<i class="syn-key">h1</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;O comando roda a coleção em ordem e passa o token do login para a próxima. O segredo entra por variável de ambiente e sai mascarado do relatório.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">pre</i> tabindex=<i class="syn-string">&quot;0&quot;</i> aria-label=<i class="syn-string">&quot;Saída do comando no terminal&quot;</i>&gt;$ sendbench run examples/demo --env local
+</span><span>
+</span><span>    fluxo/login.yaml  Login
+</span><span>      POST ***/login
+</span><span>      200  0 ms  32 bytes
+</span><span>      passou  respondeu 200
+</span><span>      passou  trouxe o token
+</span><span>
+</span><span>    fluxo/perfil.yaml  Perfil
+</span><span>      GET ***/perfil
+</span><span>      200  0 ms  27 bytes
+</span><span>      passou  respondeu 200
+</span><span>      passou  é o perfil da Ana
+</span><span>
+</span><span>    <i class="syn-key">requests</i>: 11, com falha: 0
+</span><span>    <i class="syn-key">testes</i>: 14, com falha: 0&lt;/<i class="syn-key">pre</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;A saída acima é da coleção de exemplo contra o mock dela. Mostra duas das 11 requests.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">h2</i>&gt;Código de saída&lt;/<i class="syn-key">h2</i>&gt;
+</span><span>    &lt;<i class="syn-key">dl</i> class=<i class="syn-string">&quot;exits&quot;</i>&gt;
+</span><span>      &lt;<i class="syn-key">dt</i> data-tone=<i class="syn-string">&quot;ok&quot;</i>&gt;0&lt;/<i class="syn-key">dt</i>&gt;&lt;<i class="syn-key">dd</i>&gt;Tudo rodou e passou.&lt;/<i class="syn-key">dd</i>&gt;
+</span><span>      &lt;<i class="syn-key">dt</i> data-tone=<i class="syn-string">&quot;err&quot;</i>&gt;1&lt;/<i class="syn-key">dt</i>&gt;&lt;<i class="syn-key">dd</i>&gt;Um teste falhou ou uma request deu erro.&lt;/<i class="syn-key">dd</i>&gt;
+</span><span>      &lt;<i class="syn-key">dt</i> data-tone=<i class="syn-string">&quot;warn&quot;</i>&gt;2&lt;/<i class="syn-key">dt</i>&gt;&lt;<i class="syn-key">dd</i>&gt;A coleção tem um problema. Nada foi enviado e a lista de motivos aparece.&lt;/<i class="syn-key">dd</i>&gt;
+</span><span>    &lt;/<i class="syn-key">dl</i>&gt;
+</span><span>    &lt;/<i class="syn-key">main</i>&gt;
+</span></pre></div>
+</div>
+<div class="rule"></div>
+<div class="pane response" role="group" aria-label="Resposta">
+<div class="pane-head"><p class="response-summary" role="status"><span class="status">Exemplo salvo no arquivo</span></p></div>
+<div class="pane-body"><article class="answer"><h1>As mesmas requests, no terminal</h1>
+<p>O comando roda a coleção em ordem e passa o token do login para a próxima. O segredo entra por variável de ambiente e sai mascarado do relatório.</p>
+<pre tabindex="0" aria-label="Saída do comando no terminal">$ sendbench run examples/demo --env local
 
-<main>
-  <section class="hero">
-    <div class="intro">
-      <h1>Sua bancada de requests, <span>dentro do Git.</span></h1>
-      <div>
-        <p>sendbench é um app de desktop para montar, enviar e testar chamadas de API. Cada request é um arquivo YAML na pasta do projeto. Sem conta e sem nuvem.</p>
-        <a class="link" data-kind="primary" href="https://github.com/edsuuu/sendbench#readme">Como instalar</a>
-        <a class="link" href="https://github.com/edsuuu/sendbench">Ver o código</a>
-      </div>
-    </div>
-    <div class="stage">
-      <div class="window" id="demo" data-theme="dark" role="group" aria-label="Demonstração do app"><div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="shell">
-        <div class="topbar"><span class="brand-mark">sendbench</span><div class="topbar-center"><div class="crumbs"><strong>API da loja</strong><span aria-hidden="true">/</span><span>Pedidos</span><span aria-hidden="true">/</span><span>Criar pedido</span></div></div></div>
-        <div class="workspace">
-          <div class="sidebar" role="group" aria-label="Coleção">
-            <div class="sidebar-controls"><div class="environment"><span class="select"><svg class="icon" aria-hidden="true"><use href="#i-environment"></use></svg><select aria-label="Ambiente"><option>local</option><option>homologação</option></select><svg class="icon" aria-hidden="true"><use href="#i-caret-down"></use></svg></span></div></div>
-            <ul class="tree"><li><span class="tree-row" data-folder=""><svg class="icon" aria-hidden="true"><use href="#i-folder-open"></use></svg><span class="tree-name">Pedidos</span></span><ul><li><button type="button" class="tree-row" style="--depth:1" data-open="0"><span class="method" data-method="GET">GET</span><span class="tree-name">Listar pedidos</span></button></li><li><button type="button" class="tree-row" style="--depth:1" data-open="1" aria-current="true"><span class="method" data-method="POST">POST</span><span class="tree-name">Criar pedido</span></button></li><li><button type="button" class="tree-row" style="--depth:1" data-open="2"><span class="method" data-method="PATCH">PTCH</span><span class="tree-name">Mudar entrega</span></button></li></ul></li></ul>
-          </div>
-          <div class="demo-rule"></div>
-          <div class="main">
-            <div class="panes">
-              <section class="pane" aria-label="Request"><form class="pane-head url-head"><div class="url-bar"><span class="select" style="--chars:4"><select class="method" data-method="POST" aria-label="Método"><option>GET</option><option selected="">POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select><svg class="icon" aria-hidden="true"><use href="#i-caret-down"></use></svg></span><span class="var-input"><span class="var-view" aria-hidden="true"><span class="var">{{base}}</span>/pedidos</span><input data-url="" aria-label="URL" value="{{base}}/pedidos" placeholder="Cole uma URL" spellcheck="false" autocomplete="off"></span><button class="btn" data-kind="primary">Enviar</button></div></form><div class="tabs" role="tablist" aria-label="Request"><button type="button" role="tab" id="request-Corpo" aria-controls="request-panel" data-pane="request" data-tab="Corpo" aria-selected="false" tabindex="-1">Corpo<span class="tab-dot"></span></button><button type="button" role="tab" id="request-Headers" aria-controls="request-panel" data-pane="request" data-tab="Headers" aria-selected="true" tabindex="0">Headers<span class="count">2</span></button><button type="button" role="tab" id="request-Testes" aria-controls="request-panel" data-pane="request" data-tab="Testes" aria-selected="false" tabindex="-1">Testes<span class="tab-dot"></span></button></div><div class="pane-body" role="tabpanel" id="request-panel" aria-labelledby="request-Headers"><table class="kv"><thead><tr><th class="kv-check"><span class="visually-hidden">Enviar</span></th><th class="kv-name" scope="col">Nome</th><th scope="col">Valor</th><th class="kv-action"><span class="visually-hidden">Apagar</span></th></tr></thead><tbody><tr data-index="0">
-      <td class="kv-check"><input type="checkbox" checked="" aria-label="Enviar Content-Type"></td>
-      <td><input data-field="name" value="Content-Type" placeholder="Novo header" aria-label="Nome do header 1" spellcheck="false" autocomplete="off"></td>
-      <td><input data-field="value" value="application/json" aria-label="Valor do header 1" spellcheck="false" autocomplete="off"></td>
-      <td class="kv-action"><button type="button" class="btn" data-kind="icon" data-remove="" aria-label="Apagar Content-Type"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button></td></tr><tr data-index="1">
-      <td class="kv-check"><input type="checkbox" checked="" aria-label="Enviar X-Loja"></td>
-      <td><input data-field="name" value="X-Loja" placeholder="Novo header" aria-label="Nome do header 2" spellcheck="false" autocomplete="off"></td>
-      <td><input data-field="value" value="centro" aria-label="Valor do header 2" spellcheck="false" autocomplete="off"></td>
-      <td class="kv-action"><button type="button" class="btn" data-kind="icon" data-remove="" aria-label="Apagar X-Loja"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button></td></tr><tr data-index="2">
-      <td class="kv-check"></td>
-      <td><input data-field="name" value="" placeholder="Novo header" aria-label="Nome do header 3" spellcheck="false" autocomplete="off"></td>
-      <td><input data-field="value" value="" aria-label="Valor do header 3" spellcheck="false" autocomplete="off"></td>
-      <td class="kv-action"></td></tr></tbody></table></div></section>
-              <div class="demo-rule"></div>
-              <section class="pane" aria-label="Resposta" data-response=""><div class="pane-head"><p class="response-summary" role="status"><span class="tag" data-family="2"><strong>201</strong> Created</span><span class="tag">17 ms</span><span class="tag">336 B</span></p></div>
-      <div class="tabs" role="tablist" aria-label="Resposta"><button type="button" role="tab" id="response-Corpo" aria-controls="response-panel" data-pane="response" data-tab="Corpo" aria-selected="true" tabindex="0">Corpo</button><button type="button" role="tab" id="response-Headers" aria-controls="response-panel" data-pane="response" data-tab="Headers" aria-selected="false" tabindex="-1">Headers<span class="count">2</span></button><button type="button" role="tab" id="response-Testes" aria-controls="response-panel" data-pane="response" data-tab="Testes" aria-selected="false" tabindex="-1">Testes<span class="count">1 de 1</span></button></div>
-      <div class="pane-body" role="tabpanel" id="response-panel" aria-labelledby="response-Corpo"><pre class="code" tabindex="0" aria-label="Corpo da resposta"><span>{</span><span>  <i class="syn-key">"id"</i>: <i class="syn-value">1043</i>,</span><span>  <i class="syn-key">"status"</i>: <i class="syn-string">"pago"</i>,</span><span>  <i class="syn-key">"cliente"</i>: {</span><span>    <i class="syn-key">"nome"</i>: <i class="syn-string">"Ana Prado"</i>,</span><span>    <i class="syn-key">"email"</i>: <i class="syn-string">"ana@exemplo.com"</i></span><span>  },</span><span>  <i class="syn-key">"itens"</i>: [</span><span>    {</span><span>      <i class="syn-key">"sku"</i>: <i class="syn-string">"CAN-350"</i>,</span><span>      <i class="syn-key">"nome"</i>: <i class="syn-string">"Caneca esmaltada"</i>,</span><span>      <i class="syn-key">"quantidade"</i>: <i class="syn-value">2</i></span><span>    },</span><span>    {</span><span>      <i class="syn-key">"sku"</i>: <i class="syn-string">"CAD-PONT"</i>,</span><span>      <i class="syn-key">"nome"</i>: <i class="syn-string">"Caderno pontilhado"</i>,</span><span>      <i class="syn-key">"quantidade"</i>: <i class="syn-value">1</i></span><span>    }</span><span>  ],</span><span>  <i class="syn-key">"total"</i>: <i class="syn-value">154.3</i></span><span>}</span></pre></div></section>
-            </div>
-          </div>
-        </div>
-      </div></div>
-      <div class="bench">
-        <div class="ruler" id="ruler" aria-hidden="true"><div><span>0</span><span>5</span><span>10</span><span>15</span><span>20 ms</span><b class="mark" data-state="done" data-method="POST" style="--at: 0.85;">17 ms</b></div></div>
-        <div class="bench-front">
-          <p>Mude a request e envie. A régua marca o tempo da resposta. Na gaveta fica o arquivo da request, com a linha que você mudou. Nada sai do navegador: a resposta é o exemplo salvo na própria request.</p>
-          <div class="slot">
-            <div class="drawer" id="sheet" role="group" aria-label="Arquivo da request">
-              <ol class="diff" data-theme="light" tabindex="0" aria-label="Mudanças no arquivo"><li data-mark=" " data-line=" - name: Content-Type"> - name: Content-Type</li><li data-mark=" " data-line="   value: application/json">   value: application/json</li><li data-mark=" " data-line=" - name: X-Loja"> - name: X-Loja</li><li data-mark="-" data-line="-  value: matriz">-  value: matriz</li><li data-mark="+" data-line="+  value: centro">+  value: centro</li><li data-mark=" " data-line=" body:"> body:</li><li data-mark=" " data-line="   type: raw">   type: raw</li><li data-mark=" " data-line="   content_type: application/json">   content_type: application/json</li></ol>
-              <div class="drawer-front"><span class="plate" data-path="">pedidos/criar.yaml</span><span data-summary="">+1 -1</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+fluxo/login.yaml  Login
+  POST ***/login
+  200  0 ms  32 bytes
+  passou  respondeu 200
+  passou  trouxe o token
 
-  <section class="recorded" aria-label="O app em uso">
-    <video controls preload="metadata" playsinline poster="midia/tela-colecao.png" aria-label="Vídeo do app: ligar o mock, enviar, filtrar a resposta, completar uma variável, ver o histórico, rodar os testes e importar">
-      <source src="midia/demo.mp4" type="video/mp4" onerror="this.parentElement.remove()">
-    </video>
-    <div class="shots" tabindex="0" role="group" aria-label="Telas do app">
-      <figure><img src="midia/tela-colecao.png" alt="Janela do sendbench com a coleção aberta" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Coleção, request e resposta lado a lado</figcaption></figure>
-      <figure><img src="midia/tela-resposta.png" alt="Pedido criado, com o corpo enviado e a resposta em JSON" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Status, tempo, tamanho, headers e corpo</figcaption></figure>
-      <figure><img src="midia/tela-filtro.png" alt="Resposta filtrada por JSONPath, com dois nomes encontrados" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Filtro da resposta por JSONPath</figcaption></figure>
-      <figure><img src="midia/tela-variaveis.png" alt="Lista de variáveis e funções aberta no corpo da request" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Variáveis e funções ao digitar {{</figcaption></figure>
-      <figure><img src="midia/tela-testes.png" alt="Lista de testes com um resultado por linha" loading="lazy" onerror="this.parentElement.remove()"><figcaption>A coleção inteira rodada, com um resultado por teste</figcaption></figure>
-      <figure><img src="midia/tela-importar.png" alt="Relatório de importação" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Importação com a lista do que não foi convertido</figcaption></figure>
-      <figure><img src="midia/tela-mock.png" alt="Painel do mock com os acessos recebidos" loading="lazy" onerror="this.parentElement.remove()"><figcaption>Mock ligado, com cada acesso</figcaption></figure>
-    </div>
-  </section>
+fluxo/perfil.yaml  Perfil
+  GET ***/perfil
+  200  0 ms  27 bytes
+  passou  respondeu 200
+  passou  é o perfil da Ana
 
-  <section class="tests" id="testes">
-    <h2>O teste fica junto da request</h2>
-    <p>Escreva em JavaScript com <code>rq.test</code> e <code>rq.expect</code>. Os nomes <code>pm</code> e <code>insomnia</code> também funcionam. O script roda isolado: sem rede, sem arquivos, até 5&nbsp;segundos e 32&nbsp;MB.</p>
-    <div class="sheet" data-theme="light">
-      <div class="sheet-head"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>fluxo/perfil.yaml</span></div>
-      <pre tabindex="0" aria-label="Trecho do arquivo"><i class="syn-key">method</i>: GET
-<i class="syn-key">url</i>: <i class="syn-string">"{{base}}/perfil"</i>
-<i class="syn-key">auth</i>:
-  <i class="syn-key">type</i>: bearer
-  <i class="syn-key">token</i>: <i class="syn-string">"{{token}}"</i>
-<i class="syn-key">after</i>: |
-  rq.test(<i class="syn-string">'respondeu 200'</i>, () =&gt; {
-    rq.response.to.have.status(<i class="syn-value">200</i>);
-  });
-  rq.test(<i class="syn-string">'traz o nome'</i>, () =&gt; {
-    const { nome } = rq.response.json();
-    rq.expect(nome).to.equal(<i class="syn-string">'Ana'</i>);
-  });</pre>
-    </div>
-    <div class="window" data-theme="dark">
-      <div class="pane-head"><p class="response-summary"><span class="tag" data-family="2"><strong>200</strong> OK</span><span class="tag">9 ms</span></p><span class="count" data-tone="err">1 de 2</span></div>
-      <ul class="results">
-        <li data-result="pass"><svg class="icon" aria-hidden="true"><use href="#i-pass"/></svg><span>respondeu 200</span><span class="metric">passou</span></li>
-        <li data-result="fail"><svg class="icon" aria-hidden="true"><use href="#i-fail"/></svg><span>traz o nome</span><span class="metric">falhou</span><p class="detail">expected 'Davi' to equal 'Ana'</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="ci" id="ci" data-theme="dark">
-    <h2>sendbench run <span>api</span> --env <span>ci</span></h2>
-    <p>As mesmas requests e os mesmos testes, no terminal. O comando roda em ordem e passa o token do login para a próxima. O segredo entra por variável de ambiente e sai mascarado do relatório.</p>
-    <dl class="exits">
-      <div data-tone="ok"><dt>0</dt><dd>Tudo rodou e passou.</dd></div>
-      <div data-tone="err"><dt>1</dt><dd>Um teste falhou ou uma request deu erro.</dd></div>
-      <div data-tone="warn"><dt>2</dt><dd>A coleção tem um problema. Nada foi enviado e a lista de motivos aparece.</dd></div>
-    </dl>
-  </section>
-
-  <section class="mock" id="mock">
-    <h2>O exemplo salvo vira servidor</h2>
-    <p>Quem faz o front trabalha antes de o back ficar pronto. O mock responde com os exemplos da coleção e só atende no seu computador.</p>
-    <div class="turn">
-      <div class="sheet" data-theme="light">
-        <div class="sheet-head"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>usuarios/criar.yaml</span></div>
-        <pre tabindex="0" aria-label="Exemplo salvo no arquivo"><i class="syn-key">examples</i>:
-- <i class="syn-key">name</i>: criado
-  <i class="syn-key">status</i>: <i class="syn-value">201</i>
-  <i class="syn-key">body</i>: |
-    { "id": 1, "nome": "Ana" }</pre>
-      </div>
-      <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-      <pre class="terminal" data-theme="dark" tabindex="0" aria-label="Uso no terminal"><b>$</b> sendbench mock api --port 4010
-<b>$</b> curl -X POST http://127.0.0.1:4010/usuarios
-{ "id": 1, "nome": "Ana" }</pre>
-    </div>
-  </section>
-
-  <section class="move" id="importar">
-    <div class="window" data-theme="dark">
-      <div class="dialog-head"><h3 style="margin:0;font-size:16px">Importar “Loja” do Postman</h3><p>4 pastas, 38 requests, 2 ambientes e 21 scripts.</p></div>
-      <div class="banner" data-tone="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><p>3 itens não foram convertidos.</p></div>
-      <ul class="results">
-        <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Entrar</span><span class="metric">script</span><p class="detail">pm.sendRequest não existe no sendbench</p></li>
-        <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Pagar</span><span class="metric">auth</span><p class="detail">OAuth 2 não é suportado</p></li>
-        <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Enviar nota</span><span class="metric">arquivo</span><p class="detail">escolha o arquivo de novo no campo “nota”</p></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Traga do Postman ou do Insomnia</h2>
-      <p>Abre coleção e ambiente do Postman v2.1 e coleção do Insomnia v5. Pastas, corpo, autenticação, scripts e exemplos vêm junto. O que não dá para converter aparece em uma lista, com o nome da request.</p>
-    </div>
-  </section>
-
-  <section class="start">
-    <h2>Abra uma pasta e envie</h2>
-    <div>
-      <a class="link" data-kind="primary" href="https://github.com/edsuuu/sendbench#readme">Como instalar</a>
-      <a class="link" href="https://github.com/edsuuu/sendbench/blob/main/docs/primeiras-tarefas.md">Quero contribuir</a>
-    </div>
-  </section>
-</main>
-
-<footer class="foot">
-  <span>Código aberto, licença Apache-2.0</span>
-  <a href="https://github.com/edsuuu/sendbench#limites-conhecidos">Limites conhecidos</a>
-  <a href="https://github.com/edsuuu/sendbench/blob/main/SECURITY.md">Segurança</a>
-  <a href="https://github.com/edsuuu/sendbench/issues">Relatar um problema</a>
-</footer>
-<script type="module" src="demo.js"></script>
+requests: 11, com falha: 0
+testes: 14, com falha: 0</pre>
+<p>A saída acima é da coleção de exemplo contra o mock dela. Mostra duas das 11 requests.</p>
+<h2>Código de saída</h2>
+<dl class="exits">
+  <dt data-tone="ok">0</dt><dd>Tudo rodou e passou.</dd>
+  <dt data-tone="err">1</dt><dd>Um teste falhou ou uma request deu erro.</dd>
+  <dt data-tone="warn">2</dt><dd>A coleção tem um problema. Nada foi enviado e a lista de motivos aparece.</dd>
+</dl>
+</article></div>
+</div>
+</section>
+<section class="panes exchange" id="mock" aria-label="Mock">
+<div class="pane request" role="group" aria-label="Request">
+<form class="pane-head url-head" action="mock"><div class="url-bar"><span class="select"><span class="method" data-method="GET">GET</span></span><span class="var-input"><span class="var-view"><span class="var">{{site}}</span>/mock</span></span><button class="btn" data-kind="primary">Enviar</button></div></form>
+<div class="pane-body"><pre class="code" data-file tabindex="0" aria-label="Arquivo da request"><span><i class="syn-key">name</i>: Mock
+</span><span><i class="syn-key">seq</i>: 4
+</span><span><i class="syn-key">method</i>: GET
+</span><span><i class="syn-key">url</i>: <i class="syn-string">&quot;{{site}}/mock&quot;</i>
+</span><span><i class="syn-key">headers</i>:
+</span><span>- <i class="syn-key">name</i>: Accept
+</span><span>  <i class="syn-key">value</i>: text/html
+</span><span><i class="syn-key">after</i>: |
+</span><span>  rq.test('respondeu 200', () =&gt; rq.response.to.have.status(200));
+</span><span>  rq.test('mostra o exemplo salvo', () =&gt; rq.expect(rq.response.text()).to.include('examples:'));
+</span><span><i class="syn-key">examples</i>:
+</span><span>- <i class="syn-key">name</i>: página
+</span><span>  <i class="syn-key">status</i>: 200
+</span><span>  <i class="syn-key">headers</i>:
+</span><span>  - <i class="syn-key">name</i>: Content-Type
+</span><span>    <i class="syn-key">value</i>: text/html; charset=utf-8
+</span><span>  <i class="syn-key">body</i>: |
+</span><span>    &lt;!doctype html&gt;
+</span><span>    &lt;<i class="syn-key">html</i> lang=<i class="syn-string">&quot;pt-BR&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> charset=<i class="syn-string">&quot;utf-8&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;viewport&quot;</i> content=<i class="syn-string">&quot;width=device-width, initial-scale=1&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;robots&quot;</i> content=<i class="syn-string">&quot;noindex&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">title</i>&gt;Mock no sendbench&lt;/<i class="syn-key">title</i>&gt;
+</span><span>    &lt;<i class="syn-key">link</i> rel=<i class="syn-string">&quot;stylesheet&quot;</i> href=<i class="syn-string">&quot;style.css&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">main</i> class=<i class="syn-string">&quot;answer&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">h1</i>&gt;O exemplo salvo vira servidor&lt;/<i class="syn-key">h1</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;Quem faz o front trabalha antes de o back ficar pronto. O mock responde com os exemplos da coleção e só atende no seu computador.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">pre</i> tabindex=<i class="syn-string">&quot;0&quot;</i> aria-label=<i class="syn-string">&quot;Exemplo salvo em usuarios/criar.yaml&quot;</i>&gt;examples:
+</span><span>    - <i class="syn-key">name</i>: criado
+</span><span>      <i class="syn-key">status</i>: 201
+</span><span>      <i class="syn-key">headers</i>:
+</span><span>      - <i class="syn-key">name</i>: Content-Type
+</span><span>        <i class="syn-key">value</i>: application/json
+</span><span>      <i class="syn-key">body</i>: |
+</span><span>        { <i class="syn-string">&quot;id&quot;</i>: 3, <i class="syn-string">&quot;nome&quot;</i>: <i class="syn-string">&quot;Ana&quot;</i> }&lt;/<i class="syn-key">pre</i>&gt;
+</span><span>    &lt;<i class="syn-key">pre</i> tabindex=<i class="syn-string">&quot;0&quot;</i> aria-label=<i class="syn-string">&quot;Uso no terminal&quot;</i>&gt;$ sendbench mock examples/demo
+</span><span>    $ curl -X POST http://127.0.0.1:4010/usuarios
+</span><span>    { <i class="syn-string">&quot;id&quot;</i>: 3, <i class="syn-string">&quot;nome&quot;</i>: <i class="syn-string">&quot;Ana&quot;</i> }&lt;/<i class="syn-key">pre</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;Esta página faz igual: ligue em Mock, no alto, e as respostas passam a vir do exemplo salvo em cada arquivo, sem usar a rede.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">figure</i>&gt;
+</span><span>      &lt;<i class="syn-key">a</i> href=<i class="syn-string">&quot;midia/tela-mock.png&quot;</i>&gt;&lt;<i class="syn-key">img</i> src=<i class="syn-string">&quot;midia/tela-mock.png&quot;</i> width=<i class="syn-string">&quot;2560&quot;</i> height=<i class="syn-string">&quot;1536&quot;</i> loading=<i class="syn-string">&quot;lazy&quot;</i> alt=<i class="syn-string">&quot;Mock ligado, com as rotas que têm exemplo e cada acesso recebido&quot;</i>&gt;&lt;/<i class="syn-key">a</i>&gt;
+</span><span>    &lt;/<i class="syn-key">figure</i>&gt;
+</span><span>    &lt;/<i class="syn-key">main</i>&gt;
+</span></pre></div>
+</div>
+<div class="rule"></div>
+<div class="pane response" role="group" aria-label="Resposta">
+<div class="pane-head"><p class="response-summary" role="status"><span class="status">Exemplo salvo no arquivo</span></p></div>
+<div class="pane-body"><article class="answer"><h1>O exemplo salvo vira servidor</h1>
+<p>Quem faz o front trabalha antes de o back ficar pronto. O mock responde com os exemplos da coleção e só atende no seu computador.</p>
+<pre tabindex="0" aria-label="Exemplo salvo em usuarios/criar.yaml">examples:
+- name: criado
+  status: 201
+  headers:
+  - name: Content-Type
+    value: application/json
+  body: |
+    { "id": 3, "nome": "Ana" }</pre>
+<pre tabindex="0" aria-label="Uso no terminal">$ sendbench mock examples/demo
+$ curl -X POST http://127.0.0.1:4010/usuarios
+{ "id": 3, "nome": "Ana" }</pre>
+<p>Esta página faz igual: ligue em Mock, no alto, e as respostas passam a vir do exemplo salvo em cada arquivo, sem usar a rede.</p>
+<figure>
+  <a href="midia/tela-mock.png"><img src="midia/tela-mock.png" width="2560" height="1536" loading="lazy" alt="Mock ligado, com as rotas que têm exemplo e cada acesso recebido"></a>
+</figure>
+</article></div>
+</div>
+</section>
+<section class="panes exchange" id="importar" aria-label="Importar">
+<div class="pane request" role="group" aria-label="Request">
+<form class="pane-head url-head" action="importar"><div class="url-bar"><span class="select"><span class="method" data-method="GET">GET</span></span><span class="var-input"><span class="var-view"><span class="var">{{site}}</span>/importar</span></span><button class="btn" data-kind="primary">Enviar</button></div></form>
+<div class="pane-body"><pre class="code" data-file tabindex="0" aria-label="Arquivo da request"><span><i class="syn-key">name</i>: Importar
+</span><span><i class="syn-key">seq</i>: 5
+</span><span><i class="syn-key">method</i>: GET
+</span><span><i class="syn-key">url</i>: <i class="syn-string">&quot;{{site}}/importar&quot;</i>
+</span><span><i class="syn-key">headers</i>:
+</span><span>- <i class="syn-key">name</i>: Accept
+</span><span>  <i class="syn-key">value</i>: text/html
+</span><span><i class="syn-key">after</i>: |
+</span><span>  rq.test('respondeu 200', () =&gt; rq.response.to.have.status(200));
+</span><span>  rq.test('diz de onde importa', () =&gt; rq.expect(rq.response.text()).to.include('Postman'));
+</span><span><i class="syn-key">examples</i>:
+</span><span>- <i class="syn-key">name</i>: página
+</span><span>  <i class="syn-key">status</i>: 200
+</span><span>  <i class="syn-key">headers</i>:
+</span><span>  - <i class="syn-key">name</i>: Content-Type
+</span><span>    <i class="syn-key">value</i>: text/html; charset=utf-8
+</span><span>  <i class="syn-key">body</i>: |
+</span><span>    &lt;!doctype html&gt;
+</span><span>    &lt;<i class="syn-key">html</i> lang=<i class="syn-string">&quot;pt-BR&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> charset=<i class="syn-string">&quot;utf-8&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;viewport&quot;</i> content=<i class="syn-string">&quot;width=device-width, initial-scale=1&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;robots&quot;</i> content=<i class="syn-string">&quot;noindex&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">title</i>&gt;Importar para o sendbench&lt;/<i class="syn-key">title</i>&gt;
+</span><span>    &lt;<i class="syn-key">link</i> rel=<i class="syn-string">&quot;stylesheet&quot;</i> href=<i class="syn-string">&quot;style.css&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">main</i> class=<i class="syn-string">&quot;answer&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">h1</i>&gt;Traga do Postman ou do Insomnia&lt;/<i class="syn-key">h1</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;Abre coleção e ambiente do Postman v2.1 e coleção do Insomnia v5. Pastas, corpo, autenticação, scripts e exemplos vêm junto.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;O que não dá para converter aparece em uma lista, com o nome da request. Estes são quatro dos 22 avisos de uma coleção de teste:&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">ul</i> class=<i class="syn-string">&quot;results&quot;</i>&gt;
+</span><span>      &lt;<i class="syn-key">li</i> data-result=<i class="syn-string">&quot;warn&quot;</i>&gt;&lt;<i class="syn-key">svg</i> class=<i class="syn-string">&quot;icon&quot;</i> aria-hidden=<i class="syn-string">&quot;true&quot;</i>&gt;&lt;<i class="syn-key">use</i> href=<i class="syn-string">&quot;#i-warning&quot;</i>/&gt;&lt;/<i class="syn-key">svg</i>&gt;&lt;<i class="syn-key">span</i>&gt;Sobras&lt;/<i class="syn-key">span</i>&gt;&lt;<i class="syn-key">p</i> class=<i class="syn-string">&quot;detail&quot;</i>&gt;a descrição não é importada&lt;/<i class="syn-key">p</i>&gt;&lt;/<i class="syn-key">li</i>&gt;
+</span><span>      &lt;<i class="syn-key">li</i> data-result=<i class="syn-string">&quot;warn&quot;</i>&gt;&lt;<i class="syn-key">svg</i> class=<i class="syn-string">&quot;icon&quot;</i> aria-hidden=<i class="syn-string">&quot;true&quot;</i>&gt;&lt;<i class="syn-key">use</i> href=<i class="syn-string">&quot;#i-warning&quot;</i>/&gt;&lt;/<i class="syn-key">svg</i>&gt;&lt;<i class="syn-key">span</i>&gt;Conta&lt;/<i class="syn-key">span</i>&gt;&lt;<i class="syn-key">p</i> class=<i class="syn-string">&quot;detail&quot;</i>&gt;a autenticação oauth2 não é importada&lt;/<i class="syn-key">p</i>&gt;&lt;/<i class="syn-key">li</i>&gt;
+</span><span>      &lt;<i class="syn-key">li</i> data-result=<i class="syn-string">&quot;warn&quot;</i>&gt;&lt;<i class="syn-key">svg</i> class=<i class="syn-string">&quot;icon&quot;</i> aria-hidden=<i class="syn-string">&quot;true&quot;</i>&gt;&lt;<i class="syn-key">use</i> href=<i class="syn-string">&quot;#i-warning&quot;</i>/&gt;&lt;/<i class="syn-key">svg</i>&gt;&lt;<i class="syn-key">span</i>&gt;Conta / Foto&lt;/<i class="syn-key">span</i>&gt;&lt;<i class="syn-key">p</i> class=<i class="syn-string">&quot;detail&quot;</i>&gt;o ajuste <i class="syn-string">&quot;protocolProfileBehavior&quot;</i> não é importado&lt;/<i class="syn-key">p</i>&gt;&lt;/<i class="syn-key">li</i>&gt;
+</span><span>      &lt;<i class="syn-key">li</i> data-result=<i class="syn-string">&quot;warn&quot;</i>&gt;&lt;<i class="syn-key">svg</i> class=<i class="syn-string">&quot;icon&quot;</i> aria-hidden=<i class="syn-string">&quot;true&quot;</i>&gt;&lt;<i class="syn-key">use</i> href=<i class="syn-string">&quot;#i-warning&quot;</i>/&gt;&lt;/<i class="syn-key">svg</i>&gt;&lt;<i class="syn-key">span</i>&gt;Conta / Foto&lt;/<i class="syn-key">span</i>&gt;&lt;<i class="syn-key">p</i> class=<i class="syn-string">&quot;detail&quot;</i>&gt;a variável dinâmica {{$randomFirstName}} não existe&lt;/<i class="syn-key">p</i>&gt;&lt;/<i class="syn-key">li</i>&gt;
+</span><span>    &lt;/<i class="syn-key">ul</i>&gt;
+</span><span>    &lt;<i class="syn-key">figure</i>&gt;
+</span><span>      &lt;<i class="syn-key">a</i> href=<i class="syn-string">&quot;midia/tela-importar.png&quot;</i>&gt;&lt;<i class="syn-key">img</i> src=<i class="syn-string">&quot;midia/tela-importar.png&quot;</i> width=<i class="syn-string">&quot;2560&quot;</i> height=<i class="syn-string">&quot;1536&quot;</i> loading=<i class="syn-string">&quot;lazy&quot;</i> alt=<i class="syn-string">&quot;Relatório de importação com a contagem de pastas, requests e scripts e a lista de avisos&quot;</i>&gt;&lt;/<i class="syn-key">a</i>&gt;
+</span><span>    &lt;/<i class="syn-key">figure</i>&gt;
+</span><span>    &lt;/<i class="syn-key">main</i>&gt;
+</span></pre></div>
+</div>
+<div class="rule"></div>
+<div class="pane response" role="group" aria-label="Resposta">
+<div class="pane-head"><p class="response-summary" role="status"><span class="status">Exemplo salvo no arquivo</span></p></div>
+<div class="pane-body"><article class="answer"><h1>Traga do Postman ou do Insomnia</h1>
+<p>Abre coleção e ambiente do Postman v2.1 e coleção do Insomnia v5. Pastas, corpo, autenticação, scripts e exemplos vêm junto.</p>
+<p>O que não dá para converter aparece em uma lista, com o nome da request. Estes são quatro dos 22 avisos de uma coleção de teste:</p>
+<ul class="results">
+  <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Sobras</span><p class="detail">a descrição não é importada</p></li>
+  <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Conta</span><p class="detail">a autenticação oauth2 não é importada</p></li>
+  <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Conta / Foto</span><p class="detail">o ajuste "protocolProfileBehavior" não é importado</p></li>
+  <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Conta / Foto</span><p class="detail">a variável dinâmica {{$randomFirstName}} não existe</p></li>
+</ul>
+<figure>
+  <a href="midia/tela-importar.png"><img src="midia/tela-importar.png" width="2560" height="1536" loading="lazy" alt="Relatório de importação com a contagem de pastas, requests e scripts e a lista de avisos"></a>
+</figure>
+</article></div>
+</div>
+</section>
+<section class="panes exchange" id="instalar" aria-label="Instalar">
+<div class="pane request" role="group" aria-label="Request">
+<form class="pane-head url-head" action="instalar"><div class="url-bar"><span class="select"><span class="method" data-method="GET">GET</span></span><span class="var-input"><span class="var-view"><span class="var">{{site}}</span>/instalar</span></span><button class="btn" data-kind="primary">Enviar</button></div></form>
+<div class="pane-body"><pre class="code" data-file tabindex="0" aria-label="Arquivo da request"><span><i class="syn-key">name</i>: Instalar
+</span><span><i class="syn-key">seq</i>: 6
+</span><span><i class="syn-key">method</i>: GET
+</span><span><i class="syn-key">url</i>: <i class="syn-string">&quot;{{site}}/instalar&quot;</i>
+</span><span><i class="syn-key">headers</i>:
+</span><span>- <i class="syn-key">name</i>: Accept
+</span><span>  <i class="syn-key">value</i>: text/html
+</span><span><i class="syn-key">after</i>: |
+</span><span>  rq.test('respondeu 200', () =&gt; rq.response.to.have.status(200));
+</span><span>  rq.test('traz o comando de compilar', () =&gt; rq.expect(rq.response.text()).to.include('cargo build'));
+</span><span><i class="syn-key">examples</i>:
+</span><span>- <i class="syn-key">name</i>: página
+</span><span>  <i class="syn-key">status</i>: 200
+</span><span>  <i class="syn-key">headers</i>:
+</span><span>  - <i class="syn-key">name</i>: Content-Type
+</span><span>    <i class="syn-key">value</i>: text/html; charset=utf-8
+</span><span>  <i class="syn-key">body</i>: |
+</span><span>    &lt;!doctype html&gt;
+</span><span>    &lt;<i class="syn-key">html</i> lang=<i class="syn-string">&quot;pt-BR&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> charset=<i class="syn-string">&quot;utf-8&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;viewport&quot;</i> content=<i class="syn-string">&quot;width=device-width, initial-scale=1&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">meta</i> name=<i class="syn-string">&quot;robots&quot;</i> content=<i class="syn-string">&quot;noindex&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">title</i>&gt;Instalar o sendbench&lt;/<i class="syn-key">title</i>&gt;
+</span><span>    &lt;<i class="syn-key">link</i> rel=<i class="syn-string">&quot;stylesheet&quot;</i> href=<i class="syn-string">&quot;style.css&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">main</i> class=<i class="syn-string">&quot;answer&quot;</i>&gt;
+</span><span>    &lt;<i class="syn-key">h1</i>&gt;Compile e abra uma pasta&lt;/<i class="syn-key">h1</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;Você precisa de um macOS 13 ou mais novo com as ferramentas do Xcode, do &lt;<i class="syn-key">a</i> href=<i class="syn-string">&quot;https://rustup.rs&quot;</i>&gt;Rust&lt;/<i class="syn-key">a</i>&gt; 1.95 e do &lt;<i class="syn-key">a</i> href=<i class="syn-string">&quot;https://nodejs.org&quot;</i>&gt;Node&lt;/<i class="syn-key">a</i>&gt; 24.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">pre</i> tabindex=<i class="syn-string">&quot;0&quot;</i> data-copy aria-label=<i class="syn-string">&quot;Comandos para instalar&quot;</i>&gt;git clone https://github.com/edsuuu/sendbench.git
+</span><span>    cd sendbench
+</span><span>    npm --prefix app ci
+</span><span>    npm --prefix app run tauri build -- --debug --no-bundle
+</span><span>    cargo build -p sendbench-cli&lt;/<i class="syn-key">pre</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;O aplicativo fica em &lt;<i class="syn-key">code</i>&gt;target/debug/sendbench-app&lt;/<i class="syn-key">code</i>&gt; e o comando em &lt;<i class="syn-key">code</i>&gt;target/debug/sendbench&lt;/<i class="syn-key">code</i>&gt;.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">h2</i>&gt;Primeira request&lt;/<i class="syn-key">h2</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;A pasta &lt;<i class="syn-key">code</i>&gt;examples/demo&lt;/<i class="syn-key">code</i>&gt; conversa com o mock dela mesma. Ligue o mock, abra a pasta no aplicativo e envie Listar usuários.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;<i class="syn-key">pre</i> tabindex=<i class="syn-string">&quot;0&quot;</i> data-copy aria-label=<i class="syn-string">&quot;Comando para ligar o mock&quot;</i>&gt;target/debug/sendbench mock examples/demo&lt;/<i class="syn-key">pre</i>&gt;
+</span><span>    &lt;<i class="syn-key">p</i>&gt;Antes de adotar, leia os &lt;<i class="syn-key">a</i> href=<i class="syn-string">&quot;https://github.com/edsuuu/sendbench#limites-conhecidos&quot;</i>&gt;limites conhecidos&lt;/<i class="syn-key">a</i>&gt;. Para ajudar, comece pelas &lt;<i class="syn-key">a</i> href=<i class="syn-string">&quot;https://github.com/edsuuu/sendbench/blob/main/docs/primeiras-tarefas.md&quot;</i>&gt;primeiras tarefas&lt;/<i class="syn-key">a</i>&gt;.&lt;/<i class="syn-key">p</i>&gt;
+</span><span>    &lt;/<i class="syn-key">main</i>&gt;
+</span></pre></div>
+</div>
+<div class="rule"></div>
+<div class="pane response" role="group" aria-label="Resposta">
+<div class="pane-head"><p class="response-summary" role="status"><span class="status">Exemplo salvo no arquivo</span></p></div>
+<div class="pane-body"><article class="answer"><h1>Compile e abra uma pasta</h1>
+<p>Você precisa de um macOS 13 ou mais novo com as ferramentas do Xcode, do <a href="https://rustup.rs">Rust</a> 1.95 e do <a href="https://nodejs.org">Node</a> 24.</p>
+<pre tabindex="0" data-copy aria-label="Comandos para instalar">git clone https://github.com/edsuuu/sendbench.git
+cd sendbench
+npm --prefix app ci
+npm --prefix app run tauri build -- --debug --no-bundle
+cargo build -p sendbench-cli</pre>
+<p>O aplicativo fica em <code>target/debug/sendbench-app</code> e o comando em <code>target/debug/sendbench</code>.</p>
+<h2>Primeira request</h2>
+<p>A pasta <code>examples/demo</code> conversa com o mock dela mesma. Ligue o mock, abra a pasta no aplicativo e envie Listar usuários.</p>
+<pre tabindex="0" data-copy aria-label="Comando para ligar o mock">target/debug/sendbench mock examples/demo</pre>
+<p>Antes de adotar, leia os <a href="https://github.com/edsuuu/sendbench#limites-conhecidos">limites conhecidos</a>. Para ajudar, comece pelas <a href="https://github.com/edsuuu/sendbench/blob/main/docs/primeiras-tarefas.md">primeiras tarefas</a>.</p>
+</article></div>
+</div>
+</section>
+<!-- /collection -->
+      <section class="panel" aria-label="Testes" hidden></section>
+    </main>
+  </div>
+  <footer class="statusbar">
+    <label class="theme" data-script hidden><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg><span class="visually-hidden">Tema</span><span class="select" data-kind="quiet"><select><option value="dark">Tema escuro</option><option value="light">Tema claro</option><option value="system">Tema do sistema</option></select><svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></span></label>
+    <span class="mock-state" hidden><svg class="icon" aria-hidden="true"><use href="#i-mock"/></svg>Mock ligado nesta página</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/edsuuu/sendbench#limites-conhecidos">Limites conhecidos</a>
+    <a href="https://github.com/edsuuu/sendbench/blob/main/SECURITY.md">Segurança</a>
+    <a href="https://github.com/edsuuu/sendbench/issues">Relatar um problema</a>
+    <a href="https://github.com/edsuuu/sendbench/blob/main/LICENSE">Licença Apache-2.0</a>
+  </footer>
+</div>
 </body>
 </html>

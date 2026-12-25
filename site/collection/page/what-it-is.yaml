@@ -1,0 +1,49 @@
+name: O que é
+seq: 1
+method: GET
+url: "{{site}}/o-que-e"
+headers:
+- name: Accept
+  value: text/html
+after: |
+  rq.test('respondeu 200', () => rq.response.to.have.status(200));
+  rq.test('diz onde ficam as requests', () => rq.expect(rq.response.text()).to.include('dentro do Git'));
+examples:
+- name: página
+  status: 200
+  headers:
+  - name: Content-Type
+    value: text/html; charset=utf-8
+  body: |
+    <!doctype html>
+    <html lang="pt-BR">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>O que é o sendbench</title>
+    <link rel="stylesheet" href="style.css">
+    <main class="answer">
+    <h1>Sua bancada de requests, dentro do Git.</h1>
+    <p>sendbench é um app de desktop para montar, enviar e testar chamadas de API. Cada request é um arquivo YAML na pasta do projeto. Sem conta e sem nuvem.</p>
+    <p>Esta página também é uma coleção. Cada item da lista é um arquivo, e o texto que você está lendo é a resposta dele. Mude a request e envie de novo.</p>
+    <p class="actions">
+      <a class="btn" data-kind="primary" href="./#instalar">Como instalar</a>
+      <a class="btn" href="https://github.com/edsuuu/sendbench">Ver o código</a>
+    </p>
+    <figure>
+      <video controls preload="metadata" playsinline width="1920" height="1152" poster="midia/tela-colecao.png" aria-label="Vídeo do app: ligar o mock, enviar, filtrar a resposta, completar uma variável, ver o histórico, rodar os testes e importar">
+        <source src="midia/demo.mp4" type="video/mp4">
+      </video>
+      <figcaption>O app em uso, com a coleção de exemplo. São 39 segundos, sem som.</figcaption>
+    </figure>
+    <h2>Variáveis e funções</h2>
+    <p>Digite <code>{{</code> em qualquer campo para escolher uma variável do ambiente ou uma função.</p>
+    <figure>
+      <a href="midia/tela-variaveis.png"><img src="midia/tela-variaveis.png" width="2560" height="1536" loading="lazy" alt="Lista de variáveis e funções aberta no corpo da request"></a>
+    </figure>
+    <h2>Resposta inteira à vista</h2>
+    <p>Status, tempo, tamanho, headers e corpo. O filtro embaixo da resposta aceita JSONPath.</p>
+    <figure>
+      <a href="midia/tela-filtro.png"><img src="midia/tela-filtro.png" width="2560" height="1536" loading="lazy" alt="Resposta filtrada por JSONPath, com dois nomes encontrados"></a>
+    </figure>
+    </main>

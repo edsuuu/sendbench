@@ -1,0 +1,43 @@
+name: Mock
+seq: 4
+method: GET
+url: "{{site}}/mock"
+headers:
+- name: Accept
+  value: text/html
+after: |
+  rq.test('respondeu 200', () => rq.response.to.have.status(200));
+  rq.test('mostra o exemplo salvo', () => rq.expect(rq.response.text()).to.include('examples:'));
+examples:
+- name: página
+  status: 200
+  headers:
+  - name: Content-Type
+    value: text/html; charset=utf-8
+  body: |
+    <!doctype html>
+    <html lang="pt-BR">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Mock no sendbench</title>
+    <link rel="stylesheet" href="style.css">
+    <main class="answer">
+    <h1>O exemplo salvo vira servidor</h1>
+    <p>Quem faz o front trabalha antes de o back ficar pronto. O mock responde com os exemplos da coleção e só atende no seu computador.</p>
+    <pre tabindex="0" aria-label="Exemplo salvo em usuarios/criar.yaml">examples:
+    - name: criado
+      status: 201
+      headers:
+      - name: Content-Type
+        value: application/json
+      body: |
+        { "id": 3, "nome": "Ana" }</pre>
+    <pre tabindex="0" aria-label="Uso no terminal">$ sendbench mock examples/demo
+    $ curl -X POST http://127.0.0.1:4010/usuarios
+    { "id": 3, "nome": "Ana" }</pre>
+    <p>Esta página faz igual: ligue em Mock, no alto, e as respostas passam a vir do exemplo salvo em cada arquivo, sem usar a rede.</p>
+    <figure>
+      <a href="midia/tela-mock.png"><img src="midia/tela-mock.png" width="2560" height="1536" loading="lazy" alt="Mock ligado, com as rotas que têm exemplo e cada acesso recebido"></a>
+    </figure>
+    </main>

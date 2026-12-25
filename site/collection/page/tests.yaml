@@ -1,0 +1,47 @@
+name: Testes
+seq: 2
+method: GET
+url: "{{site}}/testes"
+headers:
+- name: Accept
+  value: text/html
+after: |
+  rq.test('respondeu 200', () => rq.response.to.have.status(200));
+  rq.test('mostra o que falhou', () => rq.expect(rq.response.text()).to.include('to equal'));
+examples:
+- name: página
+  status: 200
+  headers:
+  - name: Content-Type
+    value: text/html; charset=utf-8
+  body: |
+    <!doctype html>
+    <html lang="pt-BR">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Testes no sendbench</title>
+    <link rel="stylesheet" href="style.css">
+    <main class="answer">
+    <h1>O teste fica junto da request</h1>
+    <p>Escreva em JavaScript com <code>rq.test</code> e <code>rq.expect</code>. Os nomes <code>pm</code> e <code>insomnia</code> também funcionam. O script roda isolado: sem rede, sem arquivos, até 5&nbsp;segundos e 32&nbsp;MB.</p>
+    <pre tabindex="0" aria-label="Trecho do arquivo da request Perfil">name: Perfil
+    method: GET
+    url: "{{base}}/perfil"
+    auth:
+      type: bearer
+      token: "{{token}}"
+    after: |
+      rq.test('é o perfil da Ana', () =&gt;
+        rq.expect(rq.response.json().nome).to.equal('Ana'));</pre>
+    <p>Se a API devolver outro nome, o teste diz o que veio e o que era esperado.</p>
+    <ul class="results">
+      <li data-result="pass"><svg class="icon" aria-hidden="true"><use href="#i-pass"/></svg><span>respondeu 200</span><span class="metric">passou</span></li>
+      <li data-result="fail"><svg class="icon" aria-hidden="true"><use href="#i-fail"/></svg><span>é o perfil da Ana</span><span class="metric">falhou</span><p class="detail">expected 'Davi' to equal 'Ana'</p></li>
+    </ul>
+    <h2>A coleção inteira de uma vez</h2>
+    <p>As requests rodam em ordem e o resultado sai por teste. Para rodar os testes desta página, abra Testes no alto.</p>
+    <figure>
+      <a href="midia/tela-testes.png"><img src="midia/tela-testes.png" width="2560" height="1536" loading="lazy" alt="Lista de testes com um resultado por linha: 14 de 14 passaram"></a>
+    </figure>
+    </main>
