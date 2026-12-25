@@ -411,3 +411,14 @@ O dono viu projetos com o mesmo desenho e só a cor trocada: título grande, par
 
 - **Prova em cinza.** A primeira dobra em 1440 x 900, reduzida e sem cor, foi posta ao lado do quadro dos projetos parecidos. Não repete nenhum: não há título de abertura, botão no canto nem janela solta.
 - **A conferência de tela mede a letra em trecho de até 16 px.** O WebKit conta o espaço no fim da linha quebrada, e o meio do trecho caía no vazio.
+
+Depois da revisão:
+
+| Decisão | Opções | Escolha e motivo |
+|---|---|---|
+| Alvo no celular | 24 px em toda largura; 44 px abaixo de 700 | **44 px abaixo de 700 px**, cobrado pela conferência de tela. A etiqueta do método continua com 24 px à vista: uma borda transparente de 10 px completa o toque, sem mudar a marcação |
+| Link no meio de frase | 44 px; 25 px | **25 px**, a única exceção. Mais alto, ele cobriria as linhas vizinhas |
+| Armazenamento bloqueado | Parar; seguir sem guardar | **Seguir sem guardar.** A página abre no escuro, o tema troca e a escolha dura até fechar a aba |
+| **Rodar** e um **Enviar** no meio dele | Descartar o envio do **Rodar**; contar o que ele mediu | **Contar o que ele mediu.** Cada envio devolve o próprio resultado. A tela da request mostra o envio mais novo |
+| Ícone na resposta aberta sozinha | Pôr os símbolos no exemplo da request; esconder | **Esconder.** O resultado já está escrito na linha, e o exemplo continua curto |
+| Foco no seletor de método | Contorno roxo; anel branco dentro da etiqueta | **Anel branco.** O roxo sumia em cima da etiqueta roxa do GET |

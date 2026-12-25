@@ -207,3 +207,23 @@ Não testado:
 - A página publicada no GitHub Pages, com os headers e o tempo de lá.
 - Celular de verdade e leitor de tela.
 - A janela do app: nada mudou nela.
+
+### Depois da revisão
+
+Conferido em 2026-12-25, no mesmo ambiente.
+
+| Comando | Resultado |
+|---|---|
+| `npx playwright test --workers=1`, página e app | 150 casos nos três navegadores, saída 0 |
+| `npm --prefix app run check` | 0 erro, 0 aviso |
+
+Defeitos corrigidos. Cada um tem um caso que falhou antes da correção e passou depois:
+
+- No celular, o seletor de método e o campo da URL tinham 24 e 27 px de altura de toque. A conferência agora cobra 44 px abaixo de 700 px e achou mais três alvos menores: a marca do alto, **Mock** em 320 px e os botões da resposta aberta sozinha.
+- Com o armazenamento bloqueado, ou com um endereço terminado em `#%`, a página parava no meio da montagem.
+- **Rodar** contava como aprovada uma request que outro envio tinha interrompido.
+- **Testes** e **Importar** abertas sozinhas, sem JavaScript, deixavam vazia a coluna dos ícones. A conferência agora acusa ícone sem símbolo e percorre as seis respostas sozinhas.
+
+O anel de foco do seletor de método foi trocado e olhado em 375 e 1440 px, no tema claro. Os prints de 320 e 375 px foram gravados de novo.
+
+Não testado: celular de verdade, leitor de tela, a página publicada e a janela do app.
