@@ -7,6 +7,7 @@
 <link rel="icon" href="../app/src-tauri/icons/icon.svg">
 <link rel="stylesheet" href="../app/src/styles/tokens.css">
 <link rel="stylesheet" href="../app/src/styles/base.css">
+<link rel="stylesheet" href="../site/style.css">
 <style>
 @font-face { font-family: Recursive; src: url('../site/fonts/recursive.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
 html { scroll-padding-top: 64px; }
@@ -16,11 +17,10 @@ body { font-size: var(--size-3); }
 .doc-top a:hover { color: var(--text-0); text-decoration: underline; }
 .doc-top nav { display: flex; flex: 1; gap: var(--space-4); min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .doc { max-width: 1312px; margin: 0 auto; padding: 0 var(--space-4) 96px; }
-.doc h1 { max-width: 16ch; margin: 56px 0 var(--space-4); font: 780 clamp(40px, 7vw, 84px) / 1.04 Recursive, var(--font-ui); letter-spacing: -.035em; text-wrap: balance; }
-.doc h1 span { font-variation-settings: 'MONO' 1; letter-spacing: -.07em; }
+.doc > h1 { margin: 40px 0 var(--space-3); font: 700 30px / 1.15 Recursive, var(--font-ui); letter-spacing: -.02em; }
 .doc > p { max-width: 68ch; margin: 0 0 var(--space-5); color: var(--text-1); }
 .part { margin-top: 88px; }
-.part > h2 { margin: 0 0 var(--space-2); font: 720 32px / 1.1 Recursive, var(--font-ui); letter-spacing: -.02em; }
+.part > h2 { margin: 0 0 var(--space-2); font: 700 24px / 1.2 Recursive, var(--font-ui); letter-spacing: -.02em; }
 .part > p { max-width: 68ch; margin: 0 0 var(--space-4); color: var(--text-1); }
 .spec { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--space-3) 40px; padding: 28px 0; border-top: 1px solid var(--bg-3); }
 .spec > div:first-child > h3 { margin: 0 0 var(--space-1); font-size: var(--size-4); }
@@ -70,7 +70,7 @@ body { font-size: var(--size-3); }
 <header class="doc-top">
   <strong>sendbench</strong>
   <nav aria-label="Seções">
-    <a href="#janela">Janela</a><a href="#tokens">Tokens</a><a href="#controles">Controles</a><a href="#colecao">Coleção</a><a href="#request">Request</a><a href="#resposta">Resposta</a><a href="#dialogos">Diálogos</a><a href="#automacao">Rodar, mock e importar</a><a href="#movimento">Movimento</a>
+    <a href="#janela">Janela</a><a href="#tokens">Tokens</a><a href="#controles">Controles</a><a href="#colecao">Coleção</a><a href="#request">Request</a><a href="#resposta">Resposta</a><a href="#dialogos">Diálogos</a><a href="#automacao">Rodar, mock e importar</a><a href="#pagina">Página</a><a href="#movimento">Movimento</a>
   </nav>
   <label class="check">Tema
     <span class="select"><select id="theme"><option value="">Do sistema</option><option value="dark">Escuro</option><option value="light">Claro</option></select><svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></span>
@@ -78,8 +78,8 @@ body { font-size: var(--size-3); }
 </header>
 
 <main class="doc">
-  <h1>Design system do <span>sendbench</span></h1>
-  <p>Base visual do app e da página do sendbench. Todo valor sai de <code>app/src/styles/tokens.css</code> e todo componente de <code>app/src/styles/base.css</code>; esta página só mostra os dois funcionando. A tela do app usa as mesmas classes.</p>
+  <h1>Design system do sendbench</h1>
+  <p>Base visual do app e da página do sendbench. Todo valor sai de <code>app/src/styles/tokens.css</code> e todo componente de <code>app/src/styles/base.css</code>; esta página só mostra os dois funcionando. A tela do app usa as mesmas classes. O que é só da página do projeto está em <code>site/style.css</code>.</p>
 
   <section id="janela">
     <h2 class="visually-hidden">Janela completa</h2>
@@ -111,14 +111,15 @@ body { font-size: var(--size-3); }
       <div class="demo"><div style="overflow-x:auto"><table class="swatches" id="colors"><thead><tr><th scope="col">Token</th><th scope="col">Escuro</th><th scope="col">Claro</th><th scope="col">Uso</th></tr></thead><tbody></tbody></table></div></div>
     </div>
     <div class="spec">
-      <div><h3>Tipografia</h3><p>No app, a fonte do sistema, como todo app nativo. Código em Menlo, ou na mono do sistema. A Recursive fica na assinatura e nos títulos da página do projeto.</p></div>
+      <div><h3>Tipografia</h3><p>No app, a fonte do sistema, como todo app nativo. Código em Menlo, ou na mono do sistema. No app a Recursive fica só na assinatura. Na página do projeto ela é a fonte da interface e do texto, com o eixo mono só em código.</p></div>
       <div class="demo">
         <div class="type-row"><code>--size-4 19</code><span style="font-size:var(--size-4);font-weight:600">Editar ambientes</span></div>
         <div class="type-row"><code>--size-3 15</code><span style="font-size:var(--size-3);font-weight:600">API da loja</span></div>
         <div class="type-row"><code>--size-2 13</code><span style="font-size:var(--size-2)">Criar usuário, base da interface</span></div>
         <div class="type-row"><code>--size-1 11</code><span style="font:var(--size-1) var(--font-mono)">{"id": 1, "nome": "Ana"} 0O 1lI</span></div>
         <div class="type-row"><code>--size-0 10</code><span class="method" data-method="PATCH">PATCH</span></div>
-        <div class="type-row"><code>Recursive 780</code><span style="font:780 40px/1.1 Recursive;letter-spacing:-.03em">Sua bancada</span></div>
+        <div class="type-row"><code>Recursive 700, 30</code><span style="font:700 30px/1.15 Recursive;letter-spacing:-.02em">O teste fica junto da request</span></div>
+        <div class="type-row"><code>Recursive 400, 16</code><span style="font:400 16px/1.6 Recursive">O texto da seção é o corpo da resposta.</span></div>
       </div>
     </div>
     <div class="spec">
@@ -350,6 +351,36 @@ body { font-size: var(--size-3); }
     </div>
   </section>
 
+  <section class="part" id="pagina">
+    <h2>Página do projeto</h2>
+    <p>A página é o próprio cliente. A lista à esquerda é o menu, cada request é uma seção e a resposta é o texto dela. As requests ficam em <code>site/collection/</code>, uma coleção de verdade: <code>sendbench run site/collection</code> roda os testes dela. O resto das peças é o do app, mostrado acima.</p>
+    <div class="spec">
+      <div><h3>Largura</h3><p>De 1000 px para cima, três painéis, e cada um rola por dentro. De 700 a 999 px, a lista e a resposta, com o arquivo numa aba. Abaixo de 700 px, uma coluna: a lista vira seletor, a URL fica presa embaixo dele e a página rola inteira.</p></div>
+      <div class="demo"><div class="client frame"><span class="select" style="display:flex"><select aria-label="Request aberta" style="height:44px;border:0;font-size:16px;font-weight:600"><option>GET O que é</option><option>GET Testes</option></select><svg class="icon" aria-hidden="true"><use href="#i-caret-down"/></svg></span></div></div>
+    </div>
+    <div class="spec">
+      <div><h3>Corpo da resposta</h3><p><code>.answer</code>. Título de 30 px, 26 no celular, e texto de 16 px em até 64 letras por linha. Comando e saída ficam em <code>pre</code>, que rola sozinho.</p></div>
+      <div class="demo"><div class="client frame"><article class="answer"><h3 style="margin:0;color:var(--text-0);font-size:30px;line-height:1.15;letter-spacing:-.02em">O exemplo salvo vira servidor</h3><p>O mock responde com os exemplos da coleção e só atende no seu computador.</p><pre tabindex="0" aria-label="Uso no terminal">$ sendbench mock examples/demo</pre><p class="actions"><button class="btn" data-kind="primary" type="button">Como instalar</button> <button class="btn" type="button">Ver o código</button></p></article></div></div>
+    </div>
+    <div class="spec">
+      <div><h3>Código de saída</h3><p><code>.exits</code>. O número leva a cor do resultado, e o texto ao lado diz o mesmo.</p></div>
+      <div class="demo"><div class="client"><dl class="exits" style="margin:0"><dt data-tone="ok">0</dt><dd>Tudo rodou e passou.</dd><dt data-tone="err">1</dt><dd>Um teste falhou ou uma request deu erro.</dd><dt data-tone="warn">2</dt><dd>A coleção tem um problema.</dd></dl></div></div>
+    </div>
+    <div class="spec">
+      <div><h3>Régua</h3><p>Ao enviar, a marca anda do zero até o tempo medido e para. A escala se ajusta à resposta e a velocidade é sempre a mesma, 700 ms para a régua inteira, em <code>linear</code>. Com menos movimento, a marca já aparece no lugar.</p><button class="btn" data-ruler>Repetir</button></div>
+      <div class="demo"><div class="client frame"><div class="pane-head"><p class="response-summary"><span class="tag" data-family="2"><strong>200</strong> OK</span><span class="tag">17 ms</span><span class="tag">1,9 KB</span></p></div><div class="ruler" aria-hidden="true" style="border-bottom:0"><div><span>0</span><span>4</span><span>8</span><span>12</span><span>16</span><span>20 ms</span><b style="--at:.85" id="ruler"></b></div></div></div></div>
+    </div>
+    <div class="spec">
+      <div><h3>Estados da resposta</h3><p>Sem JavaScript aparece o exemplo salvo. Falha de rede diz como resolver e oferece o mock, que responde sem rede.</p></div>
+      <div class="demo client pair">
+        <div class="frame"><div class="pane-head"><p class="response-summary"><span class="status">Exemplo salvo no arquivo</span></p></div></div>
+        <div class="frame" style="position:relative"><div class="progress"></div><div class="pane-head"><p class="response-summary"><span class="status">Enviando</span></p></div></div>
+        <div class="frame"><div class="pane-head"><p class="response-summary"><span class="status">Não enviada</span></p></div><div class="banner" data-tone="err"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><p>Falta o valor de base. O ambiente desta página só tem a variável site. Nada foi enviado.</p></div></div>
+        <div class="frame"><div class="pane-head"><p class="response-summary"><span class="status">Sem resposta</span></p></div><div class="banner" data-tone="err"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><p>Este aparelho está sem internet. Conecte e envie de novo.</p><button class="btn" type="button">Usar o mock</button></div></div>
+      </div>
+    </div>
+  </section>
+
   <section class="part" id="movimento">
     <h2>Movimento</h2>
     <p>Só quando algo muda de estado. Ação de teclado, troca de aba e chegada da resposta são instantâneas. Com <code>prefers-reduced-motion</code>, as durações viram 0 e a barra de espera fica parada.</p>
@@ -523,6 +554,9 @@ document.addEventListener('click', (event) => {
     const box = $('#replay');
     box.innerHTML = box.innerHTML;
   }
+  if (target.matches('[data-ruler]') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('#ruler').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(.85)' }], { duration: 700 * 0.85, easing: 'linear' });
+  }
   if (target.matches('[data-step]')) {
     const meter = $('#step').parentElement;
     const next = (Number(meter.getAttribute('aria-valuenow')) % 4) + 1;
@@ -611,7 +645,7 @@ function setTheme(theme) {
   $('#theme').value = theme;
 }
 
-$$('.spec').filter((spec) => spec.closest('#controles, #colecao, #request, #resposta, #dialogos, #automacao')).forEach((spec) => {
+$$('.spec').filter((spec) => spec.closest('#controles, #colecao, #request, #resposta, #dialogos, #automacao, #pagina')).forEach((spec) => {
   const details = document.createElement('details');
   details.className = 'source';
   details.innerHTML = '<summary>HTML</summary><pre tabindex="0"></pre>';

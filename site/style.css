@@ -142,6 +142,10 @@
   color: var(--ok);
 }
 
+.client .url-bar select.method {
+  width: calc(var(--chars, 6) * 1.2ch + 34px);
+}
+
 /* Régua do tempo da resposta */
 
 .ruler {
@@ -374,18 +378,18 @@ main.answer {
 
 /* Sem JavaScript, as requests ficam uma embaixo da outra e a página rola inteira */
 
-:root:not([data-live]) :is(.workspace, .panes, .pane-body) {
+:root:not([data-live]) .client :is(.workspace, .panes, .pane-body) {
   height: auto;
   overflow: visible;
 }
 
-:root:not([data-live]) .sidebar {
+:root:not([data-live]) .client .sidebar {
   position: sticky;
   top: 0;
   align-self: start;
 }
 
-:root:not([data-live]) .workspace {
+:root:not([data-live]) .client .workspace {
   background: linear-gradient(var(--bg-0), var(--bg-0)) 0 0 / var(--sidebar-width) 100% no-repeat;
 }
 
@@ -513,11 +517,11 @@ main.answer {
     display: none;
   }
 
-  :root:not([data-live]) .workspace {
+  :root:not([data-live]) .client .workspace {
     background: none;
   }
 
-  :root:not([data-live]) .sidebar {
+  :root:not([data-live]) .client .sidebar {
     position: static;
   }
 
@@ -556,7 +560,7 @@ main.answer {
     height: auto;
   }
 
-  :root:not([data-live]) .panes {
+  :root:not([data-live]) .client .panes {
     display: grid;
   }
 
