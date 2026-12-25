@@ -227,3 +227,14 @@ Defeitos corrigidos. Cada um tem um caso que falhou antes da correção e passou
 O anel de foco do seletor de método foi trocado e olhado em 375 e 1440 px, no tema claro. Os prints de 320 e 375 px foram gravados de novo.
 
 Não testado: celular de verdade, leitor de tela, a página publicada e a janela do app.
+
+### Falha no Linux do GitHub
+
+Conferido em 2026-12-25, no macOS. No Linux, os doze casos do app em 900 px falharam com `covered: button "Auth, preenchido" by div.splitter`. Era a medida do teste, e não a tela: o motivo está em `docs/decisoes.md`.
+
+- **Reproduzido** numa cópia com Verdana no lugar da fonte do sistema: o caso do app em 900 px, tema claro e sem movimento, falhou nos três navegadores com a mesma mensagem.
+- **Caso novo**, `inspector reads a scrolled tab beside the splitter`: falhou com a medida antiga e passou com a nova, nos três navegadores e com a fonte do Mac. Ele também alarga o divisor até cobrir o nome e exige a acusação.
+- **Na cópia com Verdana**, depois da correção: os quatro casos do app em 900 px passaram nos três navegadores, e as abas da request ficaram sem acusação em cada pixel da rolagem.
+- `npx playwright test`: 153 casos, saída 0. `npm --prefix app run check`: 0 erro, 0 aviso.
+
+Não testado: a rodada no Linux do GitHub.

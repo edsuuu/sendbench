@@ -8,6 +8,7 @@ interface Box {
 interface Piece extends Box {
   owner: Element;
   text?: Text;
+  hasEndSpace?: boolean;
   isWhole: boolean;
 }
 
@@ -145,6 +146,7 @@ export class Inspector {
       range.selectNodeContents(text);
       const rects = [...range.getClientRects()].filter(({ width, height }) => width >= 1 && height >= 1);
       if (rects.length > 1) this.checkWords(text, range);
+      const hasEndSpace = rects.length > 1 || /\s$/.test(text.data);
       const holder = this.ancestors(owner).find((each) => !['inline', 'contents'].includes(getComputedStyle(each).display))!;
       const edge = holder.getBoundingClientRect();
       for (const rect of rects) {
@@ -153,7 +155,7 @@ export class Inspector {
         if (isCut && !owner.closest('.var-view')?.parentElement!.matches(':focus-within')) this.problems.add(`cut text: ${this.name(owner)}`);
         const isLeaking = edge.width > 0 && (rect.left < edge.left - 1 || rect.right > edge.right + 1);
         if (isLeaking && !isScrollable && getComputedStyle(holder).overflowX === 'visible') this.problems.add(`text leaks from its box: ${this.name(owner)}`);
-        if (this.isReadable(part)) this.lines.push({ owner, text, isWhole: true, ...part });
+        if (this.isReadable(part)) this.lines.push({ owner, text, hasEndSpace, isWhole: true, ...part });
       }
     }
   }
@@ -200,7 +202,8 @@ export class Inspector {
       isEnd = moved + 1 < offset || moved + clientHeight >= scrollHeight - 1;
       pending = pending.filter((piece) => {
         // Em trecho de uma letra, o meio pode cair no espaço do fim da linha, que o WebKit mede e não acerta.
-        const isShort = piece.text && piece.right - piece.left < 16;
+        // Sem esse espaço vale o meio: na borda de uma lista rolada, a ponta fica sob os 4 px do divisor.
+        const isShort = piece.hasEndSpace && piece.right - piece.left < 16;
         const x = isShort ? piece.left + 3 : (piece.left + piece.right) / 2;
         const y = (piece.top + piece.bottom) / 2 - moved;
         if ((y < 25 && moved > 0) || (y > clientHeight - 25 && !isEnd)) return true;

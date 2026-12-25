@@ -687,3 +687,31 @@ test('inspector fails a broken page', async ({ page }) => {
   await page.locator('.exchange:not([hidden]) .answer').evaluate((element) => element.insertAdjacentHTML('beforeend', '<img src="missing.png" alt="">'));
   expect((await inspect()).join('\n')).toContain('broken image: missing.png');
 });
+
+// A fonte muda onde a rolagem para. Aqui ela para sempre nos dois piores pontos, ao lado dos 4 px do divisor.
+test('inspector reads a scrolled tab beside the splitter', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 900, height: 560 });
+  await page.addInitScript(installIpc, answers);
+  await page.goto(APP);
+  const visit = new Visit(page, true);
+  await visit.click('Abrir pasta');
+  await visit.click(/Criar pedido/, 'treeitem');
+  const tabs = page.getByRole('tablist', { name: 'Request', exact: true });
+  const scroll = (part: 'name' | 'count') =>
+    tabs.evaluate((list, wanted) => {
+      const text = document.createRange();
+      text.selectNodeContents(wanted === 'name' ? list.querySelector('[role=tab]')!.firstChild! : list.querySelector('.count')!);
+      const { left, right } = text.getBoundingClientRect();
+      const target = list.scrollLeft + (wanted === 'name' ? right - 12 : left) - list.getBoundingClientRect().left;
+      list.scrollLeft = target;
+      return Math.abs(list.scrollLeft - target);
+    }, part);
+
+  expect(await scroll('count')).toBeLessThan(1);
+  await visit.check('app tab count at the edge');
+  expect(await scroll('name')).toBeLessThan(1);
+  await visit.check('app tab name cut by the scroll');
+  await page.addStyleTag({ content: '.splitter::after { inset: 0 -8px }' });
+  expect(await page.evaluate<string[]>(`new (${Inspector})().run(true)`)).toContainEqual(expect.stringMatching(/^covered: button "Parâmetros.*by div.splitter/));
+});
