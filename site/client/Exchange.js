@@ -53,32 +53,34 @@ export class Exchange {
     return this.#state !== 'idle';
   }
 
-  get outcome() {
-    return { name: this.file.name, status: this.#response?.status, time: this.#response?.time, problem: this.#problem, tests: this.tests };
-  }
-
   // Aberta pela lista, a resposta já aparece; pelo Enviar, ela espera a régua chegar.
+  // Devolve o que este envio mediu, mesmo que outro mais novo já ocupe a tela.
   async send(isOpening = false) {
     const count = (this.#sendCount += 1);
+    const { name, after } = this.file;
     const missing = this.sender.missing(this.file);
     this.#response = null;
     this.tests = [];
     if (missing.length) {
-      this.#show('unsent', `Falta o valor de ${missing.join(', ')}. O ambiente desta página só tem a variável site. Nada foi enviado.`);
-      return;
+      const problem = `Falta o valor de ${missing.join(', ')}. O ambiente desta página só tem a variável site. Nada foi enviado.`;
+      this.#show('unsent', problem);
+      return { name, problem, tests: [] };
     }
     this.#show(isOpening ? 'opening' : 'sending');
     try {
       const response = await this.sender.send(this.file);
-      if (count !== this.#sendCount) return;
+      const result = { name, status: response.status, time: response.time, problem: '', tests: ScriptRunner.run(after, response) };
+      if (count !== this.#sendCount) return result;
       const run = this.#runRuler(response.time);
       if (!isOpening) await run;
-      if (count !== this.#sendCount) return;
+      if (count !== this.#sendCount) return result;
       this.#response = response;
-      this.tests = ScriptRunner.run(this.file.after, response);
+      this.tests = result.tests;
       this.#show('done');
+      return result;
     } catch (error) {
       if (count === this.#sendCount) this.#show('failed', error.message);
+      return { name, problem: error.message, tests: [] };
     }
   }
 

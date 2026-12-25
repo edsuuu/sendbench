@@ -20,7 +20,7 @@ export class Client {
     this.environment = root.querySelector('.environment select');
     this.panel = root.querySelector('.panel');
     this.#build();
-    this.#paintTheme();
+    this.#paintTheme(this.#storedTheme());
     this.open(this.#wanted());
     document.documentElement.dataset.live = '';
   }
@@ -30,7 +30,7 @@ export class Client {
   }
 
   #wanted() {
-    const id = decodeURIComponent(location.hash.slice(1));
+    const id = location.hash.slice(1);
     return this.exchanges.has(id) ? id : this.exchanges.keys().next().value;
   }
 
@@ -51,8 +51,12 @@ export class Client {
     this.panel.addEventListener('click', ({ target }) => this.#clickPanel(target.closest('button')));
     const theme = this.root.querySelector('.theme select');
     theme.addEventListener('change', () => {
-      localStorage.setItem(THEME_KEY, theme.value);
-      this.#paintTheme();
+      this.#paintTheme(theme.value);
+      try {
+        localStorage.setItem(THEME_KEY, theme.value);
+      } catch (error) {
+        console.warn('[WARN] theme not stored', error);
+      }
     });
     matchMedia('(min-width: 1000px)').addEventListener('change', ({ matches }) => matches && this.exchanges.forEach((exchange) => exchange.leaveNarrow()));
     for (const commands of this.root.querySelectorAll('[data-copy]')) this.#addCopy(commands);
@@ -141,8 +145,7 @@ export class Client {
     this.#isRunning = true;
     this.#drawPanel();
     for (const exchange of this.exchanges.values()) {
-      await exchange.send(true);
-      this.#runs.push(exchange.outcome);
+      this.#runs.push(await exchange.send(true));
       this.#isRunning = this.#runs.length < this.exchanges.size;
       if (this.mode === 'tests') this.#drawPanel();
     }
@@ -164,9 +167,18 @@ export class Client {
     });
   }
 
-  #paintTheme() {
-    const stored = localStorage.getItem(THEME_KEY);
-    const theme = ['light', 'system'].includes(stored) ? stored : 'dark';
+  // O navegador pode bloquear o armazenamento; a página abre no escuro e segue funcionando.
+  #storedTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY);
+    } catch (error) {
+      console.warn('[WARN] theme not read', error);
+      return null;
+    }
+  }
+
+  #paintTheme(wanted) {
+    const theme = ['light', 'system'].includes(wanted) ? wanted : 'dark';
     this.root.querySelector('.theme select').value = theme;
     if (theme === 'system') delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = theme;
