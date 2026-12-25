@@ -1,0 +1,38 @@
+name: Instalar
+seq: 6
+method: GET
+url: "{{site}}/instalar"
+headers:
+- name: Accept
+  value: text/html
+after: |
+  rq.test('respondeu 200', () => rq.response.to.have.status(200));
+  rq.test('traz o comando de compilar', () => rq.expect(rq.response.text()).to.include('cargo build'));
+examples:
+- name: página
+  status: 200
+  headers:
+  - name: Content-Type
+    value: text/html; charset=utf-8
+  body: |
+    <!doctype html>
+    <html lang="pt-BR">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Instalar o sendbench</title>
+    <link rel="stylesheet" href="style.css">
+    <main class="answer">
+    <h1>Compile e abra uma pasta</h1>
+    <p>Você precisa de um macOS 13 ou mais novo com as ferramentas do Xcode, do <a href="https://rustup.rs">Rust</a> 1.95 e do <a href="https://nodejs.org">Node</a> 24.</p>
+    <pre tabindex="0" data-copy aria-label="Comandos para instalar">git clone https://github.com/edsuuu/sendbench.git
+    cd sendbench
+    npm --prefix app ci
+    npm --prefix app run tauri build -- --debug --no-bundle
+    cargo build -p sendbench-cli</pre>
+    <p>O aplicativo fica em <code>target/debug/sendbench-app</code> e o comando em <code>target/debug/sendbench</code>.</p>
+    <h2>Primeira request</h2>
+    <p>A pasta <code>examples/demo</code> conversa com o mock dela mesma. Ligue o mock, abra a pasta no aplicativo e envie Listar usuários.</p>
+    <pre tabindex="0" data-copy aria-label="Comando para ligar o mock">target/debug/sendbench mock examples/demo</pre>
+    <p>Antes de adotar, leia os <a href="https://github.com/edsuuu/sendbench#limites-conhecidos">limites conhecidos</a>. Para ajudar, comece pelas <a href="https://github.com/edsuuu/sendbench/blob/main/docs/primeiras-tarefas.md">primeiras tarefas</a>.</p>
+    </main>

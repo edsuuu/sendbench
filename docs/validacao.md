@@ -176,3 +176,65 @@ Não testado:
 - O teste no Linux do CI: nada foi enviado ao GitHub.
 - A janela do app em execução com estas mudanças, leitor de tela e celular de verdade.
 - `site/midia/` não foi gravado de novo. A diferença visível é a seta ao lado de **Enviar**, 6 px mais larga.
+
+## Página refeita como cliente
+
+Conferido em 2026-12-25, no macOS, com o Playwright 1.66.1, na branch `work/design`.
+
+| Comando | Resultado |
+|---|---|
+| `npm --prefix app test` | saída 0; Vitest 128 |
+| `npm --prefix app run check` | 0 erro, 0 aviso |
+| `npx playwright test --workers=1 -g "site\|inspector"`, um navegador por vez | 29 casos em cada um: Chromium, Firefox e WebKit |
+| `npx playwright test --workers=1 -g "app "` nos três navegadores | 48 casos |
+| `sendbench run site/collection --env local --var site=http://127.0.0.1:4131`, contra `sendbench mock site/collection --port 4131` | 6 requests, 12 testes, 0 falha |
+
+- **O que cada caso da página percorre.** As seis requests do começo ao fim da rolagem, as abas da resposta, envio sem resposta, variável sem valor, conexão recusada, 404 com corpo e header compridos, **Testes** com uma falha e **Mock** desligado, ligado e com acesso. De 1000 px para cima, também os headers da request com token comprido.
+- **Larguras.** 320, 375, 768, 1024, 1440 e 1920 px, nos dois temas, com e sem movimento. Sem JavaScript, as mesmas seis.
+- **Depois da rodada do app,** a conferência mudou a medida de trechos de até 16 px. Foram repetidos no app 900 e 1440 px no tema claro e o teclado, nos três navegadores: 15 casos, todos passaram.
+- **Última rodada da página:** os 29 casos nos três navegadores, depois da última mudança de estilo.
+
+Defeitos achados e corrigidos:
+
+- Em 320 px, um comando comprido alargava a página para 469 px.
+- Aberta por um endereço com `#`, a página no celular começava com o status escondido.
+- O nome do método **DELETE** encostava na seta do seletor.
+- Os links no meio do texto tinham 20 px de altura de clique. Agora têm 25.
+- No celular, a marca do alto não tinha nome para leitor de tela, e o seletor de tema também não.
+
+Não testado:
+
+- A página publicada no GitHub Pages, com os headers e o tempo de lá.
+- Celular de verdade e leitor de tela.
+- A janela do app: nada mudou nela.
+
+### Depois da revisão
+
+Conferido em 2026-12-25, no mesmo ambiente.
+
+| Comando | Resultado |
+|---|---|
+| `npx playwright test --workers=1`, página e app | 150 casos nos três navegadores, saída 0 |
+| `npm --prefix app run check` | 0 erro, 0 aviso |
+
+Defeitos corrigidos. Cada um tem um caso que falhou antes da correção e passou depois:
+
+- No celular, o seletor de método e o campo da URL tinham 24 e 27 px de altura de toque. A conferência agora cobra 44 px abaixo de 700 px e achou mais três alvos menores: a marca do alto, **Mock** em 320 px e os botões da resposta aberta sozinha.
+- Com o armazenamento bloqueado, ou com um endereço terminado em `#%`, a página parava no meio da montagem.
+- **Rodar** contava como aprovada uma request que outro envio tinha interrompido.
+- **Testes** e **Importar** abertas sozinhas, sem JavaScript, deixavam vazia a coluna dos ícones. A conferência agora acusa ícone sem símbolo e percorre as seis respostas sozinhas.
+
+O anel de foco do seletor de método foi trocado e olhado em 375 e 1440 px, no tema claro. Os prints de 320 e 375 px foram gravados de novo.
+
+Não testado: celular de verdade, leitor de tela, a página publicada e a janela do app.
+
+### Falha no Linux do GitHub
+
+Conferido em 2026-12-25, no macOS. No Linux, os doze casos do app em 900 px falharam com `covered: button "Auth, preenchido" by div.splitter`. Era a medida do teste, e não a tela: o motivo está em `docs/decisoes.md`.
+
+- **Reproduzido** numa cópia com Verdana no lugar da fonte do sistema: o caso do app em 900 px, tema claro e sem movimento, falhou nos três navegadores com a mesma mensagem.
+- **Caso novo**, `inspector reads a scrolled tab beside the splitter`: falhou com a medida antiga e passou com a nova, nos três navegadores e com a fonte do Mac. Ele também alarga o divisor até cobrir o nome e exige a acusação.
+- **Na cópia com Verdana**, depois da correção: os quatro casos do app em 900 px passaram nos três navegadores, e as abas da request ficaram sem acusação em cada pixel da rolagem.
+- `npx playwright test`: 153 casos, saída 0. `npm --prefix app run check`: 0 erro, 0 aviso.
+
+Não testado: a rodada no Linux do GitHub.

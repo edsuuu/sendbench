@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Importar para o sendbench</title>
+<link rel="stylesheet" href="style.css">
+<main class="answer">
+<h1>Traga do Postman ou do Insomnia</h1>
+<p>Abre coleção e ambiente do Postman v2.1 e coleção do Insomnia v5. Pastas, corpo, autenticação, scripts e exemplos vêm junto.</p>
+<p>O que não dá para converter aparece em uma lista, com o nome da request. Estes são quatro dos 22 avisos de uma coleção de teste:</p>
+<ul class="results">
+  <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Sobras</span><p class="detail">a descrição não é importada</p></li>
+  <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Conta</span><p class="detail">a autenticação oauth2 não é importada</p></li>
+  <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Conta / Foto</span><p class="detail">o ajuste "protocolProfileBehavior" não é importado</p></li>
+  <li data-result="warn"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Conta / Foto</span><p class="detail">a variável dinâmica {{$randomFirstName}} não existe</p></li>
+</ul>
+<figure>
+  <a href="midia/tela-importar.png"><img src="midia/tela-importar.png" width="2560" height="1536" loading="lazy" alt="Relatório de importação com a contagem de pastas, requests e scripts e a lista de avisos"></a>
+</figure>
+</main>

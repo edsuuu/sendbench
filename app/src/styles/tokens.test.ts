@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'vitest';
 import designSystem from '../../../design/design-system.html?raw';
-import demo from '../../../site/demo.js?raw';
 import site from '../../../site/index.html?raw';
 import siteBase from '../../../site/styles/base.css?raw';
 import siteTokens from '../../../site/styles/tokens.css?raw';
@@ -8,6 +7,9 @@ import base from './base.css?raw';
 import tokens from './tokens.css?raw';
 
 const icons = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const client = Object.values(import.meta.glob<string>('../../../site/client/*.js', { query: '?raw', import: 'default', eager: true })).join('');
+const collection = import.meta.glob<string>('../../../site/collection/page/*.yaml', { query: '?raw', import: 'default', eager: true });
+const answers = import.meta.glob<string>('../../../site/*.html', { query: '?raw', import: 'default', eager: true });
 const themes = {
   grafite: block(":root,\n[data-theme='dark'] {"),
   papel: block("[data-theme='light'] {"),
@@ -74,18 +76,29 @@ test('inline_icons_match_the_icon_files', () => {
     const sprite = Object.fromEntries(
       [...page.matchAll(/<symbol id="i-([\w-]+)" viewBox="0 0 16 16">(.*?)<\/symbol>/g)].map(([, name, drawing]) => [name, drawing]),
     );
-    const used = [...page.matchAll(/#i-([\w-]+)"/g), ...(page === site ? demo.matchAll(/#icon\('([\w-]+)'\)/g) : [])].map(([, name = '']) => name);
+    const calls = page === site ? [...client.matchAll(/icon\(([^)]*)\)/g)].flatMap(([, given = '']) => [...given.matchAll(/'([\w-]+)'/g)]) : [];
+    const used = [...page.matchAll(/#i-([\w-]+)"/g), ...calls].map(([, name = '']) => name);
     expect(used.filter((name) => !(name in sprite))).toEqual([]);
     for (const [name, drawing] of Object.entries(sprite)) expect(drawing, name).toBe(drawings[name]);
   }
   expect([...designSystem.matchAll(/<symbol id=/g)]).toHaveLength(Object.keys(drawings).length);
 });
 
-test('page_shows_the_demo_without_javascript', async () => {
-  document.documentElement.innerHTML = site;
-  const parts = () => ['#demo', '#sheet'].map((selector) => document.querySelector(selector)?.innerHTML.replace(/\s+/g, ' ').trim());
-  const written = parts();
+test('page_shows_its_collection', async () => {
   // @ts-expect-error script da página, sem tipos
-  await import('../../../site/demo.js');
-  expect(written).toEqual(parts());
+  const { RequestFile } = await import('../../../site/client/RequestFile.js');
+  const page = new DOMParser().parseFromString(site, 'text/html');
+  const sections = [...page.querySelectorAll('.exchange')];
+  const files = Object.entries(collection).filter(([path]) => !path.endsWith('folder.yaml')).map(([, yaml]) => ({ yaml, request: new RequestFile(yaml) }));
+  files.sort((first, second) => first.request.seq - second.request.seq);
+  expect(files).toHaveLength(6);
+  expect([...page.querySelectorAll('.tree a .tree-name')].map((name) => name.textContent)).toEqual(files.map(({ request }) => request.name));
+  files.forEach(({ yaml, request }, index) => {
+    const section = sections[index]!;
+    const answer = new DOMParser().parseFromString(request.example, 'text/html');
+    expect(section.querySelector('[data-file]')!.textContent!.trim()).toBe(yaml.trim());
+    expect(section.querySelector('.answer')!.innerHTML.trim()).toBe(answer.querySelector('main')!.innerHTML.trim());
+    expect(request.url).toBe(`{{site}}/${section.id}`);
+    expect(answers[`../../../site/${section.id}.html`]).toBe(request.example);
+  });
 });

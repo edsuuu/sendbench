@@ -389,3 +389,37 @@ Exceções da conferência, com o motivo:
 - **Campo com variável em edição.** O texto rola com o cursor, então pode ficar cortado enquanto o foco está nele. Fora da edição, vale a regra.
 - **Reticências.** Valem se a caixa mostra ao menos 24 px de texto.
 - **Marca do foco no editor e no vídeo.** O editor marca com o cursor e a linha ativa. Nos controles do vídeo quem marca é o navegador.
+
+## Página refeita: o cliente é a página
+
+O dono viu projetos com o mesmo desenho e só a cor trocada: título grande, parágrafo com dois botões à direita e janela com sombra. A página do sendbench saiu desse molde. O app não mudou. Esta seção vale no lugar de "Primeira dobra", "Título da página em 84 px", "Lista de requests no celular" e "Links do topo no celular", acima.
+
+| Decisão | Opções | Escolha e motivo |
+|---|---|---|
+| Composição | Refazer a abertura; a página ser o cliente | **O cliente.** Lista, request e resposta de borda a borda. O texto de cada seção é o corpo da resposta |
+| Onde fica o texto | No HTML; no exemplo de cada request | **No exemplo**, em `site/collection/page`. É uma coleção de verdade: `sendbench run` e `sendbench mock` funcionam nela, e o texto existe num lugar só |
+| O que **Enviar** faz | Simular; pedir de verdade | **Pedir de verdade.** `fetch` busca `site/<rota>.html`. Tempo, tamanho, headers e testes são medidos na hora, não escritos |
+| Método das requests | Um POST em **CI** e em **Importar**; tudo GET | **Tudo GET.** O GitHub Pages recusa POST, e a resposta 200 seria mentira. O método pode ser trocado, e aí aparece a recusa real |
+| Mock na página | Só explicar; responder com os exemplos | **Responder.** Com o mock ligado, a resposta vem do exemplo salvo e funciona sem rede. O texto avisa que no navegador nada escuta em porta |
+| Corpo que não é o texto da seção | Montar como HTML; mostrar como texto | **Texto.** A URL aceita qualquer endereço, e HTML de fora rodaria na página |
+| Fonte | Fonte do sistema, como no app; Recursive | **Recursive**, com o eixo mono só em código. Já estava no projeto. Letra pequena um ponto maior que no app: 11 e 12 px no lugar de 10 e 11 |
+| Tema inicial | O do sistema; escuro | **Escuro**, como no app, com troca no rodapé |
+| De 700 a 999 px | Espremer três painéis; tirar um | **Tirar um.** O arquivo vira aba da resposta. Trocar header só cabe de 1000 px para cima; URL e método, em qualquer largura |
+| Celular | Cliente com rolagem por dentro; página que rola | **Página que rola**, com o seletor de request e a URL presos no alto. Duas rolagens no toque atrapalham |
+| Régua | Faixa atravessando a página; peça da resposta | **Peça da resposta.** 700 ms para a régua inteira, `linear`, e para no tempo medido. A escala se ajusta. Ao abrir uma seção pela lista, o texto aparece sem esperar a marca |
+| Sem JavaScript | Só a primeira seção; todas | **Todas**, uma embaixo da outra, com o arquivo e o texto. **Enviar** abre a resposta como página |
+
+- **Prova em cinza.** A primeira dobra em 1440 x 900, reduzida e sem cor, foi posta ao lado do quadro dos projetos parecidos. Não repete nenhum: não há título de abertura, botão no canto nem janela solta.
+- **A conferência de tela mede a letra em trecho de até 16 px.** O WebKit conta o espaço no fim da linha quebrada, e o meio do trecho caía no vazio.
+- **Só o texto que pode terminar em espaço é medido pela ponta.** Nos outros vale o meio. No Linux, com letra mais larga, a rolagem das abas deixava 11 px de **Auth** na borda, e a ponta caía nos 4 px que o divisor avança. Esse pedaço do nome já fica sob o esmaecido da borda, e a aba recebe o clique logo depois dos 4 px: o erro era da medida, e a tela não mudou.
+
+Depois da revisão:
+
+| Decisão | Opções | Escolha e motivo |
+|---|---|---|
+| Alvo no celular | 24 px em toda largura; 44 px abaixo de 700 | **44 px abaixo de 700 px**, cobrado pela conferência de tela. A etiqueta do método continua com 24 px à vista: uma borda transparente de 10 px completa o toque, sem mudar a marcação |
+| Link no meio de frase | 44 px; 25 px | **25 px**, a única exceção. Mais alto, ele cobriria as linhas vizinhas |
+| Armazenamento bloqueado | Parar; seguir sem guardar | **Seguir sem guardar.** A página abre no escuro, o tema troca e a escolha dura até fechar a aba |
+| **Rodar** e um **Enviar** no meio dele | Descartar o envio do **Rodar**; contar o que ele mediu | **Contar o que ele mediu.** Cada envio devolve o próprio resultado. A tela da request mostra o envio mais novo |
+| Ícone na resposta aberta sozinha | Pôr os símbolos no exemplo da request; esconder | **Esconder.** O resultado já está escrito na linha, e o exemplo continua curto |
+| Foco no seletor de método | Contorno roxo; anel branco dentro da etiqueta | **Anel branco.** O roxo sumia em cima da etiqueta roxa do GET |
