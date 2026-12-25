@@ -114,6 +114,9 @@ export class Inspector {
 
   checkBoxes(): void {
     const { scrollWidth, scrollHeight, clientWidth, clientHeight } = document.documentElement;
+    for (const use of this.scope.querySelectorAll('use')) {
+      if (this.isShown(use.ownerSVGElement!) && !document.querySelector(use.getAttribute('href')!)) this.problems.add(`missing symbol: ${use.getAttribute('href')}`);
+    }
     if (scrollWidth > clientWidth) this.problems.add(`sideways scroll: ${scrollWidth} in ${clientWidth} px`);
     if (document.querySelector('#app') && scrollHeight > clientHeight) this.problems.add(`the whole window scrolls: ${scrollHeight} in ${clientHeight} px`);
     if (this.scope !== document.body) {
@@ -200,7 +203,7 @@ export class Inspector {
         const isShort = piece.text && piece.right - piece.left < 16;
         const x = isShort ? piece.left + 3 : (piece.left + piece.right) / 2;
         const y = (piece.top + piece.bottom) / 2 - moved;
-        if ((y < 13 && moved > 0) || (y > clientHeight - 13 && !isEnd)) return true;
+        if ((y < 25 && moved > 0) || (y > clientHeight - 25 && !isEnd)) return true;
         this.checkPoint(piece, x, y);
         return false;
       });
@@ -239,7 +242,13 @@ export class Inspector {
       return length;
     };
     const [width, height] = [reach(-1, 0) + reach(1, 0), reach(0, -1) + reach(0, 1)];
-    if (width < 24 || height < 24) this.problems.add(`target under 24 px: ${this.name(owner)} ${width}x${height}`);
+    const minimum = innerWidth < 700 && !this.isInSentence(owner) ? 44 : 24;
+    if (width < minimum || height < minimum) this.problems.add(`target under ${minimum} px: ${this.name(owner)} ${width}x${height}`);
+  }
+
+  // No celular todo alvo tem 44 px, menos o link no meio de frase: mais alto, ele cobriria as linhas vizinhas.
+  isInSentence(owner: Element): boolean {
+    return owner.matches('p > a:not(.btn)') && owner.parentElement!.textContent!.trim() !== owner.textContent!.trim();
   }
 
   rgba(color: string): Color {

@@ -16,6 +16,7 @@ interface Ipc {
 
 const SITE = 'http://127.0.0.1:4730/sendbench/';
 const APP = 'http://127.0.0.1:4731/';
+const SECTIONS = ['o-que-e', 'testes', 'ci', 'mock', 'importar', 'instalar'];
 const LONG = 'Relatório consolidado de devoluções por transportadora, região e motivo informado pelo cliente';
 const TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDQzIiwibm9tZSI6IkFuYSBQcmFkbyJ9.c2VuZGJlbmNo';
 const REFUSED = 'conexão recusada: nada atende em 127.0.0.1:4010';
@@ -223,7 +224,7 @@ async function walkSite(visit: Visit): Promise<void> {
   await page.addInitScript(() => localStorage.setItem('sendbench.tema', 'system'));
   await page.goto(SITE);
 
-  for (const id of ['o-que-e', 'testes', 'ci', 'mock', 'importar', 'instalar']) {
+  for (const id of SECTIONS) {
     if (id !== 'o-que-e') await open(id);
     await expect(section).toHaveId(id);
     await expect(summary).toContainText('200 OK');
@@ -539,6 +540,61 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
+test('site answers opened alone', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const visit = new Visit(page, true);
+  for (const id of SECTIONS) {
+    await page.goto(`${SITE}${id}`);
+    for (const [width, height] of SITE_SIZES) {
+      await page.setViewportSize({ width, height });
+      await visit.check(`site alone ${id}`);
+    }
+  }
+});
+
+for (const [obstacle, hash] of [['blocked storage', ''], ['a malformed address', '#%']] as const) {
+  test(`site opens with ${obstacle}`, async ({ page }) => {
+    const visit = new Visit(page, true);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 375, height: 812 });
+    if (!hash) await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get: () => { throw new DOMException('blocked', 'SecurityError'); } }));
+    await page.goto(`${SITE}${hash}`);
+    const section = page.locator('.exchange:not([hidden])');
+    await expect(section).toHaveId('o-que-e');
+    await expect(section.locator('.response-summary')).toContainText('200 OK');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.getByLabel('Tema').selectOption('light');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await visit.check(`site with ${obstacle}`);
+  });
+}
+
+test('site run reports what it sent, even if the request is sent again', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(SITE);
+  const section = page.locator('.exchange:not([hidden])');
+  await expect(section.locator('.response-summary')).toContainText('200 OK');
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/o-que-e', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.route('**/nao-existe', (route) => route.fulfill({ status: 404, body: '' }));
+  await page.getByRole('button', { name: 'Testes', exact: true }).click();
+  await page.getByRole('button', { name: 'Rodar' }).click();
+  await page.getByRole('button', { name: 'Requisições' }).click();
+  await section.getByLabel('URL').fill('{{site}}/nao-existe');
+  await section.getByRole('button', { name: 'Enviar' }).click();
+  await expect(section.locator('.response-summary')).toContainText('404');
+  release();
+  await page.getByRole('button', { name: 'Testes', exact: true }).click();
+  await expect(page.getByText('6 de 6 requests, 0 com falha. 12 de 12 testes passaram.')).toBeVisible();
+  await expect(page.locator('.run-title').first()).toContainText('200');
+  await page.getByRole('button', { name: 'Requisições' }).click();
+  await expect(section.locator('.response-summary')).toContainText('404');
+});
+
 // Desce a tela só com Tab: o foco passa por todo o caminho esperado, sempre à vista e com marca.
 async function walkKeyboard(page: Page, expected: string[]): Promise<void> {
   const seen = new Set<string>();
@@ -613,7 +669,7 @@ const DEFECTS: Record<string, string> = {
   'broken word': '.answer h2 { width: 2ch; overflow-wrap: anywhere }',
   'covered: span.var "{{site}}" by input': '.var-input > input { background: #fff }',
   covered: 'main::after { position: fixed; inset: 0; content: "" }',
-  'target under 24 px': '.statusbar a { display: inline-block; height: 12px; overflow: visible; line-height: 12px; padding: 0 }',
+  'target under 44 px': '.statusbar a { display: inline-block; height: 12px; overflow: visible; line-height: 12px; padding: 0 }',
   contrast: '.answer { background: #999 } .answer p { color: #888 }',
   'squeezed scroll area': '.answer > p { height: 20px; overflow: auto }',
   'motion under prefers-reduced-motion': '@keyframes blink { to { opacity: 0.9 } } h1 { animation: blink 9s infinite }',
