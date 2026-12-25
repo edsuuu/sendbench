@@ -142,6 +142,12 @@
   color: var(--ok);
 }
 
+/* O foco fica dentro da etiqueta, em branco: o roxo sumiria no roxo do GET */
+.client .url-bar select:focus-visible {
+  outline-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--pill), inset 0 0 0 4px #ffffff;
+}
+
 /* Régua do tempo da resposta */
 
 .ruler {
@@ -194,6 +200,19 @@
 
 main.answer {
   margin: 0 auto;
+}
+
+/* Sozinha, a resposta não tem os símbolos dos ícones; o resultado está escrito na linha */
+main.answer .results > li {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+main.answer .results .icon {
+  display: none;
+}
+
+main.answer .results .detail {
+  grid-column: 1 / -1;
 }
 
 .answer > * {
@@ -480,7 +499,13 @@ main.answer {
   }
 
   .client .brand-mark {
+    justify-content: center;
+    min-width: 44px;
     height: 44px;
+  }
+
+  [data-live] .client .topbar {
+    padding-left: 2px;
   }
 
   [data-live] .brand-mark > span,
@@ -497,6 +522,7 @@ main.answer {
   }
 
   .client .modes > button {
+    min-width: 44px;
     height: 44px;
     padding: 0 12px;
   }
@@ -567,7 +593,18 @@ main.answer {
   }
 
   .client .var-input {
+    height: 44px;
     font-size: 16px;
+    line-height: 44px;
+  }
+
+  /* A etiqueta continua com 24 px; a borda transparente completa a área de toque */
+  .client .url-bar select {
+    height: 44px;
+    border: solid transparent;
+    border-width: 10px 0;
+    border-radius: 2px / 12px;
+    background-clip: padding-box;
   }
 
   .client .pane-body {
@@ -578,7 +615,7 @@ main.answer {
     padding: 0 12px;
   }
 
-  .client .btn {
+  :is(.client, .answer) .btn {
     min-height: 44px;
   }
 
