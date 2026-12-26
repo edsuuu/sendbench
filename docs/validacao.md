@@ -61,8 +61,8 @@ Esperado: campo vazio. Obtido: "Primeira". Quem digita sem olhar cria "PrimeiraS
 ### Já conhecidos
 
 - Corrigido: erro de rede repetia a causa e mostrava texto técnico em inglês. Agora diz o endereço, como em "conexão recusada: nada atende em 127.0.0.1:4010".
-- Erro de script pode apontar a linha errada: script de uma linha com `insomnia.sendRequest` falha com "(linha 28)".
-- O menu do macOS está meio em inglês ("File", "Hide sendbench-app", "Close Window") e meio em português ("Encerrar sendbench").
+- Corrigido em 2026-12-26: erro de script apontava a linha errada. Um script de uma linha com `insomnia.sendRequest` falhava com "(linha 28)", que era a linha do código do app. Agora diz "(linha 1)".
+- Corrigido em 2026-12-26: o menu do macOS estava meio em inglês ("File", "Hide sendbench-app", "Close Window") e meio em português ("Encerrar sendbench"). Agora está todo em português.
 
 ## Mídia do site
 
@@ -238,3 +238,23 @@ Conferido em 2026-12-25, no macOS. No Linux, os doze casos do app em 900 px falh
 - `npx playwright test`: 153 casos, saída 0. `npm --prefix app run check`: 0 erro, 0 aviso.
 
 Não testado: a rodada no Linux do GitHub.
+
+## Menu em português e linha do erro de script
+
+Conferido em 2026-12-26, no macOS, na branch `work/menu-e-linha-do-script`.
+
+| Comando | Resultado |
+|---|---|
+| `cargo test --workspace` | saída sem falha; 218 testes e o do menu |
+| `cargo clippy --workspace --all-targets -- -D warnings` e `cargo fmt --check` | sem aviso |
+
+- **Linha do erro.** `error_inside_our_code_points_to_the_line_of_the_script` falhou antes, com "rq.sendRequest não é suportado (linha 28)", e passou depois. São cinco scripts em que o erro nasce no código do app: membro que não existe, `expect` em várias linhas, variável sem valor e função chamada mais abaixo.
+- **Menu.** `app/src-tauri/tests/menu.rs` cria o menu de verdade do macOS e confere os seis títulos e todos os itens. Falhou com o menu antigo e passou com o novo.
+- **Idioma do app.** O `Info.plist` com `pt-BR` está dentro de `target/debug/sendbench-app`, lido com `otool`.
+
+Não testado:
+
+- O menu na tela, com o app aberto, e os itens que o próprio macOS acrescenta a ele, como os de ditado e emoji.
+- O pacote `.app` com o `Info.plist` novo.
+- Playwright e Vitest não foram rodados: a tela não mudou.
+- O CI do GitHub, inclusive o passo novo do menu no job do macOS.

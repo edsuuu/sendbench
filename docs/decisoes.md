@@ -423,3 +423,12 @@ Depois da revisão:
 | **Rodar** e um **Enviar** no meio dele | Descartar o envio do **Rodar**; contar o que ele mediu | **Contar o que ele mediu.** Cada envio devolve o próprio resultado. A tela da request mostra o envio mais novo |
 | Ícone na resposta aberta sozinha | Pôr os símbolos no exemplo da request; esconder | **Esconder.** O resultado já está escrito na linha, e o exemplo continua curto |
 | Foco no seletor de método | Contorno roxo; anel branco dentro da etiqueta | **Anel branco.** O roxo sumia em cima da etiqueta roxa do GET |
+
+## Menu do macOS e linha do erro de script
+
+| Decisão | Opções | Escolha e motivo |
+|---|---|---|
+| Menu do macOS | Trocar os textos do menu padrão do Tauri; montar o menu | **Montar.** Trocar por posição quebraria calado se o Tauri mudasse a ordem. Os itens e os atalhos são os mesmos, com os nomes que o macOS usa em português |
+| Itens que o próprio macOS acrescenta | Deixar; declarar o idioma do app | **Declarar `pt-BR` no `Info.plist`.** É por ele que o sistema escolhe o idioma do que põe no menu e nos seletores de arquivo |
+| Teste do menu | Só no Mac de quem desenvolve; no CI | **No CI, no job do macOS.** Roda sem o executor do `cargo test`, porque o macOS só cria menu na thread principal |
+| Linha errada no erro de script | Filtrar o quadro do prelúdio; trocar o nome do script | **Trocar o nome** de `script` para `script.js`. O rquickjs chama o prelúdio de `eval_script`, e a busca por `script:` achava a linha dele |
