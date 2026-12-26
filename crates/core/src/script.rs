@@ -47,8 +47,9 @@ pub const SUPPORTED_API: &[&str] = &[
 ];
 
 const PRELUDE: &str = include_str!("script_prelude.js");
-/// O nome que aparece na pilha de erros do script da pessoa.
-const FILE_NAME: &str = "script";
+/// O nome que aparece na pilha de erros do script da pessoa. O rquickjs chama de
+/// `eval_script` o que roda sem nome, como o prelúdio: este não pode ser o fim daquele.
+const FILE_NAME: &str = "script.js";
 /// Para colher o resultado depois que o tempo ou a memória do script acabou.
 const FINISH_TIME: Duration = Duration::from_secs(1);
 const FINISH_MEMORY: usize = 16 * 1024 * 1024;
@@ -291,7 +292,7 @@ fn prepare<'js>(ctx: &Ctx<'js>, input: &ScriptInput) -> rquickjs::Result<Functio
     prelude.call((chai, ctx.json_parse(json)?, body))
 }
 
-/// A linha do script da pessoa mais perto do erro, em `at f (script:3:5)`.
+/// A linha do script da pessoa mais perto do erro, em `at f (script.js:3:5)`.
 fn line_of(stack: &str) -> Option<u32> {
     stack.lines().find_map(|frame| {
         let (_, place) = frame.rsplit_once(&format!("{FILE_NAME}:"))?;

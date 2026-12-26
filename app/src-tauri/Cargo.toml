@@ -11,6 +11,11 @@ repository.workspace = true
 # O sufixo evita a colisão de nomes com o binário no Windows (rust-lang/cargo#8519).
 name = "sendbench_app_lib"
 
+[[test]]
+# O macOS só cria menu na thread principal, e o `cargo test` roda cada teste em outra.
+name = "menu"
+harness = false
+
 [features]
 # Modo de medida: abre uma coleção sem diálogo, mede a tela e imprime JSON.
 measure = []

@@ -182,6 +182,24 @@ fn error_has_type_and_line() {
 }
 
 #[test]
+fn error_inside_our_code_points_to_the_line_of_the_script() {
+    let cases = [
+        ("insomnia.sendRequest('http://x');", 1),
+        ("const a = 1;\n\npm.sendRequest('http://x');", 3),
+        ("\nrq.expect(1)\n  .to.equal(2);", 3),
+        ("\nrq.variables.set('a', undefined);", 2),
+        ("const f = () => rq.cookies;\n\n\nf();", 1),
+    ];
+    for (source, line) in cases {
+        let error = error_of(source);
+        assert!(
+            error.ends_with(&format!("(linha {line})")),
+            "{source}: {error}"
+        );
+    }
+}
+
+#[test]
 fn what_ran_before_the_error_is_kept() {
     let output = run("console.log('oi'); rq.test('a', () => {}); throw new Error('fim');");
     assert_eq!(output.logs, ["oi"]);

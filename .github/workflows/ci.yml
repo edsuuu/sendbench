@@ -58,3 +58,6 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: npm --prefix app ci
       - run: npm --prefix app run tauri build -- --no-bundle
+      # O menu só existe no macOS, e o job Testes roda no Linux.
+      - if: runner.os == 'macOS'
+        run: cargo test -p sendbench-app --test menu
