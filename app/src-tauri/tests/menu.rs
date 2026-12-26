@@ -36,7 +36,7 @@ fn main() {
                 "Selecionar Tudo",
             ],
         ),
-        ("Visualizar", &["Usar Tela Cheia"]),
+        ("Visualizar", &["Entrar em Tela Cheia"]),
         ("Janela", &["Minimizar", "Zoom", "", "Fechar Janela"]),
         ("Ajuda", &[]),
     ];

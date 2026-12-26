@@ -97,7 +97,7 @@ pub fn menu<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
         .select_all_with_text("Selecionar Tudo")
         .build()?;
     let view = SubmenuBuilder::new(app, "Visualizar")
-        .fullscreen_with_text("Usar Tela Cheia")
+        .fullscreen_with_text("Entrar em Tela Cheia")
         .build()?;
     let window = SubmenuBuilder::with_id(app, WINDOW_SUBMENU_ID, "Janela")
         .minimize_with_text("Minimizar")

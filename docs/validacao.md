@@ -249,7 +249,7 @@ Conferido em 2026-12-26, no macOS, na branch `work/menu-e-linha-do-script`.
 | `cargo clippy --workspace --all-targets -- -D warnings` e `cargo fmt --check` | sem aviso |
 
 - **Linha do erro.** `error_inside_our_code_points_to_the_line_of_the_script` falhou antes, com "rq.sendRequest não é suportado (linha 28)", e passou depois. São cinco scripts em que o erro nasce no código do app: membro que não existe, `expect` em várias linhas, variável sem valor e função chamada mais abaixo.
-- **Menu.** `app/src-tauri/tests/menu.rs` cria o menu de verdade do macOS e confere os seis títulos e todos os itens. Falhou com o menu antigo e passou com o novo.
+- **Menu.** `app/src-tauri/tests/menu.rs` cria o menu de verdade do macOS e confere os seis títulos e todos os itens. Com o menu antigo ele parou já no primeiro título, sem chegar aos itens em inglês; com o novo, passou.
 - **Idioma do app.** O `Info.plist` com `pt-BR` está dentro de `target/debug/sendbench-app`, lido com `otool`.
 
 Não testado:
@@ -257,4 +257,4 @@ Não testado:
 - O menu na tela, com o app aberto, e os itens que o próprio macOS acrescenta a ele, como os de ditado e emoji.
 - O pacote `.app` com o `Info.plist` novo.
 - Playwright e Vitest não foram rodados: a tela não mudou.
-- O CI do GitHub, inclusive o passo novo do menu no job do macOS.
+- O pacote `.app` aberto por uma pessoa: o CI do GitHub confere o menu no macOS, mas não a janela.
