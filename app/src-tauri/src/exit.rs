@@ -3,7 +3,9 @@
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
-use tauri::menu::{Menu, MenuEvent, MenuItem};
+use tauri::menu::{
+    AboutMetadata, HELP_SUBMENU_ID, Menu, MenuEvent, MenuItem, SubmenuBuilder, WINDOW_SUBMENU_ID,
+};
 use tauri::{AppHandle, Emitter, Manager, Runtime, State, Window, WindowEvent};
 
 const BEFORE_EXIT: &str = "before-exit";
@@ -55,20 +57,54 @@ pub fn on_menu_event<R: Runtime>(app: &AppHandle<R>, event: MenuEvent) {
     }
 }
 
-/// Menu padrão com outro item de sair: o do sistema encerra o processo na hora,
-/// sem passar por nenhum evento que dê para segurar.
+/// Menu do macOS em português. O padrão do Tauri vem em inglês, e o item de sair
+/// dele encerra o processo na hora, sem passar por nenhum evento que dê para segurar.
 ///
 /// # Errors
 /// Se o menu não pode ser criado.
 pub fn menu<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
-    let menu = Menu::default(app)?;
-    let items = menu.items()?;
-    if let Some(app_menu) = items.first().and_then(|item| item.as_submenu()) {
-        let last = app_menu.items()?.len().saturating_sub(1);
-        app_menu.remove_at(last)?;
-        let label = "Encerrar sendbench";
-        let quit = MenuItem::with_id(app, QUIT, label, true, Some("CmdOrCtrl+Q"))?;
-        app_menu.append(&quit)?;
-    }
-    Ok(menu)
+    let about = AboutMetadata {
+        name: Some("sendbench".to_owned()),
+        version: Some(app.package_info().version.to_string()),
+        ..AboutMetadata::default()
+    };
+    let app_menu = SubmenuBuilder::new(app, "sendbench")
+        .about_with_text("Sobre o sendbench", Some(about))
+        .separator()
+        .services_with_text("Serviços")
+        .separator()
+        .hide_with_text("Ocultar sendbench")
+        .hide_others_with_text("Ocultar Outros")
+        .separator()
+        .item(&MenuItem::with_id(
+            app,
+            QUIT,
+            "Encerrar sendbench",
+            true,
+            Some("CmdOrCtrl+Q"),
+        )?)
+        .build()?;
+    let file = SubmenuBuilder::new(app, "Arquivo")
+        .close_window_with_text("Fechar Janela")
+        .build()?;
+    let edit = SubmenuBuilder::new(app, "Editar")
+        .undo_with_text("Desfazer")
+        .redo_with_text("Refazer")
+        .separator()
+        .cut_with_text("Cortar")
+        .copy_with_text("Copiar")
+        .paste_with_text("Colar")
+        .select_all_with_text("Selecionar Tudo")
+        .build()?;
+    let view = SubmenuBuilder::new(app, "Visualizar")
+        .fullscreen_with_text("Entrar em Tela Cheia")
+        .build()?;
+    let window = SubmenuBuilder::with_id(app, WINDOW_SUBMENU_ID, "Janela")
+        .minimize_with_text("Minimizar")
+        .maximize_with_text("Zoom")
+        .separator()
+        .close_window_with_text("Fechar Janela")
+        .build()?;
+    let help = SubmenuBuilder::with_id(app, HELP_SUBMENU_ID, "Ajuda").build()?;
+    Menu::with_items(app, &[&app_menu, &file, &edit, &view, &window, &help])
 }
